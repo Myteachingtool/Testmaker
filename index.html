@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="color-scheme" content="dark light">
     <title>Test Maker - Advanced Admin & Test Player</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -74,20 +75,166 @@
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
         /* ========================================================= */
-        /* COMPREHENSIVE LIGHT MODE (GLASS SHINE) & READING MODE     */
+        /* DRAFT QUESTION REORDER (HANDLE + SEQUENCE INPUT)          */
         /* ========================================================= */
+        .draft-q-item { transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease; }
+        .draft-drag-handle { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 28px; border-radius: 6px; color: #94a3b8; background: rgba(148, 163, 184, 0.10); flex-shrink: 0; }
+        .draft-drag-handle:active { cursor: grabbing; background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
+        .draft-seq-input { width: 42px; height: 26px; text-align: center; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 0 2px; border: 1px solid rgba(59, 130, 246, 0.45); background: rgba(15, 23, 42, 0.9); color: #60a5fa; flex-shrink: 0; -moz-appearance: textfield; }
+        .draft-seq-input::-webkit-outer-spin-button, .draft-seq-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .draft-q-item.draft-q-dragging { opacity: 0.55; transform: scale(0.99); border-color: #3b82f6 !important; box-shadow: 0 8px 22px rgba(59, 130, 246, 0.28); }
+        .draft-q-item.draft-q-drop-target { border-top: 2.5px solid #38bdf8 !important; box-shadow: 0 -4px 12px rgba(56, 189, 248, 0.3); }
+        .draft-q-item.draft-q-just-moved { border-color: #34d399 !important; box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35); }
+
+        /* ========================================================= */
+        /* STANDALONE QUESTION PALETTE MODAL (WEBVIEW-BULLETPROOF)   */
+        /* ========================================================= */
+        #player-palette-modal {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            z-index: 99999 !important;
+            background: rgba(2, 6, 23, 0.80) !important;
+            padding: 14px !important;
+            box-sizing: border-box !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+        }
+        #player-palette-modal.hidden { display: none !important; }
+        #player-palette-modal:not(.hidden) { display: flex !important; }
+        #player-palette-card {
+            display: block !important;
+            width: 100% !important;
+            max-width: 420px !important;
+            border-radius: 18px !important;
+            padding: 16px !important;
+            box-sizing: border-box !important;
+            background: #0f172a !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(99, 102, 241, 0.42) !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58) !important;
+            overflow: hidden !important;
+        }
+        #palette-card-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+            padding-bottom: 10px !important;
+            margin-bottom: 10px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+        #palette-legend-box {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 6px 10px !important;
+            padding: 10px 12px !important;
+            margin-bottom: 12px !important;
+            border-radius: 12px !important;
+            background: #020617 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            font-size: 11px !important;
+            color: #cbd5e1 !important;
+        }
+        #palette-scroll-wrap {
+            display: block !important;
+            width: 100% !important;
+            min-height: 150px !important;
+            max-height: 360px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            margin-bottom: 12px !important;
+            padding: 4px 2px !important;
+            box-sizing: border-box !important;
+        }
+        #palette-grid {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .pal-num-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            border-radius: 10px !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            border: 1.5px solid #334155 !important;
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            cursor: pointer !important;
+            box-sizing: border-box !important;
+            padding: 0 !important;
+            transition: transform 0.12s ease !important;
+        }
+        .pal-num-btn:active { transform: scale(0.95) !important; }
+        .pal-num-btn.pal-status-answered { background: #059669 !important; border-color: #10b981 !important; color: #ffffff !important; }
+        .pal-num-btn.pal-status-not-answered { background: #e11d48 !important; border-color: #f43f5e !important; color: #ffffff !important; }
+        .pal-num-btn.pal-status-marked { background: #7c3aed !important; border-color: #a78bfa !important; color: #ffffff !important; }
+        .pal-num-btn.pal-current { box-shadow: 0 0 0 2.5px #38bdf8, 0 4px 12px rgba(56, 189, 248, 0.35) !important; font-weight: 900 !important; }
+
+        /* Keep Print Overlay Paper pure white/black in all themes */
+        #view-print-overlay, #printOverlayContent { background-color: #ffffff !important; color: #000000 !important; }
+        #view-print-overlay .no-print { background-color: #0f172a !important; color: #ffffff !important; }
+        #view-print-overlay .no-print, #view-print-overlay .no-print * { color: #ffffff !important; }
+    </style>
+
+    <!-- DEDICATED THEME OVERRIDES (kept at end of <head> after Tailwind CDN) -->
+    <style id="examvault-theme-style">
+        /* ========================================================= */
+        /* DARK MODE EXPLICIT RESET (Clean switching from Light/Read)*/
+        /* ========================================================= */
+        html[data-theme="dark"] {
+            color-scheme: dark !important;
+            background-color: #030712 !important;
+        }
+        html[data-theme="dark"] body,
+        body.theme-dark {
+            color-scheme: dark !important;
+            background: #030712 !important;
+            background-color: #030712 !important;
+            color: #f9fafb !important;
+        }
+
+        /* ========================================================= */
+        /* COMPREHENSIVE LIGHT MODE (GLASS SHINE)                    */
+        /* ========================================================= */
+        html[data-theme="light"] {
+            color-scheme: light !important;
+            background-color: #eaf1fc !important;
+        }
+        html[data-theme="light"] body,
         body.theme-light {
+            color-scheme: light !important;
             background: linear-gradient(160deg, #e7f0fd 0%, #eff4fb 48%, #edeefe 100%) !important;
+            color: #0f172a !important;
         }
         body.theme-light header {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 250, 255, 0.95)) !important;
-            border-color: rgba(148, 163, 184, 0.28) !important;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 250, 255, 0.96)) !important;
+            border-color: rgba(148, 163, 184, 0.30) !important;
             box-shadow: 0 4px 16px rgba(30, 64, 175, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
             color: #0f172a !important;
         }
+        body.theme-light header h1 {
+            background-image: linear-gradient(to right, #1d4ed8, #4f46e5) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            color: transparent !important;
+        }
         body.theme-light .card {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 255, 0.92) 100%) !important;
-            border: 1px solid rgba(203, 213, 225, 0.72) !important;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 255, 0.93) 100%) !important;
+            border: 1px solid rgba(203, 213, 225, 0.78) !important;
             color: #0f172a !important;
             box-shadow: 0 6px 20px rgba(30, 64, 175, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
         }
@@ -97,22 +244,24 @@
         body.theme-light .btn {
             box-shadow: 0 4px 14px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
         }
-        body.theme-light [class*="bg-slate-950"] { background-color: rgba(241, 245, 252, 0.88) !important; }
-        body.theme-light [class*="bg-slate-900"] { background-color: rgba(255, 255, 255, 0.88) !important; }
-        body.theme-light [class*="bg-slate-800"] { background-color: rgba(226, 234, 246, 0.85) !important; }
+        body.theme-light [class*="bg-slate-950"] { background-color: rgba(241, 245, 252, 0.92) !important; }
+        body.theme-light [class*="bg-slate-900"] { background-color: rgba(255, 255, 255, 0.94) !important; }
+        body.theme-light [class*="bg-slate-800"] { background-color: rgba(226, 234, 246, 0.90) !important; }
         body.theme-light [class*="bg-slate-700"] { background-color: #dbe4f0 !important; }
         body.theme-light .btn.bg-slate-800 { background: linear-gradient(135deg, #334155, #1e293b) !important; color: #ffffff !important; }
-        body.theme-light [class*="bg-indigo-950"], body.theme-light [class*="bg-indigo-900"] { background-color: rgba(238, 242, 255, 0.9) !important; }
-        body.theme-light [class*="bg-blue-950"], body.theme-light [class*="bg-blue-900"] { background-color: rgba(239, 246, 255, 0.9) !important; }
-        body.theme-light [class*="bg-emerald-950"], body.theme-light [class*="bg-emerald-900"] { background-color: rgba(236, 253, 245, 0.92) !important; }
-        body.theme-light [class*="bg-amber-950"], body.theme-light [class*="bg-amber-900"] { background-color: rgba(255, 251, 235, 0.92) !important; }
-        body.theme-light [class*="bg-purple-950"], body.theme-light [class*="bg-purple-900"], body.theme-light [class*="bg-violet-950"], body.theme-light [class*="bg-violet-900"] { background-color: rgba(245, 243, 255, 0.92) !important; }
-        body.theme-light [class*="bg-cyan-950"], body.theme-light [class*="bg-cyan-900"], body.theme-light [class*="bg-sky-950"], body.theme-light [class*="bg-sky-900"] { background-color: rgba(236, 254, 255, 0.92) !important; }
-        body.theme-light [class*="bg-rose-950"], body.theme-light [class*="bg-rose-900"] { background-color: rgba(255, 241, 242, 0.92) !important; }
-        body.theme-light [class*="from-blue-950"], body.theme-light [class*="from-indigo-950"], body.theme-light [class*="from-amber-950"] { background-image: none !important; background-color: rgba(239, 246, 255, 0.9) !important; }
-        body.theme-light input:not([type="checkbox"]):not([type="radio"]), body.theme-light select, body.theme-light textarea { background-color: rgba(255, 255, 255, 0.95) !important; color: #0f172a !important; border-color: rgba(148, 163, 184, 0.5) !important; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04); }
+        body.theme-light [class*="bg-indigo-950"], body.theme-light [class*="bg-indigo-900"] { background-color: rgba(238, 242, 255, 0.94) !important; }
+        body.theme-light [class*="bg-blue-950"], body.theme-light [class*="bg-blue-900"] { background-color: rgba(239, 246, 255, 0.94) !important; }
+        body.theme-light [class*="bg-emerald-950"], body.theme-light [class*="bg-emerald-900"] { background-color: rgba(236, 253, 245, 0.94) !important; }
+        body.theme-light [class*="bg-amber-950"], body.theme-light [class*="bg-amber-900"] { background-color: rgba(255, 251, 235, 0.94) !important; }
+        body.theme-light [class*="bg-purple-950"], body.theme-light [class*="bg-purple-900"], body.theme-light [class*="bg-violet-950"], body.theme-light [class*="bg-violet-900"] { background-color: rgba(245, 243, 255, 0.94) !important; }
+        body.theme-light [class*="bg-cyan-950"], body.theme-light [class*="bg-cyan-900"], body.theme-light [class*="bg-sky-950"], body.theme-light [class*="bg-sky-900"] { background-color: rgba(236, 254, 255, 0.94) !important; }
+        body.theme-light [class*="bg-rose-950"], body.theme-light [class*="bg-rose-900"] { background-color: rgba(255, 241, 242, 0.94) !important; }
+        body.theme-light [class*="from-blue-950"], body.theme-light [class*="from-indigo-950"], body.theme-light [class*="from-amber-950"] { background-image: none !important; background-color: rgba(239, 246, 255, 0.94) !important; }
+        body.theme-light input:not([type="checkbox"]):not([type="radio"]), body.theme-light select, body.theme-light textarea { background-color: rgba(255, 255, 255, 0.98) !important; color: #0f172a !important; border-color: rgba(148, 163, 184, 0.55) !important; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04); }
         body.theme-light input::placeholder, body.theme-light textarea::placeholder { color: #64748b !important; opacity: 1 !important; }
-        body.theme-light .btn-secondary:not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-red-"]) { background: linear-gradient(180deg, #f8fafc, #e2e8f0) !important; color: #0f172a !important; border: 1px solid rgba(148, 163, 184, 0.45) !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important; }
+        body.theme-light .draft-seq-input { background-color: #eff6ff !important; color: #1d4ed8 !important; border-color: #93c5fd !important; }
+        body.theme-light .draft-drag-handle { color: #64748b !important; background: rgba(100, 116, 139, 0.12) !important; }
+        body.theme-light .btn-secondary:not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-red-"]) { background: linear-gradient(180deg, #f8fafc, #e2e8f0) !important; color: #0f172a !important; border: 1px solid rgba(148, 163, 184, 0.48) !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important; }
         body.theme-light .btn-secondary:not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-red-"]):hover { background: #cbd5e1 !important; }
         body.theme-light .text-white, body.theme-light [class*="text-slate-100"], body.theme-light [class*="text-slate-200"], body.theme-light [class*="text-slate-300"] { color: #0f172a !important; }
         body.theme-light [class*="text-slate-400"], body.theme-light [class*="text-slate-500"] { color: #475569 !important; }
@@ -128,13 +277,34 @@
         body.theme-light .badge-exam-tag { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
         body.theme-light .custom-table th, body.theme-light .custom-table td { border-color: #cbd5e1 !important; color: #0f172a !important; }
         body.theme-light .custom-table th { background: #dbeafe !important; color: #1e40af !important; }
-        body.theme-light .test-opt { background: rgba(255, 255, 255, 0.88) !important; border-color: rgba(148, 163, 184, 0.45) !important; color: #0f172a !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important; }
+        body.theme-light .test-opt { background: rgba(255, 255, 255, 0.92) !important; border-color: rgba(148, 163, 184, 0.48) !important; color: #0f172a !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important; }
         body.theme-light .test-opt:hover { background: #eff6ff !important; border-color: #3b82f6 !important; }
         body.theme-light .toast { background: rgba(255, 255, 255, 0.98) !important; color: #0f172a !important; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18) !important; }
-        body.theme-light :is(.btn, .btn-danger, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-600, .bg-rose-600, .bg-rose-700, .bg-purple-600, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr),
-        body.theme-light :is(.btn, .btn-danger, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-600, .bg-rose-600, .bg-rose-700, .bg-purple-600, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr) * { color: #ffffff !important; }
+        body.theme-light :is(.btn, .btn-danger, button.bg-gradient-to-r, a.bg-gradient-to-r, .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-purple-500, .bg-purple-600, .bg-amber-500, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr),
+        body.theme-light :is(.btn, .btn-danger, button.bg-gradient-to-r, a.bg-gradient-to-r, .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-purple-500, .bg-purple-600, .bg-amber-500, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr) * { color: #ffffff !important; }
 
+        /* Light Mode Palette Modal */
+        body.theme-light #player-palette-card { background: linear-gradient(155deg, #ffffff 0%, #f1f6ff 100%) !important; color: #0f172a !important; border-color: rgba(99, 102, 241, 0.32) !important; }
+        body.theme-light #palette-card-header { border-bottom-color: rgba(15, 23, 42, 0.12) !important; }
+        body.theme-light #palette-legend-box { background: #f1f5f9 !important; border-color: rgba(148, 163, 184, 0.35) !important; color: #334155 !important; }
+        body.theme-light .pal-num-btn.pal-status-not-visited { background: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+
+        /* ========================================================= */
+        /* COMPREHENSIVE READING MODE (WARM SEPIA)                   */
+        /* ========================================================= */
+        html[data-theme="reading"] {
+            color-scheme: light !important;
+            background-color: #f4ecd8 !important;
+        }
+        html[data-theme="reading"] body,
+        body.theme-reading {
+            color-scheme: light !important;
+            background: #f4ecd8 !important;
+            background-color: #f4ecd8 !important;
+            color: #2b1e14 !important;
+        }
         body.theme-reading header { background-color: rgba(251, 246, 233, 0.98) !important; border-color: rgba(88, 62, 34, 0.16) !important; color: #2b1e14 !important; }
+        body.theme-reading header h1 { background-image: linear-gradient(to right, #92400e, #b45309) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
         body.theme-reading .card { background-color: #fbf6e9 !important; border-color: rgba(88, 62, 34, 0.16) !important; color: #2b1e14 !important; box-shadow: 0 4px 14px rgba(60, 42, 20, 0.08) !important; }
         body.theme-reading [class*="bg-slate-950"] { background-color: #efe4c8 !important; }
         body.theme-reading [class*="bg-slate-900"] { background-color: #fbf6e9 !important; }
@@ -151,6 +321,8 @@
         body.theme-reading [class*="from-blue-950"], body.theme-reading [class*="from-indigo-950"], body.theme-reading [class*="from-amber-950"] { background-image: none !important; background-color: #efe4c8 !important; }
         body.theme-reading input:not([type="checkbox"]):not([type="radio"]), body.theme-reading select, body.theme-reading textarea { background-color: #fffdf7 !important; color: #2b1e14 !important; border-color: #cbb994 !important; }
         body.theme-reading input::placeholder, body.theme-reading textarea::placeholder { color: #7a6855 !important; opacity: 1 !important; }
+        body.theme-reading .draft-seq-input { background-color: #f4e8c8 !important; color: #7c2d12 !important; border-color: #cbb994 !important; }
+        body.theme-reading .draft-drag-handle { color: #7a6855 !important; background: rgba(122, 104, 85, 0.14) !important; }
         body.theme-reading .btn-secondary:not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-red-"]) { background-color: #e3d5b7 !important; color: #2b1e14 !important; border: 1px solid #c9b793 !important; }
         body.theme-reading .btn-secondary:not([class*="bg-amber-"]):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-red-"]):hover { background-color: #d6c5a1 !important; }
         body.theme-reading .text-white, body.theme-reading [class*="text-slate-100"], body.theme-reading [class*="text-slate-200"], body.theme-reading [class*="text-slate-300"] { color: #2b1e14 !important; }
@@ -170,8 +342,14 @@
         body.theme-reading .test-opt { background: #fbf6e9 !important; border-color: #cbb994 !important; color: #2b1e14 !important; }
         body.theme-reading .test-opt:hover { background: #efe4c8 !important; border-color: #8b5e34 !important; }
         body.theme-reading .toast { background: #fbf6e9 !important; color: #2b1e14 !important; border-color: #8b5e34 !important; box-shadow: 0 10px 25px rgba(60, 42, 20, 0.18) !important; }
-        body.theme-reading :is(.btn, .btn-danger, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-600, .bg-rose-600, .bg-rose-700, .bg-purple-600, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr),
-        body.theme-reading :is(.btn, .btn-danger, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-600, .bg-rose-600, .bg-rose-700, .bg-purple-600, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr) * { color: #ffffff !important; }
+        body.theme-reading :is(.btn, .btn-danger, button.bg-gradient-to-r, a.bg-gradient-to-r, .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-purple-500, .bg-purple-600, .bg-amber-500, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr),
+        body.theme-reading :is(.btn, .btn-danger, button.bg-gradient-to-r, a.bg-gradient-to-r, .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-indigo-700, .bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-purple-500, .bg-purple-600, .bg-amber-500, .bg-amber-600, [class*="bg-amber-700"], [class*="bg-indigo-700"], .bg-cyan-600, .bg-violet-600, .bg-red-800, .bg-gradient-to-tr) * { color: #ffffff !important; }
+
+        /* Reading Mode Palette Modal */
+        body.theme-reading #player-palette-card { background: #fbf6e9 !important; color: #2b1e14 !important; border-color: rgba(139, 94, 52, 0.35) !important; }
+        body.theme-reading #palette-card-header { border-bottom-color: rgba(88, 62, 34, 0.18) !important; }
+        body.theme-reading #palette-legend-box { background: #efe4c8 !important; border-color: rgba(88, 62, 34, 0.18) !important; color: #3b2a18 !important; }
+        body.theme-reading .pal-num-btn.pal-status-not-visited { background: #e8dcc0 !important; border-color: #cbb994 !important; color: #2b1e14 !important; }
 
         /* Quiz & Test Player Option Highlights (must come AFTER .test-opt in Light & Reading modes) */
         body.theme-light .test-opt.opt-correct,
@@ -194,16 +372,8 @@
         body.theme-reading .test-opt.opt-wrong .opt-letter {
             color: #b91c1c !important;
         }
-
-        /* Explicit Standalone Question Palette Modal Visibility Rule (immune to Tailwind .hidden order) */
-        #player-palette-modal:not(.hidden) {
-            display: flex !important;
-        }
-
-        /* Keep Print Overlay Paper pure white/black in all themes */
-        #view-print-overlay, #printOverlayContent { background-color: #ffffff !important; color: #000000 !important; }
-        #view-print-overlay .no-print { background-color: #0f172a !important; color: #ffffff !important; }
-        #view-print-overlay .no-print, #view-print-overlay .no-print * { color: #ffffff !important; }
+    </style>
+    <style>
 
         /* OFFICIAL GOVERNMENT EXAM PAPER IN-APP & PRINT STYLES */
         @media print {
@@ -690,13 +860,16 @@
 
                 <!-- ADDED QUESTIONS IN DRAFT -->
                 <div class="mt-5">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-sm">Added Questions in Current Draft (<span id="draft-count" class="text-blue-400">0</span>)</h3>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <div>
+                            <h3 class="font-bold text-sm">Added Questions in Current Draft (<span id="draft-count" class="text-blue-400">0</span>)</h3>
+                            <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-arrows-up-down-left-right text-blue-400 mr-1"></i>Type # number or hold &amp; drag <i class="fa-solid fa-grip-vertical mx-0.5"></i> to change question order</p>
+                        </div>
                         <div class="text-[11px] text-slate-400 flex items-center gap-2">
                             <button onclick="clearCurrentDraft()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-broom mr-1"></i>Clear Draft</button>
                         </div>
                     </div>
-                    <div id="admin-draft-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    <div id="admin-draft-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
                         <p class="text-slate-500 text-xs text-center py-4 bg-slate-950 rounded-xl">No questions in draft yet. Use the form above or pick from Question Bank.</p>
                     </div>
                 </div>
@@ -922,13 +1095,13 @@
                     </div>
 
                     <div class="flex items-center gap-1.5 flex-shrink-0">
-                        <!-- Palette Toggle Button -->
-                        <button onclick="toggleResponsivePalette()" class="h-8 px-3 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-xs font-bold flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-table-cells"></i> <span>Palette</span>
+                        <!-- Compact Icon-Type Palette Toggle Button -->
+                        <button type="button" id="player-palette-toggle-btn" onclick="toggleResponsivePalette()" title="Question Palette" aria-label="Question Palette" class="w-9 h-8 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-sm flex items-center justify-center transition shadow-sm">
+                            <i class="fa-solid fa-table-cells"></i>
                         </button>
 
                         <!-- Finish Test Button -->
-                        <button onclick="submitTest()" class="h-8 px-3.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
+                        <button type="button" onclick="submitTest()" class="h-8 px-3.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md transition">
                             <i class="fa-solid fa-flag-checkered"></i> <span>Finish</span>
                         </button>
                     </div>
@@ -1030,9 +1203,9 @@
                 <div class="card p-3 space-y-2">
                     <label class="block text-xs font-semibold text-blue-300 uppercase tracking-wider">Select Theme</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="theme-btn-dark" onclick="setAppTheme('dark')" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-moon"></i> Dark</button>
-                        <button id="theme-btn-light" onclick="setAppTheme('light')" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-sun"></i> Light</button>
-                        <button id="theme-btn-reading" onclick="setAppTheme('reading')" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-book"></i> Reading</button>
+                        <button type="button" id="theme-btn-dark" onclick="setAppTheme('dark', true)" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-moon"></i> Dark</button>
+                        <button type="button" id="theme-btn-light" onclick="setAppTheme('light', true)" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-sun"></i> Light</button>
+                        <button type="button" id="theme-btn-reading" onclick="setAppTheme('reading', true)" class="btn-secondary text-xs py-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-book"></i> Reading</button>
                     </div>
                 </div>
 
@@ -1169,45 +1342,45 @@
 
     </main>
 
-    <!-- RESPONSIVE QUESTION PALETTE MODAL / OVERLAY (Same proven structure as Exit/Play Mode modals) -->
-    <div id="player-palette-modal" onclick="if(event.target === this) closeResponsivePalette()" class="fixed inset-0 bg-black/80 z-[9990] hidden flex items-center justify-center p-4">
-        <div class="card w-full max-w-md p-4 space-y-3 rounded-2xl shadow-2xl bg-slate-900 border border-indigo-500/30" style="max-height: 85vh; overflow-y: auto; -webkit-overflow-scrolling: touch;">
-            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-                <div class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid fa-table-cells text-indigo-400 flex-shrink-0"></i>
-                    <h3 class="text-sm font-bold text-white m-0 leading-tight truncate">Question Palette</h3>
+    <!-- RESPONSIVE QUESTION PALETTE MODAL / OVERLAY (Explicit Block + JS Pixel Sizing for Android WebView & Web) -->
+    <div id="player-palette-modal" onclick="if(event.target === this) closeResponsivePalette()" class="hidden" style="display:none;">
+        <div id="player-palette-card">
+            <div id="palette-card-header">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    <i class="fa-solid fa-table-cells text-indigo-400" style="flex-shrink:0;"></i>
+                    <h3 style="font-size:14px; font-weight:700; margin:0; line-height:1.25;">Question Palette</h3>
                 </div>
-                <button type="button" onclick="closeResponsivePalette()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs flex-shrink-0">
+                <button type="button" onclick="closeResponsivePalette()" aria-label="Close Palette" style="width:32px; height:32px; border-radius:9999px; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; flex-shrink:0;" class="bg-slate-800 text-slate-300">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Status Legend with Live Counts -->
-            <div class="grid grid-cols-2 gap-1.5 text-[10px] text-slate-300 bg-slate-950 p-2.5 rounded-xl border border-white/5">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block flex-shrink-0"></span>
-                    <span>Answered (<strong id="palCountAnswered" class="text-emerald-300">0</strong>)</span>
+            <div id="palette-legend-box">
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="width:11px; height:11px; border-radius:9999px; background:#10b981; display:inline-block; flex-shrink:0;"></span>
+                    <span>Answered (<strong id="palCountAnswered">0</strong>)</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-rose-500 inline-block flex-shrink-0"></span>
-                    <span>Not Answered (<strong id="palCountNotAnswered" class="text-rose-300">0</strong>)</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="width:11px; height:11px; border-radius:9999px; background:#f43f5e; display:inline-block; flex-shrink:0;"></span>
+                    <span>Not Answered (<strong id="palCountNotAnswered">0</strong>)</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-purple-500 inline-block flex-shrink-0"></span>
-                    <span>Marked (<strong id="palCountMarked" class="text-purple-300">0</strong>)</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="width:11px; height:11px; border-radius:9999px; background:#8b5cf6; display:inline-block; flex-shrink:0;"></span>
+                    <span>Marked (<strong id="palCountMarked">0</strong>)</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-slate-700 inline-block flex-shrink-0"></span>
-                    <span>Not Visited (<strong id="palCountNotVisited" class="text-slate-300">0</strong>)</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="width:11px; height:11px; border-radius:9999px; background:#64748b; display:inline-block; flex-shrink:0;"></span>
+                    <span>Not Visited (<strong id="palCountNotVisited">0</strong>)</span>
                 </div>
             </div>
 
             <!-- Scrollable Question Grid -->
-            <div id="palette-scroll-wrap" style="max-height: 45vh; min-height: 110px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 4px 2px 0;">
-                <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 p-0.5 w-full"></div>
+            <div id="palette-scroll-wrap">
+                <div id="palette-grid"></div>
             </div>
 
-            <button type="button" onclick="closeResponsivePalette()" class="btn-secondary w-full py-2.5 text-xs font-bold rounded-xl">
+            <button type="button" onclick="closeResponsivePalette()" class="btn-secondary w-full py-2.5 text-xs font-bold rounded-xl" style="width:100%; display:block; text-align:center;">
                 Close Palette
             </button>
         </div>
@@ -1883,6 +2056,17 @@
         <div class="card max-w-lg w-full radiant-glow p-5 space-y-4">
             <h3 class="font-bold text-base text-blue-300"><i class="fa-solid fa-code mr-1.5"></i> Import JSON Test</h3>
             <p class="text-xs opacity-80">Upload a JSON file or paste your JSON code directly below:</p>
+
+            <div id="jsonImportModeHint" class="hidden p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-[11px] text-emerald-300 space-y-1.5">
+                <div class="flex items-center gap-1.5 font-semibold">
+                    <i class="fa-solid fa-circle-plus text-emerald-400"></i>
+                    <span id="jsonImportModeHintText">Imported questions will be added to your current draft.</span>
+                </div>
+                <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer pt-0.5">
+                    <input type="checkbox" id="modalJsonReplaceDraft" class="rounded">
+                    <span>Replace existing draft instead of adding</span>
+                </label>
+            </div>
             
             <div class="space-y-3">
                 <div>
@@ -1897,7 +2081,7 @@
             </div>
 
             <div class="flex space-x-2 pt-2">
-                <button onclick="confirmImportJson()" class="btn flex-1 justify-center text-xs">Import into Draft</button>
+                <button id="modalJsonImportSubmitBtn" onclick="confirmImportJson()" class="btn flex-1 justify-center text-xs">Import into Draft</button>
                 <button onclick="closeJsonImportModal()" class="btn-secondary flex-1 justify-center text-xs">Cancel</button>
             </div>
         </div>
@@ -3067,10 +3251,44 @@
             }
         }
 
-        function setAppTheme(mode) {
+        function ensureThemeStylesLast() {
+            try {
+                const themeStyle = document.getElementById('examvault-theme-style');
+                if (themeStyle && document.head && document.head.lastElementChild !== themeStyle) {
+                    document.head.appendChild(themeStyle);
+                }
+            } catch (e) {}
+        }
+
+        function setAppTheme(mode, showFeedback = false) {
             const normalized = (mode === 'light' || mode === 'reading') ? mode : 'dark';
-            document.body.className = `theme-${normalized} min-h-screen flex flex-col selection:bg-blue-500 selection:text-white`;
-            localStorage.setItem('examvault_theme', normalized);
+            ensureThemeStylesLast();
+
+            document.documentElement.setAttribute('data-theme', normalized);
+            document.documentElement.style.colorScheme = (normalized === 'dark') ? 'dark' : 'light';
+            document.body.classList.remove('theme-dark', 'theme-light', 'theme-reading');
+            document.body.classList.add(`theme-${normalized}`);
+
+            if (normalized === 'light') {
+                document.documentElement.style.backgroundColor = '#eaf1fc';
+                document.body.style.background = 'linear-gradient(160deg, #e7f0fd 0%, #eff4fb 48%, #edeefe 100%)';
+                document.body.style.color = '#0f172a';
+            } else if (normalized === 'reading') {
+                document.documentElement.style.backgroundColor = '#f4ecd8';
+                document.body.style.background = '#f4ecd8';
+                document.body.style.color = '#2b1e14';
+            } else {
+                document.documentElement.style.backgroundColor = '#030712';
+                document.body.style.background = '#030712';
+                document.body.style.color = '#f9fafb';
+            }
+
+            try {
+                localStorage.setItem('examvault_theme', normalized);
+            } catch (e) {
+                console.warn('Could not persist theme preference:', e);
+            }
+
             ['dark', 'light', 'reading'].forEach(t => {
                 const btn = document.getElementById(`theme-btn-${t}`);
                 if (btn) {
@@ -3079,11 +3297,33 @@
                         : 'btn-secondary text-xs py-2 flex items-center justify-center gap-1.5';
                 }
             });
+
+            if (showFeedback && typeof showToast === 'function') {
+                const label = normalized === 'light' ? 'Light Mode' : (normalized === 'reading' ? 'Reading Mode' : 'Dark Mode');
+                showToast(`Switched to ${label}`, 'info');
+            }
         }
 
         function openJsonImportModal() {
             document.getElementById('modalJsonPasteArea').value = '';
             document.getElementById('modalJsonFileInput').value = '';
+            const replaceCb = document.getElementById('modalJsonReplaceDraft');
+            if (replaceCb) replaceCb.checked = false;
+
+            const existingCount = Array.isArray(adminDraftTest?.questions) ? adminDraftTest.questions.length : 0;
+            const hintBox = document.getElementById('jsonImportModeHint');
+            const hintText = document.getElementById('jsonImportModeHintText');
+            const submitBtn = document.getElementById('modalJsonImportSubmitBtn');
+            if (hintBox && hintText) {
+                if (existingCount > 0) {
+                    hintText.innerText = `Current draft has ${existingCount} question(s). New questions will be added to it.`;
+                    hintBox.classList.remove('hidden');
+                    if (submitBtn) submitBtn.innerText = 'Add to Current Draft';
+                } else {
+                    hintBox.classList.add('hidden');
+                    if (submitBtn) submitBtn.innerText = 'Import into Draft';
+                }
+            }
             document.getElementById('json-import-modal').classList.remove('hidden');
         }
 
@@ -3094,13 +3334,19 @@
         async function confirmImportJson() {
             const pasteText = document.getElementById('modalJsonPasteArea').value.trim();
             const fileInput = document.getElementById('modalJsonFileInput');
+            const replaceExisting = document.getElementById('modalJsonReplaceDraft')?.checked === true;
+            const importOpts = { append: !replaceExisting };
 
             if(pasteText) {
                 try {
                     const parsedData = JSON.parse(pasteText);
-                    await loadDataIntoAdminDraft(parsedData, "Pasted JSON Test");
+                    const res = await loadDataIntoAdminDraft(parsedData, "Pasted JSON Test", importOpts);
                     closeJsonImportModal();
-                    showToast('Successfully imported JSON into Draft & Bank!', 'success');
+                    if (res && res.mode === 'appended') {
+                        showToast(`Added ${res.addedCount} question(s) to current draft (Total: ${res.totalCount})!`, 'success');
+                    } else {
+                        showToast(`Successfully imported ${res ? res.totalCount : ''} question(s) into Draft & Bank!`, 'success');
+                    }
                 } catch(err) {
                     alert('Import Note: ' + err.message);
                 }
@@ -3110,13 +3356,17 @@
                 reader.onload = async function(e) {
                     try {
                         const parsedData = JSON.parse(e.target.result);
-                        await loadDataIntoAdminDraft(parsedData, file.name.replace('.json', ''));
+                        const res = await loadDataIntoAdminDraft(parsedData, file.name.replace(/\.json$/i, ''), importOpts);
                         closeJsonImportModal();
-                        showToast(`Successfully imported "${file.name}"!`, 'success');
+                        if (res && res.mode === 'appended') {
+                            showToast(`Added ${res.addedCount} question(s) from "${file.name}" (Total: ${res.totalCount})!`, 'success');
+                        } else {
+                            showToast(`Successfully imported "${file.name}" (${res ? res.totalCount : 0} Qs)!`, 'success');
+                        }
                     } catch(err) {
                         alert('Import Note: ' + err.message);
                     }
-                }
+                };
                 reader.readAsText(file);
             } else {
                 alert('Please paste JSON code or select a file.');
@@ -3242,26 +3492,41 @@
             return false;
         }
 
-        async function loadDataIntoAdminDraft(rawData, defaultTitle) {
+        async function loadDataIntoAdminDraft(rawData, defaultTitle, options = {}) {
             const adapted = universalJSONAdapter(rawData, defaultTitle);
             
             // Automatically downscale and compress any heavy images from imported JSON
             await compressQuestionsImagesInPlace(adapted.questions);
 
-            adminDraftTest = adapted;
-            document.getElementById('admin-test-title').value = adminDraftTest.title;
-            document.getElementById('admin-test-duration').value = adminDraftTest.durationMinutes;
-            document.getElementById('admin-pos-marks').value = adminDraftTest.positiveMarks;
-            document.getElementById('admin-neg-marks').value = adminDraftTest.negativeMarks;
-            
-            // Check if matching test already exists in localSavedTests
-            const matchedFile = localSavedTests.find(t => t.name.trim().toLowerCase() === adapted.title.trim().toLowerCase());
-            if(matchedFile) {
-                currentlyEditingFileId = matchedFile.id;
-                safeStorageSetItem('examvault_active_file_id', matchedFile.id);
+            const hasExistingDraft = Array.isArray(adminDraftTest?.questions) && adminDraftTest.questions.length > 0;
+            const shouldAppend = options.append === true && hasExistingDraft;
+            const addedCount = Array.isArray(adapted.questions) ? adapted.questions.length : 0;
+
+            if (shouldAppend) {
+                // Keep existing draft questions and append newly imported ones at the end
+                adminDraftTest.questions = adminDraftTest.questions.concat(adapted.questions);
+                const titleInput = document.getElementById('admin-test-title');
+                const currentTitle = (titleInput?.value || adminDraftTest.title || '').trim();
+                if ((!currentTitle || currentTitle === 'CG Exam Mock Test') && adapted.title && adapted.title !== 'Custom Test') {
+                    adminDraftTest.title = adapted.title;
+                    if (titleInput) titleInput.value = adapted.title;
+                }
             } else {
-                currentlyEditingFileId = null;
-                try { localStorage.removeItem('examvault_active_file_id'); } catch(e){}
+                adminDraftTest = adapted;
+                document.getElementById('admin-test-title').value = adminDraftTest.title;
+                document.getElementById('admin-test-duration').value = adminDraftTest.durationMinutes;
+                document.getElementById('admin-pos-marks').value = adminDraftTest.positiveMarks;
+                document.getElementById('admin-neg-marks').value = adminDraftTest.negativeMarks;
+
+                // Check if matching test already exists in localSavedTests
+                const matchedFile = localSavedTests.find(t => t.name.trim().toLowerCase() === adapted.title.trim().toLowerCase());
+                if(matchedFile) {
+                    currentlyEditingFileId = matchedFile.id;
+                    safeStorageSetItem('examvault_active_file_id', matchedFile.id);
+                } else {
+                    currentlyEditingFileId = null;
+                    try { localStorage.removeItem('examvault_active_file_id'); } catch(e){}
+                }
             }
 
             // Fast O(N) sync into Question Bank with single persistence write
@@ -3271,6 +3536,12 @@
             renderAdminDraftList();
             refreshHeaderAndBadges();
             updateActiveEditingFileBanner();
+
+            return {
+                addedCount: addedCount,
+                totalCount: adminDraftTest.questions.length,
+                mode: shouldAppend ? 'appended' : 'replaced'
+            };
         }
 
         function universalJSONAdapter(rawData, sourceTitle) {
@@ -3918,17 +4189,202 @@
             window.scrollTo({ top: 150, behavior: 'smooth' });
         }
 
-        function renderAdminDraftList() {
+        let draftDragSourceIdx = -1;
+        let draftTouchDragState = null;
+
+        function moveDraftQuestionToPosition(fromIdx, newPosOneBased) {
+            const qs = adminDraftTest?.questions;
+            if (!Array.isArray(qs) || qs.length < 2) return;
+            const total = qs.length;
+            if (fromIdx < 0 || fromIdx >= total) return;
+
+            let targetPos = parseInt(newPosOneBased, 10);
+            if (isNaN(targetPos)) {
+                renderAdminDraftList();
+                return;
+            }
+            targetPos = Math.max(1, Math.min(total, targetPos));
+            const toIdx = targetPos - 1;
+            if (toIdx === fromIdx) {
+                renderAdminDraftList();
+                return;
+            }
+
+            // Keep editingQuestionIndex in sync if user is currently editing a draft question
+            const editEl = document.getElementById('editingQuestionIndex');
+            let currentEditIdx = editEl ? parseInt(editEl.value, 10) : -1;
+            if (!isNaN(currentEditIdx) && currentEditIdx >= 0) {
+                if (currentEditIdx === fromIdx) {
+                    currentEditIdx = toIdx;
+                } else if (fromIdx < currentEditIdx && toIdx >= currentEditIdx) {
+                    currentEditIdx -= 1;
+                } else if (fromIdx > currentEditIdx && toIdx <= currentEditIdx) {
+                    currentEditIdx += 1;
+                }
+                if (editEl) editEl.value = String(currentEditIdx);
+                const heading = document.getElementById('formActionHeading');
+                if (heading && heading.innerText.startsWith('Edit Question #')) {
+                    heading.innerText = `Edit Question #${currentEditIdx + 1}`;
+                }
+            }
+
+            const [moved] = qs.splice(fromIdx, 1);
+            qs.splice(toIdx, 0, moved);
+
+            autoSaveDraftState();
+            renderAdminDraftList(toIdx);
+            showToast(`Moved Question #${fromIdx + 1} → #${toIdx + 1}`, 'info');
+        }
+
+        function onDraftSeqInputCommit(inputEl, fromIdx) {
+            const val = parseInt(inputEl.value, 10);
+            if (isNaN(val) || val === fromIdx + 1) {
+                inputEl.value = String(fromIdx + 1);
+                return;
+            }
+            moveDraftQuestionToPosition(fromIdx, val);
+        }
+
+        function initDraftListDragAndTouch() {
             const list = document.getElementById('admin-draft-list');
-            document.getElementById('draft-count').innerText = adminDraftTest.questions.length;
-            if(adminDraftTest.questions.length === 0) {
+            if (!list) return;
+            const items = list.querySelectorAll('.draft-q-item');
+
+            items.forEach((item) => {
+                const idx = parseInt(item.dataset.draftIndex, 10);
+
+                // Desktop HTML5 Drag & Drop
+                item.addEventListener('dragstart', (e) => {
+                    if (e.target && e.target.tagName === 'INPUT') {
+                        e.preventDefault();
+                        return;
+                    }
+                    draftDragSourceIdx = idx;
+                    item.classList.add('draft-q-dragging');
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+                    }
+                });
+
+                item.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    if (draftDragSourceIdx === -1 || draftDragSourceIdx === idx) return;
+                    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                    list.querySelectorAll('.draft-q-drop-target').forEach(el => el.classList.remove('draft-q-drop-target'));
+                    item.classList.add('draft-q-drop-target');
+                });
+
+                item.addEventListener('dragleave', () => {
+                    item.classList.remove('draft-q-drop-target');
+                });
+
+                item.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    item.classList.remove('draft-q-drop-target');
+                    const fromIdx = draftDragSourceIdx;
+                    draftDragSourceIdx = -1;
+                    if (fromIdx >= 0 && fromIdx !== idx) {
+                        moveDraftQuestionToPosition(fromIdx, idx + 1);
+                    }
+                });
+
+                item.addEventListener('dragend', () => {
+                    draftDragSourceIdx = -1;
+                    list.querySelectorAll('.draft-q-dragging, .draft-q-drop-target').forEach(el => {
+                        el.classList.remove('draft-q-dragging', 'draft-q-drop-target');
+                    });
+                });
+
+                // Mobile Touch Hold & Drag on Drag Handle
+                const handle = item.querySelector('.draft-drag-handle');
+                if (handle) {
+                    handle.addEventListener('touchstart', (e) => {
+                        if (!e.touches || e.touches.length !== 1) return;
+                        e.preventDefault();
+                        draftTouchDragState = {
+                            fromIdx: idx,
+                            targetIdx: idx,
+                            sourceEl: item
+                        };
+                        item.classList.add('draft-q-dragging');
+                    }, { passive: false });
+
+                    handle.addEventListener('touchmove', (e) => {
+                        if (!draftTouchDragState || !e.touches || e.touches.length !== 1) return;
+                        e.preventDefault();
+                        const touchY = e.touches[0].clientY;
+
+                        // Smooth auto-scroll inside #admin-draft-list when dragging near top/bottom edge
+                        const listRect = list.getBoundingClientRect();
+                        if (touchY < listRect.top + 36) list.scrollTop -= 12;
+                        else if (touchY > listRect.bottom - 36) list.scrollTop += 12;
+
+                        const allRows = Array.from(list.querySelectorAll('.draft-q-item'));
+                        let bestIdx = draftTouchDragState.fromIdx;
+                        let bestEl = null;
+                        for (let i = 0; i < allRows.length; i++) {
+                            const r = allRows[i].getBoundingClientRect();
+                            const mid = r.top + r.height / 2;
+                            if (touchY >= r.top && touchY <= r.bottom) {
+                                bestIdx = parseInt(allRows[i].dataset.draftIndex, 10);
+                                bestEl = allRows[i];
+                                break;
+                            } else if (touchY < mid) {
+                                bestIdx = parseInt(allRows[i].dataset.draftIndex, 10);
+                                bestEl = allRows[i];
+                                break;
+                            }
+                            bestIdx = parseInt(allRows[i].dataset.draftIndex, 10);
+                            bestEl = allRows[i];
+                        }
+
+                        draftTouchDragState.targetIdx = bestIdx;
+                        allRows.forEach(el => el.classList.remove('draft-q-drop-target'));
+                        if (bestEl && bestIdx !== draftTouchDragState.fromIdx) {
+                            bestEl.classList.add('draft-q-drop-target');
+                        }
+                    }, { passive: false });
+
+                    const finishTouchDrag = () => {
+                        if (!draftTouchDragState) return;
+                        const { fromIdx, targetIdx } = draftTouchDragState;
+                        draftTouchDragState = null;
+                        list.querySelectorAll('.draft-q-dragging, .draft-q-drop-target').forEach(el => {
+                            el.classList.remove('draft-q-dragging', 'draft-q-drop-target');
+                        });
+                        if (fromIdx >= 0 && targetIdx >= 0 && fromIdx !== targetIdx) {
+                            moveDraftQuestionToPosition(fromIdx, targetIdx + 1);
+                        }
+                    };
+                    handle.addEventListener('touchend', finishTouchDrag);
+                    handle.addEventListener('touchcancel', finishTouchDrag);
+                }
+            });
+        }
+
+        function renderAdminDraftList(highlightIndex = -1) {
+            const list = document.getElementById('admin-draft-list');
+            const total = adminDraftTest.questions.length;
+            document.getElementById('draft-count').innerText = total;
+            if(total === 0) {
                 list.innerHTML = `<p class="text-slate-500 text-xs text-center py-4 bg-slate-950 rounded-xl">No questions in draft yet. Use the form above or pick from Question Bank.</p>`;
                 return;
             }
             list.innerHTML = adminDraftTest.questions.map((q, idx) => `
-                <div class="card p-2.5 flex flex-col sm:flex-row justify-between sm:items-center text-xs gap-2 border border-white/10 hover:border-blue-500/40 transition">
+                <div class="card draft-q-item p-2.5 flex flex-col sm:flex-row justify-between sm:items-center text-xs gap-2 border border-white/10 hover:border-blue-500/40 transition ${idx === highlightIndex ? 'draft-q-just-moved' : ''}" data-draft-index="${idx}" draggable="true">
                     <div class="flex items-center space-x-2 overflow-hidden min-w-0 flex-1">
-                        <span class="text-blue-400 font-bold flex-shrink-0">#${idx+1}</span>
+                        <span class="draft-drag-handle" title="Hold & drag to reorder" aria-label="Drag to reorder question ${idx + 1}">
+                            <i class="fa-solid fa-grip-vertical text-xs"></i>
+                        </span>
+                        <div class="flex items-center gap-0.5 flex-shrink-0" title="Type sequence number (1-${total}) and press Enter">
+                            <span class="text-blue-400 font-bold text-[11px]">#</span>
+                            <input type="number" min="1" max="${total}" value="${idx + 1}" class="draft-seq-input"
+                                onclick="this.select()"
+                                onchange="onDraftSeqInputCommit(this, ${idx})"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }"
+                                aria-label="Question sequence number">
+                        </div>
                         <span class="badge-subject-tag text-[9px] flex-shrink-0">${escapeHtml(q.subjectTag || 'General')}</span>
                         <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold flex-shrink-0">${q.type || 'standard'}</span>
                         <span class="truncate font-medium text-slate-200 min-w-0 flex-1">${escapeHtml((q.question?.en || q.question?.hi || q.passage?.en || q.passage?.hi || q.statementData?.intro?.en || q.statementData?.intro?.hi || q.tableData?.intro?.en || q.assertion?.en || "Structured Q").substring(0, 60))}...</span>
@@ -3939,11 +4395,28 @@
                     </div>
                 </div>
             `).join('');
-            triggerMathJax();
+            initDraftListDragAndTouch();
+            if (highlightIndex >= 0) {
+                const movedRow = list.querySelector(`.draft-q-item[data-draft-index="${highlightIndex}"]`);
+                if (movedRow) {
+                    try { movedRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+                    setTimeout(() => movedRow.classList.remove('draft-q-just-moved'), 1100);
+                }
+            }
+            triggerMathJax(list);
         }
 
         function removeDraftQuestion(index) {
+            const editEl = document.getElementById('editingQuestionIndex');
+            const currentEditIdx = editEl ? parseInt(editEl.value, 10) : -1;
             adminDraftTest.questions.splice(index, 1);
+            if (!isNaN(currentEditIdx) && currentEditIdx >= 0) {
+                if (currentEditIdx === index) {
+                    resetQuestionForm();
+                } else if (index < currentEditIdx && editEl) {
+                    editEl.value = String(currentEditIdx - 1);
+                }
+            }
             autoSaveDraftState();
             renderAdminDraftList();
             showToast('Question removed from current draft (still in Bank)', 'info');
@@ -7262,6 +7735,7 @@
         function exitPlayerConfirmed() {
             const modal = document.getElementById('player-exit-modal');
             if (modal) modal.classList.add('hidden');
+            closeResponsivePalette();
             if (timerInterval) clearInterval(timerInterval);
             switchView(previousViewBeforePlayer || 'filemanager');
         }
@@ -7518,7 +7992,11 @@
                 for (let i = 0; i < modalIds.length; i++) {
                     const mEl = document.getElementById(modalIds[i]);
                     if (mEl && !mEl.classList.contains('hidden')) {
-                        mEl.classList.add('hidden');
+                        if (modalIds[i] === 'player-palette-modal') {
+                            closeResponsivePalette();
+                        } else {
+                            mEl.classList.add('hidden');
+                        }
                         if (modalIds[i] === 'question-bank-picker-modal' && typeof renderAdminDraftList === 'function') {
                             renderAdminDraftList();
                         }
@@ -7648,26 +8126,26 @@
             }
             let cntAnswered = 0, cntNotAnswered = 0, cntMarked = 0, cntNotVisited = 0;
             if(qs.length === 0) {
-                grid.innerHTML = '<div class="col-span-5 sm:col-span-6 text-center text-xs text-slate-400 py-6">No questions found in this test.</div>';
+                grid.innerHTML = '<div style="grid-column: 1 / -1; text-align:center; font-size:12px; opacity:0.75; padding:24px 8px;">No questions found in this test.</div>';
             } else {
                 grid.innerHTML = qs.map((_, idx) => {
                     const status = questionStatus[idx] || 'not-visited';
-                    let bgClass = 'bg-slate-800 text-slate-200 border-slate-700';
+                    let statusClass = 'pal-status-not-visited';
                     if(status === 'answered') {
-                        bgClass = 'bg-emerald-600 text-white border-emerald-500 shadow-sm font-black';
+                        statusClass = 'pal-status-answered';
                         cntAnswered++;
                     } else if(status === 'not-answered') {
-                        bgClass = 'bg-rose-600 text-white border-rose-500 shadow-sm font-black';
+                        statusClass = 'pal-status-not-answered';
                         cntNotAnswered++;
                     } else if(status === 'marked') {
-                        bgClass = 'bg-purple-600 text-white border-purple-500 shadow-sm font-black';
+                        statusClass = 'pal-status-marked';
                         cntMarked++;
                     } else {
                         cntNotVisited++;
                     }
 
-                    const isCurrent = idx === currentQuestionIndex ? 'ring-2 ring-blue-400 font-black scale-105 shadow-md' : '';
-                    return `<button type="button" onclick="jumpToQuestion(${idx})" class="h-10 rounded-xl border text-xs font-bold flex items-center justify-center transition active:scale-95 ${bgClass} ${isCurrent}">${idx + 1}</button>`;
+                    const currentClass = idx === currentQuestionIndex ? 'pal-current' : '';
+                    return `<button type="button" onclick="jumpToQuestion(${idx})" class="pal-num-btn ${statusClass} ${currentClass}">${idx + 1}</button>`;
                 }).join('');
             }
             const elA = document.getElementById('palCountAnswered');
@@ -7680,25 +8158,47 @@
             if (elNV) elNV.innerText = String(cntNotVisited);
         }
 
+        function sizePaletteModal() {
+            const card = document.getElementById('player-palette-card');
+            const scrollWrap = document.getElementById('palette-scroll-wrap');
+            const vh = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 560);
+            const cardMaxH = Math.min(Math.floor(vh * 0.84), 680);
+            const gridMaxH = Math.max(200, cardMaxH - 195);
+            if (card) {
+                card.style.maxHeight = cardMaxH + 'px';
+            }
+            if (scrollWrap) {
+                scrollWrap.style.maxHeight = gridMaxH + 'px';
+                scrollWrap.style.minHeight = '140px';
+            }
+        }
+
         function toggleResponsivePalette() {
             const modal = document.getElementById('player-palette-modal');
-            if(modal) {
-                const wasHidden = modal.classList.contains('hidden');
-                if (wasHidden) {
-                    renderPalette();
-                    modal.classList.remove('hidden');
-                } else {
-                    modal.classList.add('hidden');
-                }
+            if(!modal) return;
+            const isClosed = modal.classList.contains('hidden') || modal.style.display === 'none';
+            if (isClosed) {
+                renderPalette();
+                sizePaletteModal();
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeResponsivePalette();
             }
         }
 
         function closeResponsivePalette() {
             const modal = document.getElementById('player-palette-modal');
-            if(modal) modal.classList.add('hidden');
+            if(modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+            document.body.style.overflow = '';
         }
 
         function submitTest() {
+            closeResponsivePalette();
             if(timerInterval) clearInterval(timerInterval);
             let correctCount = 0, wrongCount = 0;
             let totalQ = currentTest.questions.length;
@@ -7741,12 +8241,22 @@
 
         // Initialize application (File Manager opens first as home screen)
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('examvault_theme') || 'dark';
-            setAppTheme(savedTheme);
+            let savedTheme = 'dark';
+            try {
+                savedTheme = localStorage.getItem('examvault_theme') || 'dark';
+            } catch (e) {}
+            setAppTheme(savedTheme, false);
             cleanupAllStoredData();
             restoreDraftState();
             refreshHeaderAndBadges();
             switchView('filemanager');
+            setTimeout(ensureThemeStylesLast, 250);
+            setTimeout(ensureThemeStylesLast, 1000);
+        });
+        window.addEventListener('load', ensureThemeStylesLast);
+        window.addEventListener('resize', () => {
+            const modal = document.getElementById('player-palette-modal');
+            if (modal && !modal.classList.contains('hidden')) sizePaletteModal();
         });
     </script>
 </body>
