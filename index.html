@@ -476,6 +476,24 @@
         <div id="view-admin" class="hidden space-y-4">
             <div class="card p-4">
                 
+                <!-- QUIZ QUICK-EDIT MODE BANNER (Visible only when editing from Quiz Player) -->
+                <div id="quizEditModeBanner" class="hidden mb-3 p-3 bg-gradient-to-r from-amber-950/90 via-slate-900 to-orange-950/90 border border-amber-500/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shadow-lg">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center flex-shrink-0 shadow">
+                            <i class="fa-solid fa-pencil text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span id="quizEditBannerTitle" class="font-bold text-amber-300 block truncate text-xs sm:text-sm">Editing Quiz Question #1</span>
+                            <span class="text-[10px] text-slate-300 block">Changes auto-sync to Quiz, Question Bank &amp; all files containing this question</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button type="button" onclick="exitQuizEditMode(false)" class="btn-secondary text-xs py-1.5 px-3 font-bold flex items-center gap-1.5 rounded-lg">
+                            <i class="fa-solid fa-arrow-left text-[10px]"></i> <span>Back to Quiz</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Active File Editing Indicator Banner (Mobile Responsive) -->
                 <div id="activeEditingFileBanner" class="hidden mb-3 p-3 bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 border border-blue-500/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shadow-md">
                     <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -493,7 +511,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                <div id="adminStudioHeaderRow" class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <div>
                         <h2 class="text-lg font-bold flex items-center">
                             <i class="fa-solid fa-wand-magic-sparkles mr-2 text-blue-400"></i> Test Maker Studio
@@ -526,7 +544,7 @@
                 </div>
 
                 <!-- Test metadata parameters -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 card p-3 mb-4 text-xs">
+                <div id="adminTestMetaBlock" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 card p-3 mb-4 text-xs">
                     <div>
                         <label class="block text-[11px] opacity-75 mb-0.5">Test Title</label>
                         <input type="text" id="admin-test-title" onchange="autoSaveDraftState()" class="w-full bg-slate-900 border border-white/10 rounded p-1.5 text-white" value="CG Exam Mock Test">
@@ -560,10 +578,10 @@
                             </span>
                         </div>
                         <div class="flex items-center space-x-2">
-                            <button type="button" onclick="openQuestionBankPicker()" class="btn text-[11px] py-1.5 px-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold shadow-md flex items-center gap-1.5">
+                            <button id="formSearchBankBtn" type="button" onclick="openQuestionBankPicker()" class="btn text-[11px] py-1.5 px-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold shadow-md flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass"></i> Search Bank
                             </button>
-                            <button id="cancelEditBtn" onclick="resetQuestionForm()" class="btn-secondary text-xs hidden">Cancel Edit</button>
+                            <button id="cancelEditBtn" onclick="onCancelQuestionEditClick()" class="btn-secondary text-xs hidden">Cancel Edit</button>
                         </div>
                     </div>
                     <input type="hidden" id="editingQuestionIndex" value="-1">
@@ -598,7 +616,7 @@
                     <div id="structPassageBox" class="hidden space-y-3 text-xs bg-slate-900 p-3.5 rounded-lg border border-blue-500/30">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <span class="font-bold text-blue-300"><i class="fa-solid fa-book-open mr-1"></i> Shared Reading Passage & Image</span>
-                            <button type="button" onclick="addOrUpdateQuestionInDraft(true)" class="btn text-[11px] py-1.5 px-3 bg-indigo-700 hover:bg-indigo-600 font-bold"><i class="fa-solid fa-plus mr-1"></i> Add Next Question with Same Passage</button>
+                            <button id="adminPassageAddNextBtn" type="button" onclick="addOrUpdateQuestionInDraft(true)" class="btn text-[11px] py-1.5 px-3 bg-indigo-700 hover:bg-indigo-600 font-bold"><i class="fa-solid fa-plus mr-1"></i> Add Next Question with Same Passage</button>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
@@ -848,6 +866,54 @@
                         <div id="admin-expl-image-preview" class="mt-1 hidden"></div>
                     </div>
 
+                    <!-- QUIZ EDIT EXTRA ACTION: ADD THIS QUESTION TO EXISTING FILE OR CREATE NEW FILE -->
+                    <div id="quizEditAddToFileBox" class="hidden mt-3 p-3.5 rounded-xl bg-indigo-950/50 border border-indigo-500/40 space-y-3 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-folder-plus text-indigo-400"></i>
+                                <span class="font-bold text-indigo-300">Add This Question to a File / New File (Optional)</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-white/10">
+                                <button type="button" id="quizAddTabExistingBtn" onclick="switchQuizAddFileTab('existing')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-indigo-600 text-white transition">
+                                    Existing File
+                                </button>
+                                <button type="button" id="quizAddTabNewBtn" onclick="switchQuizAddFileTab('new')" class="px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-white transition">
+                                    + New File
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab 1: Existing File -->
+                        <div id="quizAddExistingPanel" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <select id="quizEditTargetFileSelect" class="flex-1 bg-slate-900 border border-white/10 rounded-lg p-2 text-white text-xs"></select>
+                            <button type="button" onclick="addQuizEditedQuestionToExistingFile()" class="btn bg-indigo-600 hover:bg-indigo-500 text-xs py-2 px-3.5 font-bold justify-center flex-shrink-0">
+                                <i class="fa-solid fa-file-circle-plus mr-1"></i> Add to Selected File
+                            </button>
+                        </div>
+
+                        <!-- Tab 2: Create New File -->
+                        <div id="quizAddNewPanel" class="hidden space-y-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] text-slate-400 mb-0.5 font-semibold">New File Name</label>
+                                    <input type="text" id="quizEditNewFileNameInput" placeholder="e.g. Important Questions / Revision Set" class="w-full bg-slate-900 border border-white/10 rounded-lg p-2 text-white text-xs">
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-0.5">
+                                        <label class="text-[10px] text-slate-400 font-semibold">Destination Folder</label>
+                                        <button type="button" onclick="promptCreateFolderForQuizEdit()" class="text-[10px] text-amber-400 hover:text-amber-300 font-bold">+ New Folder</button>
+                                    </div>
+                                    <select id="quizEditNewFileFolderSelect" class="w-full bg-slate-900 border border-white/10 rounded-lg p-2 text-white text-xs"></select>
+                                </div>
+                            </div>
+                            <button type="button" onclick="createNewFileFromQuizEditedQuestion()" class="btn bg-emerald-600 hover:bg-emerald-500 text-xs py-2 px-4 font-bold w-full sm:w-auto justify-center">
+                                <i class="fa-solid fa-file-circle-check mr-1"></i> Create New File &amp; Add Question
+                            </button>
+                        </div>
+
+                        <div id="quizEditAddedFilesStatus" class="hidden text-[11px] text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 rounded-lg px-2.5 py-1.5"></div>
+                    </div>
+
                     <div class="flex items-center gap-2 mt-3 flex-wrap">
                         <button onclick="addOrUpdateQuestionInDraft(false)" id="saveQuestionBtn" class="btn flex-1 justify-center text-xs py-2.5 font-bold">
                             <i class="fa-solid fa-plus mr-1"></i> Add Question to Draft & Save in Bank
@@ -859,7 +925,7 @@
                 </div>
 
                 <!-- ADDED QUESTIONS IN DRAFT -->
-                <div class="mt-5">
+                <div id="adminDraftListSection" class="mt-5">
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                         <div>
                             <h3 class="font-bold text-sm">Added Questions in Current Draft (<span id="draft-count" class="text-blue-400">0</span>)</h3>
@@ -1095,6 +1161,11 @@
                     </div>
 
                     <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <!-- Compact Stylish Modern Pencil Icon (Quiz Mode Question Editor) -->
+                        <button type="button" id="player-edit-question-btn" onclick="openQuizQuestionEditor()" title="Edit Current Question" aria-label="Edit Current Question" class="hidden w-9 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white border border-amber-400/50 text-xs items-center justify-center transition shadow-md active:scale-95">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+
                         <!-- Compact Icon-Type Palette Toggle Button -->
                         <button type="button" id="player-palette-toggle-btn" onclick="toggleResponsivePalette()" title="Question Palette" aria-label="Question Palette" class="w-9 h-8 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-sm flex items-center justify-center transition shadow-sm">
                             <i class="fa-solid fa-table-cells"></i>
@@ -3218,6 +3289,9 @@
 
         // View switcher
         function switchView(viewId) {
+            if (typeof quizEditSession !== 'undefined' && quizEditSession.active && viewId !== 'admin') {
+                restoreAdminViewAfterQuizEdit();
+            }
             if (viewId === 'settings' && currentActiveView !== 'settings') {
                 previousViewBeforeSettings = currentActiveView || 'filemanager';
             }
@@ -3242,7 +3316,9 @@
             } else if(viewId === 'settings') {
                 refreshHeaderAndBadges();
             } else if(viewId === 'admin') {
-                updateActiveEditingFileBanner();
+                if (!quizEditSession.active) {
+                    updateActiveEditingFileBanner();
+                }
                 updateSubjectDatalist();
             }
 
@@ -3842,24 +3918,34 @@
             });
         }
 
-        // Add or Update Question in Draft & Automatically Save in Question Bank Database!
-        function addOrUpdateQuestionInDraft(keepPassage = false) {
-            const editIdx = parseInt(document.getElementById('editingQuestionIndex').value);
+        // =========================================================
+        // QUIZ MODE QUICK-EDIT & UNIVERSAL PROPAGATION ENGINE
+        // =========================================================
+        let currentPlayingFileId = null;
+        let quizEditSession = {
+            active: false,
+            questionIndex: -1,
+            originalDbId: '',
+            originalFingerprint: '',
+            addedFiles: []
+        };
+
+        function buildQuestionDataFromForm() {
             const editingDbId = document.getElementById('editingQuestionDbId').value;
             const qType = document.getElementById('admin-q-type').value;
             const subjectTag = document.getElementById('admin-q-subject').value.trim() || "General";
             const pyqTag = document.getElementById('admin-q-pyq').value.trim() || "Exam PYQ";
-            
+
             const qEn = cleanLaTeX(document.getElementById('admin-q-en').value.trim());
             const qHi = cleanLaTeX(document.getElementById('admin-q-hi').value.trim());
-            
+
             const explEn = cleanLaTeX(document.getElementById('admin-q-expl-en').value.trim());
             const explHi = cleanLaTeX(document.getElementById('admin-q-expl-hi').value.trim());
             const explUrlVal = normalizeImageUrl(document.getElementById('admin-q-expl-image-url')?.value || '');
             const explImage = explUrlVal || document.getElementById('admin-q-expl-image-base64')?.value || tempExplanationImageBase64 || null;
             const qUrlVal = normalizeImageUrl(document.getElementById('admin-q-image-url')?.value || '');
             const image = qUrlVal || document.getElementById('admin-q-image-base64')?.value || tempQuestionImageBase64 || null;
-            
+
             const optsEn = [
                 cleanLaTeX(document.getElementById('admin-opt-en-0').value.trim()),
                 cleanLaTeX(document.getElementById('admin-opt-en-1').value.trim()),
@@ -3893,7 +3979,7 @@
                     hi: optsHi
                 },
                 optionImages: finalOptionImages,
-                correctAnswer: correct
+                correctAnswer: isNaN(correct) ? 0 : correct
             };
 
             if (!questionData.question) delete questionData.question;
@@ -3950,6 +4036,434 @@
                 };
             }
 
+            return questionData;
+        }
+
+        // Globally updates a question across Question Bank, ALL Saved Files, Current Draft, and Active Quiz!
+        function propagateQuestionUpdateEverywhere(updatedQuestion, originalDbId = '', originalFingerprint = '', playerQuestionIndex = -1) {
+            const now = new Date().toISOString();
+            const newFp = getQuestionFingerprint(updatedQuestion);
+            const matchIds = new Set([originalDbId, updatedQuestion.dbId].filter(Boolean));
+
+            const isMatchingQuestion = (candidate) => {
+                if (!candidate) return false;
+                if (candidate.dbId && matchIds.has(candidate.dbId)) return true;
+                const candFp = getQuestionFingerprint(candidate);
+                if (originalFingerprint && candFp && candFp === originalFingerprint) return true;
+                return false;
+            };
+
+            // 1. Update in Question Bank Database (matching old dbId, new dbId, old fingerprint, or new fingerprint)
+            let canonicalDbId = originalDbId || updatedQuestion.dbId || generateUid();
+            let bankMatchedIdx = -1;
+            for (let i = 0; i < questionBankDatabase.length; i++) {
+                const bq = questionBankDatabase[i];
+                const bFp = getQuestionFingerprint(bq);
+                if (isMatchingQuestion(bq) || (newFp && bFp === newFp)) {
+                    if (bankMatchedIdx === -1) {
+                        bankMatchedIdx = i;
+                        canonicalDbId = bq.dbId || canonicalDbId;
+                    }
+                }
+            }
+            updatedQuestion.dbId = canonicalDbId;
+            matchIds.add(canonicalDbId);
+
+            if (bankMatchedIdx >= 0) {
+                const existing = questionBankDatabase[bankMatchedIdx];
+                questionBankDatabase[bankMatchedIdx] = {
+                    ...JSON.parse(JSON.stringify(updatedQuestion)),
+                    dbId: canonicalDbId,
+                    createdAt: existing.createdAt || now,
+                    updatedAt: now
+                };
+                // Also update any duplicate bank record that matched the original id/fingerprint
+                for (let i = bankMatchedIdx + 1; i < questionBankDatabase.length; i++) {
+                    if (isMatchingQuestion(questionBankDatabase[i])) {
+                        questionBankDatabase[i] = {
+                            ...JSON.parse(JSON.stringify(updatedQuestion)),
+                            dbId: questionBankDatabase[i].dbId || canonicalDbId,
+                            createdAt: questionBankDatabase[i].createdAt || now,
+                            updatedAt: now
+                        };
+                    }
+                }
+            } else {
+                questionBankDatabase.push({
+                    ...JSON.parse(JSON.stringify(updatedQuestion)),
+                    dbId: canonicalDbId,
+                    createdAt: now,
+                    updatedAt: now
+                });
+            }
+            safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
+
+            // 2. Update inside ALL Saved Test Files (localSavedTests) containing this question
+            let updatedFilesCount = 0;
+            for (let f = 0; f < localSavedTests.length; f++) {
+                const file = localSavedTests[f];
+                const qs = Array.isArray(file?.data?.questions)
+                    ? file.data.questions
+                    : (Array.isArray(file?.questions) ? file.questions : null);
+                if (!qs) continue;
+
+                let fileChanged = false;
+                for (let j = 0; j < qs.length; j++) {
+                    const isExactPlayingSlot = (currentPlayingFileId && file.id === currentPlayingFileId && playerQuestionIndex >= 0 && j === playerQuestionIndex);
+                    if (isExactPlayingSlot || isMatchingQuestion(qs[j])) {
+                        qs[j] = JSON.parse(JSON.stringify(updatedQuestion));
+                        fileChanged = true;
+                    }
+                }
+                if (fileChanged) {
+                    file.updatedAt = now;
+                    updatedFilesCount++;
+                }
+            }
+            if (updatedFilesCount > 0) {
+                safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
+            }
+
+            // 3. Update inside Current Admin Studio Draft if present
+            let updatedDraft = false;
+            if (Array.isArray(adminDraftTest?.questions)) {
+                for (let d = 0; d < adminDraftTest.questions.length; d++) {
+                    const isExactDraftPlaySlot = (!currentPlayingFileId && previousViewBeforePlayer === 'admin' && playerQuestionIndex >= 0 && d === playerQuestionIndex);
+                    if (isExactDraftPlaySlot || isMatchingQuestion(adminDraftTest.questions[d])) {
+                        adminDraftTest.questions[d] = JSON.parse(JSON.stringify(updatedQuestion));
+                        updatedDraft = true;
+                    }
+                }
+                if (updatedDraft) {
+                    autoSaveDraftState();
+                    renderAdminDraftList();
+                }
+            }
+
+            // 4. Update inside Active Quiz / Test Session (currentTest.questions)
+            if (currentTest && Array.isArray(currentTest.questions)) {
+                for (let c = 0; c < currentTest.questions.length; c++) {
+                    if ((playerQuestionIndex >= 0 && c === playerQuestionIndex) || isMatchingQuestion(currentTest.questions[c])) {
+                        currentTest.questions[c] = JSON.parse(JSON.stringify(updatedQuestion));
+                    }
+                }
+            }
+
+            refreshHeaderAndBadges();
+            updateSubjectDatalist();
+
+            return { canonicalDbId, updatedFilesCount, updatedDraft };
+        }
+
+        function switchQuizAddFileTab(tab) {
+            const existingPanel = document.getElementById('quizAddExistingPanel');
+            const newPanel = document.getElementById('quizAddNewPanel');
+            const tabExisting = document.getElementById('quizAddTabExistingBtn');
+            const tabNew = document.getElementById('quizAddTabNewBtn');
+            if (!existingPanel || !newPanel) return;
+
+            if (tab === 'new') {
+                existingPanel.classList.add('hidden');
+                newPanel.classList.remove('hidden');
+                if (tabNew) tabNew.className = 'px-2.5 py-1 rounded text-[11px] font-bold bg-emerald-600 text-white transition';
+                if (tabExisting) tabExisting.className = 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-white transition';
+            } else {
+                newPanel.classList.add('hidden');
+                existingPanel.classList.remove('hidden');
+                if (tabExisting) tabExisting.className = 'px-2.5 py-1 rounded text-[11px] font-bold bg-indigo-600 text-white transition';
+                if (tabNew) tabNew.className = 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-white transition';
+            }
+        }
+
+        function populateQuizEditFileTargets(preselectFileId = null) {
+            const fileSelect = document.getElementById('quizEditTargetFileSelect');
+            if (fileSelect) {
+                const optionsHtml = [
+                    ...localSavedTests.map(t => {
+                        const folderLabel = t.folderId ? `${getFolderPathString(t.folderId)} / ` : '';
+                        const count = Array.isArray(t.data?.questions) ? t.data.questions.length : 0;
+                        return `<option value="file_${t.id}">${escapeHtml(folderLabel + t.name)} (${count} Qs)</option>`;
+                    }),
+                    `<option value="draft">Current Admin Studio Draft (${adminDraftTest?.questions?.length || 0} Qs)</option>`
+                ];
+                fileSelect.innerHTML = optionsHtml.join('');
+                if (preselectFileId) {
+                    fileSelect.value = `file_${preselectFileId}`;
+                }
+            }
+            populateFolderSelectDropdown('quizEditNewFileFolderSelect', currentFileManagerFolderId || null);
+        }
+
+        function promptCreateFolderForQuizEdit() {
+            const folderName = prompt('Enter new folder name:');
+            if (!folderName || !folderName.trim()) return;
+            const currentSel = document.getElementById('quizEditNewFileFolderSelect')?.value || 'root';
+            const parentId = (currentSel && currentSel !== 'root') ? currentSel : null;
+            const newFolder = {
+                id: 'folder_' + Date.now(),
+                name: folderName.trim(),
+                parentId: parentId,
+                icon: 'fa-folder'
+            };
+            savedTestFolders.push(newFolder);
+            safeStorageSetItem('examvault_test_folders', JSON.stringify(savedTestFolders));
+            populateFolderSelectDropdown('quizEditNewFileFolderSelect', newFolder.id);
+            showToast(`Created folder "${newFolder.name}"!`, 'success');
+        }
+
+        function renderQuizEditAddedStatus() {
+            const box = document.getElementById('quizEditAddedFilesStatus');
+            if (!box) return;
+            if (!quizEditSession.addedFiles || quizEditSession.addedFiles.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Added to: <strong>${quizEditSession.addedFiles.map(escapeHtml).join(', ')}</strong>`;
+            box.classList.remove('hidden');
+        }
+
+        function addQuizEditedQuestionToExistingFile() {
+            const targetVal = document.getElementById('quizEditTargetFileSelect')?.value;
+            if (!targetVal) {
+                showToast('Please select a file first.', 'warning');
+                return;
+            }
+            const questionData = buildQuestionDataFromForm();
+            const syncRes = propagateQuestionUpdateEverywhere(
+                questionData,
+                quizEditSession.originalDbId,
+                quizEditSession.originalFingerprint,
+                quizEditSession.questionIndex
+            );
+            quizEditSession.originalDbId = syncRes.canonicalDbId;
+            quizEditSession.originalFingerprint = getQuestionFingerprint(questionData);
+            document.getElementById('editingQuestionDbId').value = syncRes.canonicalDbId;
+
+            if (targetVal === 'draft') {
+                const fp = getQuestionFingerprint(questionData);
+                const existsIdx = adminDraftTest.questions.findIndex(dq => dq.dbId === questionData.dbId || (fp && getQuestionFingerprint(dq) === fp));
+                if (existsIdx >= 0) {
+                    adminDraftTest.questions[existsIdx] = JSON.parse(JSON.stringify(questionData));
+                    autoSaveDraftState();
+                    renderAdminDraftList();
+                    showToast('Updated existing question inside Admin Studio Draft!', 'info');
+                } else {
+                    adminDraftTest.questions.push(JSON.parse(JSON.stringify(questionData)));
+                    autoSaveDraftState();
+                    renderAdminDraftList();
+                    if (!quizEditSession.addedFiles.includes('Admin Studio Draft')) quizEditSession.addedFiles.push('Admin Studio Draft');
+                    renderQuizEditAddedStatus();
+                    showToast('Added question to Admin Studio Draft!', 'success');
+                }
+                populateQuizEditFileTargets();
+                return;
+            }
+
+            const fileId = targetVal.replace(/^file_/, '');
+            const file = localSavedTests.find(t => t.id === fileId);
+            if (!file) {
+                showToast('Selected file not found.', 'error');
+                return;
+            }
+            if (!file.data) file.data = { title: file.name, durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
+            if (!Array.isArray(file.data.questions)) file.data.questions = [];
+
+            const fp = getQuestionFingerprint(questionData);
+            const existingIdx = file.data.questions.findIndex(fq => fq.dbId === questionData.dbId || (fp && getQuestionFingerprint(fq) === fp));
+            if (existingIdx >= 0) {
+                file.data.questions[existingIdx] = JSON.parse(JSON.stringify(questionData));
+                file.updatedAt = new Date().toISOString();
+                safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
+                showToast(`Question already in "${file.name}" — synced latest edits!`, 'info');
+            } else {
+                file.data.questions.push(JSON.parse(JSON.stringify(questionData)));
+                file.updatedAt = new Date().toISOString();
+                safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
+                if (!quizEditSession.addedFiles.includes(file.name)) quizEditSession.addedFiles.push(file.name);
+                renderQuizEditAddedStatus();
+                showToast(`Question added to "${file.name}"!`, 'success');
+            }
+            refreshHeaderAndBadges();
+            populateQuizEditFileTargets(file.id);
+        }
+
+        function createNewFileFromQuizEditedQuestion() {
+            const nameInput = document.getElementById('quizEditNewFileNameInput');
+            const rawName = (nameInput?.value || '').trim();
+            if (!rawName) {
+                showToast('Please enter a name for the new file!', 'warning');
+                if (nameInput) nameInput.focus();
+                return;
+            }
+            const folderVal = document.getElementById('quizEditNewFileFolderSelect')?.value || 'root';
+            const targetFolderId = (folderVal && folderVal !== 'root') ? folderVal : null;
+
+            const questionData = buildQuestionDataFromForm();
+            const syncRes = propagateQuestionUpdateEverywhere(
+                questionData,
+                quizEditSession.originalDbId,
+                quizEditSession.originalFingerprint,
+                quizEditSession.questionIndex
+            );
+            quizEditSession.originalDbId = syncRes.canonicalDbId;
+            quizEditSession.originalFingerprint = getQuestionFingerprint(questionData);
+            document.getElementById('editingQuestionDbId').value = syncRes.canonicalDbId;
+
+            const now = new Date().toISOString();
+            const existingSame = localSavedTests.find(t => t.name.trim().toLowerCase() === rawName.toLowerCase() && (t.folderId || null) === targetFolderId);
+            let targetFile = existingSame;
+            if (targetFile) {
+                if (!targetFile.data) targetFile.data = { title: rawName, durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
+                if (!Array.isArray(targetFile.data.questions)) targetFile.data.questions = [];
+                const fp = getQuestionFingerprint(questionData);
+                const dupIdx = targetFile.data.questions.findIndex(fq => fq.dbId === questionData.dbId || (fp && getQuestionFingerprint(fq) === fp));
+                if (dupIdx >= 0) targetFile.data.questions[dupIdx] = JSON.parse(JSON.stringify(questionData));
+                else targetFile.data.questions.push(JSON.parse(JSON.stringify(questionData)));
+                targetFile.updatedAt = now;
+            } else {
+                const newId = 'test_' + Date.now();
+                targetFile = {
+                    id: newId,
+                    name: rawName,
+                    folderId: targetFolderId,
+                    data: {
+                        title: rawName,
+                        durationMinutes: 60,
+                        positiveMarks: 1,
+                        negativeMarks: 0.25,
+                        questions: [JSON.parse(JSON.stringify(questionData))]
+                    },
+                    createdAt: now,
+                    updatedAt: now
+                };
+                localSavedTests.push(targetFile);
+            }
+
+            safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
+            refreshHeaderAndBadges();
+            if (nameInput) nameInput.value = '';
+            if (!quizEditSession.addedFiles.includes(targetFile.name)) quizEditSession.addedFiles.push(targetFile.name);
+            renderQuizEditAddedStatus();
+            populateQuizEditFileTargets(targetFile.id);
+
+            const folderPath = getFolderPathString(targetFolderId);
+            showToast(existingSame ? `Added question to "${targetFile.name}" in ${folderPath}!` : `Created "${targetFile.name}" in ${folderPath} with this question!`, 'success');
+        }
+
+        function openQuizQuestionEditor() {
+            if (!currentTest || !Array.isArray(currentTest.questions) || currentTest.questions.length === 0) return;
+            const q = currentTest.questions[currentQuestionIndex];
+            if (!q) return;
+
+            closeResponsivePalette();
+
+            quizEditSession = {
+                active: true,
+                questionIndex: currentQuestionIndex,
+                originalDbId: q.dbId || '',
+                originalFingerprint: getQuestionFingerprint(q),
+                addedFiles: []
+            };
+
+            // Hide normal Admin Studio chrome so user sees a clean, focused Question Editor
+            ['activeEditingFileBanner', 'adminStudioHeaderRow', 'adminTestMetaBlock', 'adminDraftListSection', 'formSearchBankBtn', 'adminPassageAddNextBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const banner = document.getElementById('quizEditModeBanner');
+            const bannerTitle = document.getElementById('quizEditBannerTitle');
+            if (banner) banner.classList.remove('hidden');
+            if (bannerTitle) bannerTitle.innerText = `Editing Quiz Question #${currentQuestionIndex + 1} of ${currentTest.questions.length}`;
+
+            const addToFileBox = document.getElementById('quizEditAddToFileBox');
+            if (addToFileBox) addToFileBox.classList.remove('hidden');
+            switchQuizAddFileTab('existing');
+            populateQuizEditFileTargets();
+            renderQuizEditAddedStatus();
+            const newFileInp = document.getElementById('quizEditNewFileNameInput');
+            if (newFileInp) newFileInp.value = '';
+
+            // Populate all question fields into the full editor form
+            loadQuestionIntoForm(q, -1);
+
+            const heading = document.getElementById('formActionHeading');
+            if (heading) heading.innerText = `Edit Question #${currentQuestionIndex + 1} (Quiz Mode)`;
+
+            const saveBtn = document.getElementById('saveQuestionBtn');
+            if (saveBtn) {
+                saveBtn.innerHTML = '<i class="fa-solid fa-check-double mr-1.5"></i> Save Changes &amp; Continue Quiz';
+                saveBtn.className = 'btn flex-1 justify-center text-xs py-2.5 font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg';
+            }
+
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) {
+                cancelBtn.innerText = 'Back to Quiz';
+                cancelBtn.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restoreAdminViewAfterQuizEdit() {
+            quizEditSession.active = false;
+            ['adminStudioHeaderRow', 'adminTestMetaBlock', 'adminDraftListSection', 'formSearchBankBtn', 'adminPassageAddNextBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('hidden');
+            });
+            const banner = document.getElementById('quizEditModeBanner');
+            if (banner) banner.classList.add('hidden');
+            const addToFileBox = document.getElementById('quizEditAddToFileBox');
+            if (addToFileBox) addToFileBox.classList.add('hidden');
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) cancelBtn.innerText = 'Cancel Edit';
+            const saveBtn = document.getElementById('saveQuestionBtn');
+            if (saveBtn) saveBtn.className = 'btn flex-1 justify-center text-xs py-2.5 font-bold';
+            resetQuestionForm();
+            updateActiveEditingFileBanner();
+        }
+
+        function exitQuizEditMode(wasSaved = false) {
+            restoreAdminViewAfterQuizEdit();
+            switchView('player');
+            try { renderQuestion(); } catch (e) { console.error('renderQuestion error:', e); }
+            try { renderPalette(); } catch (e) { console.error('renderPalette error:', e); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function saveQuizEditedQuestion() {
+            const questionData = buildQuestionDataFromForm();
+            const res = propagateQuestionUpdateEverywhere(
+                questionData,
+                quizEditSession.originalDbId,
+                quizEditSession.originalFingerprint,
+                quizEditSession.questionIndex
+            );
+            exitQuizEditMode(true);
+            const fileMsg = res.updatedFilesCount > 0 ? ` & ${res.updatedFilesCount} saved file(s)` : '';
+            showToast(`Question updated in Quiz, Bank${fileMsg}! Continuing practice...`, 'success');
+        }
+
+        function onCancelQuestionEditClick() {
+            if (quizEditSession.active) {
+                exitQuizEditMode(false);
+            } else {
+                resetQuestionForm();
+            }
+        }
+
+        // Add or Update Question in Draft & Automatically Save in Question Bank Database!
+        function addOrUpdateQuestionInDraft(keepPassage = false) {
+            if (quizEditSession.active) {
+                saveQuizEditedQuestion();
+                return;
+            }
+
+            const editIdx = parseInt(document.getElementById('editingQuestionIndex').value);
+            const questionData = buildQuestionDataFromForm();
+            const subjectTag = questionData.subjectTag;
+
             // Save automatically into Question Bank Database!
             saveQuestionToDatabase(questionData);
 
@@ -3987,8 +4501,16 @@
             document.getElementById('editingQuestionIndex').value = '-1';
             document.getElementById('editingQuestionDbId').value = '';
             document.getElementById('formActionHeading').innerText = 'Add New Question';
-            document.getElementById('saveQuestionBtn').innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Add Question to Draft & Save in Bank';
-            document.getElementById('cancelEditBtn').classList.add('hidden');
+            const saveBtn = document.getElementById('saveQuestionBtn');
+            if (saveBtn) {
+                saveBtn.className = 'btn flex-1 justify-center text-xs py-2.5 font-bold';
+                saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Add Question to Draft & Save in Bank';
+            }
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) {
+                cancelBtn.innerText = 'Cancel Edit';
+                cancelBtn.classList.add('hidden');
+            }
 
             document.getElementById('admin-q-type').value = 'standard';
             onQuestionTypeChange();
@@ -4056,6 +4578,9 @@
         }
 
         function loadQuestionIntoForm(q, draftIndex = -1) {
+            // Clear prior form inputs first so no stale passage/statement/assertion/table data leaks across questions
+            resetQuestionForm();
+
             document.getElementById('editingQuestionIndex').value = draftIndex;
             document.getElementById('editingQuestionDbId').value = q.dbId || '';
             document.getElementById('formActionHeading').innerText = draftIndex >= 0 ? `Edit Question #${draftIndex + 1}` : 'Edit Question in Bank';
@@ -7615,6 +8140,7 @@
                 return;
             }
             previousViewBeforePlayer = 'admin';
+            currentPlayingFileId = currentlyEditingFileId || null;
             pendingTestData = JSON.parse(JSON.stringify(adminDraftTest));
             const modal = document.getElementById('play-mode-modal');
             if(modal) modal.classList.remove('hidden');
@@ -7627,6 +8153,7 @@
                 return;
             }
             previousViewBeforePlayer = 'filemanager';
+            currentPlayingFileId = file.id;
             let data = file.data || file;
             if (typeof data === 'string') {
                 try { data = JSON.parse(data); } catch(e) {}
@@ -7692,14 +8219,23 @@
             const modeTag = document.getElementById('player-mode-tag');
 
             const durMins = parseInt(currentTest.durationMinutes) || 60;
+            const editBtn = document.getElementById('player-edit-question-btn');
             if(currentPlayMode === 'quiz') {
                 if(timerBox) timerBox.style.display = 'none';
+                if(editBtn) {
+                    editBtn.classList.remove('hidden');
+                    editBtn.style.display = 'inline-flex';
+                }
                 if(modeTag) {
                     modeTag.innerText = 'Quiz Mode';
                     modeTag.className = 'bg-emerald-950/80 text-emerald-200 border border-emerald-500/40 text-[9px] px-2 py-0.5 rounded font-bold';
                 }
             } else {
                 if(timerBox) timerBox.style.display = 'flex';
+                if(editBtn) {
+                    editBtn.classList.add('hidden');
+                    editBtn.style.display = 'none';
+                }
                 if(modeTag) {
                     modeTag.innerText = 'Test Mode';
                     modeTag.className = 'bg-violet-950/80 text-violet-200 border border-violet-500/40 text-[9px] px-2 py-0.5 rounded font-bold';
@@ -7736,6 +8272,7 @@
             const modal = document.getElementById('player-exit-modal');
             if (modal) modal.classList.add('hidden');
             closeResponsivePalette();
+            currentPlayingFileId = null;
             if (timerInterval) clearInterval(timerInterval);
             switchView(previousViewBeforePlayer || 'filemanager');
         }
@@ -8031,9 +8568,13 @@
                     return true;
                 }
 
-                // 7. If in Admin Studio view, return to File Manager (home screen)
+                // 7. If in Admin Studio view: if editing from Quiz Mode, return to ongoing Quiz; otherwise return to File Manager
                 const adminView = document.getElementById('view-admin');
                 if (adminView && !adminView.classList.contains('hidden')) {
+                    if (typeof quizEditSession !== 'undefined' && quizEditSession.active) {
+                        exitQuizEditMode(false);
+                        return true;
+                    }
                     switchView('filemanager');
                     return true;
                 }
