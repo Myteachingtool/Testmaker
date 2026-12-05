@@ -372,23 +372,104 @@
         body.theme-reading .test-opt.opt-wrong .opt-letter {
             color: #b91c1c !important;
         }
+        /* ========================================================= */
+        /* SEARCHABLE FILE PICKER & LIVE SUGGESTIONS                 */
+        /* ========================================================= */
+        .file-search-picker-wrap { position: relative; width: 100%; }
+        .file-search-input-box { position: relative; display: flex; align-items: center; }
+        .file-search-input-box .file-search-icon { position: absolute; left: 10px; font-size: 11px; color: #818cf8; pointer-events: none; }
+        .file-search-input-box input { width: 100%; padding: 8px 30px 8px 30px; border-radius: 10px; font-size: 12px; border: 1px solid rgba(129, 140, 248, 0.35); background: rgba(15, 23, 42, 0.92); color: #f8fafc; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .file-search-input-box input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25); }
+        .file-search-clear-btn { position: absolute; right: 7px; width: 20px; height: 20px; border-radius: 9999px; border: none; background: rgba(148, 163, 184, 0.2); color: #cbd5e1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 10px; }
+        .file-search-clear-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fecaca; }
+        .file-search-selected-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; background: rgba(79, 70, 229, 0.18); border: 1px solid rgba(129, 140, 248, 0.45); font-size: 11px; color: #e0e7ff; }
+        .file-search-picker-list { max-height: 196px; overflow-y: auto; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(2, 6, 23, 0.86); padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+        .file-search-suggestion { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #e2e8f0; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+        .file-search-suggestion:hover { background: rgba(99, 102, 241, 0.16); border-color: rgba(129, 140, 248, 0.3); }
+        .file-search-suggestion.is-selected { background: rgba(79, 70, 229, 0.28); border-color: rgba(129, 140, 248, 0.65); }
+        .file-search-suggestion.is-already-present { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.48); border-left: 3px solid #10b981; }
+        .file-search-suggestion.is-already-present:hover { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.65); }
+        .file-search-checkbox { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid rgba(148, 163, 184, 0.55); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 10px; transition: background-color 0.12s ease, border-color 0.12s ease; }
+        .file-search-suggestion.is-selected .file-search-checkbox { background: #4f46e5; border-color: #6366f1; color: #ffffff; }
+        .file-search-suggestion.is-already-present .file-search-checkbox { background: #059669; border-color: #10b981; color: #ffffff; }
+        .file-presence-banner { padding: 8px 10px; border-radius: 10px; background: rgba(6, 78, 59, 0.35); border: 1px solid rgba(16, 185, 129, 0.42); font-size: 11px; color: #a7f3d0; }
+        .file-presence-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 9999px; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.45); color: #d1fae5; font-size: 10px; font-weight: 600; max-width: 100%; }
+        .file-search-highlight { background: rgba(250, 204, 21, 0.28); color: #fde047; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+
+        body.theme-light .file-search-input-box .file-search-icon { color: #4f46e5 !important; }
+        body.theme-light .file-search-clear-btn { background: rgba(100, 116, 139, 0.15) !important; color: #334155 !important; }
+        body.theme-light .file-search-selected-pill { background: #eef2ff !important; border-color: #818cf8 !important; color: #1e1b4b !important; }
+        body.theme-light .file-search-picker-list { background: #ffffff !important; border-color: rgba(148, 163, 184, 0.45) !important; box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05); }
+        body.theme-light .file-search-suggestion { color: #0f172a !important; }
+        body.theme-light .file-search-suggestion:hover { background: #eef2ff !important; border-color: #a5b4fc !important; }
+        body.theme-light .file-search-suggestion.is-selected { background: #e0e7ff !important; border-color: #4f46e5 !important; }
+        body.theme-light .file-search-suggestion.is-already-present { background: #ecfdf5 !important; border-color: #34d399 !important; border-left: 3px solid #059669 !important; }
+        body.theme-light .file-search-suggestion.is-already-present:hover { background: #d1fae5 !important; }
+        body.theme-light .file-search-checkbox { border-color: #94a3b8 !important; }
+        body.theme-light .file-search-suggestion.is-selected .file-search-checkbox { background: #4f46e5 !important; border-color: #4f46e5 !important; color: #ffffff !important; }
+        body.theme-light .file-search-suggestion.is-already-present .file-search-checkbox { background: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+        body.theme-light .file-presence-banner { background: #ecfdf5 !important; border-color: #34d399 !important; color: #065f46 !important; }
+        body.theme-light .file-presence-chip { background: #d1fae5 !important; border-color: #10b981 !important; color: #064e3b !important; }
+        body.theme-light .file-search-highlight { background: #fef08a !important; color: #854d0e !important; }
+
+        body.theme-reading .file-search-input-box .file-search-icon { color: #92400e !important; }
+        body.theme-reading .file-search-clear-btn { background: rgba(122, 104, 85, 0.16) !important; color: #3b2a18 !important; }
+        body.theme-reading .file-search-selected-pill { background: #f4e8c8 !important; border-color: #c9a76a !important; color: #2b1e14 !important; }
+        body.theme-reading .file-search-picker-list { background: #fffdf7 !important; border-color: #cbb994 !important; }
+        body.theme-reading .file-search-suggestion { color: #2b1e14 !important; }
+        body.theme-reading .file-search-suggestion:hover { background: #efe4c8 !important; border-color: #cbb994 !important; }
+        body.theme-reading .file-search-suggestion.is-selected { background: #e8dcc0 !important; border-color: #92400e !important; }
+        body.theme-reading .file-search-suggestion.is-already-present { background: #e4ebd8 !important; border-color: #65a30d !important; border-left: 3px solid #4d7c0f !important; }
+        body.theme-reading .file-search-suggestion.is-already-present:hover { background: #d9e4c7 !important; }
+        body.theme-reading .file-search-checkbox { border-color: #a68b67 !important; }
+        body.theme-reading .file-search-suggestion.is-selected .file-search-checkbox { background: #92400e !important; border-color: #92400e !important; color: #ffffff !important; }
+        body.theme-reading .file-search-suggestion.is-already-present .file-search-checkbox { background: #3f6212 !important; border-color: #3f6212 !important; color: #ffffff !important; }
+        body.theme-reading .file-presence-banner { background: #e4ebd8 !important; border-color: #84cc16 !important; color: #1a2e05 !important; }
+        body.theme-reading .file-presence-chip { background: #d9e4c7 !important; border-color: #65a30d !important; color: #1a2e05 !important; }
+        body.theme-reading .file-search-highlight { background: #fde68a !important; color: #78350f !important; }
     </style>
     <style>
 
         /* OFFICIAL GOVERNMENT EXAM PAPER IN-APP & PRINT STYLES */
         @media print {
-            body {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 12mm 12mm 12mm;
+            }
+            html, body {
+                display: block !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
                 background: #fff !important;
                 color: #000 !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                overflow: visible !important;
+                box-sizing: border-box !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
-                font-family: 'Times New Roman', Times, serif !important;
+                font-family: 'Times New Roman', 'Noto Sans Devanagari', Times, serif !important;
             }
-            header, #toastContainer, #fm-item-actions-modal, #fm-item-details-modal, #share-test-modal, #pdf-download-customizer-modal, .no-print, main > *:not(#view-print-overlay) {
+            body > *:not(main),
+            header, #toastContainer, .no-print,
+            main > *:not(#view-print-overlay) {
                 display: none !important;
                 visibility: hidden !important;
+            }
+            main {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                overflow: visible !important;
+                box-sizing: border-box !important;
             }
             #view-print-overlay {
                 display: block !important;
@@ -396,42 +477,53 @@
                 inset: auto !important;
                 width: 100% !important;
                 max-width: 100% !important;
+                min-width: 0 !important;
+                height: auto !important;
+                min-height: 0 !important;
                 background: #fff !important;
                 color: #000 !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 overflow: visible !important;
                 z-index: auto !important;
+                box-sizing: border-box !important;
             }
             #printOverlayContent {
+                display: block !important;
                 max-width: 100% !important;
                 width: 100% !important;
+                min-width: 0 !important;
+                min-height: 0 !important;
                 padding: 0 !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
                 background: #fff !important;
                 color: #000 !important;
-            }
-            @page {
-                size: A4 portrait;
-                margin: 10mm 10mm 12mm 10mm;
+                box-shadow: none !important;
+                border: 0 !important;
+                box-sizing: border-box !important;
+                font-size: 9.5pt !important;
+                line-height: 1.38 !important;
             }
         }
 
-        .exam-header-box { border: 2px solid #000; padding: 8px 12px; margin-bottom: 8px; text-align: center; }
+        .exam-paper-sheet { width: 100%; max-width: 100%; margin: 0 auto; padding: 0; box-sizing: border-box; color: #000; font-family: 'Times New Roman', 'Noto Sans Devanagari', Times, serif; }
+        .exam-paper-sheet *, .exam-paper-sheet *::before, .exam-paper-sheet *::after { box-sizing: border-box; }
+        .exam-paper-sheet mjx-container { max-width: 100% !important; overflow-x: hidden !important; }
+        .exam-header-box { width: 100%; border: 2px solid #000; padding: 8px 12px; margin-bottom: 8px; text-align: center; box-sizing: border-box; }
         .exam-header-top { font-size: 13.5pt; font-weight: bold; text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.5px; }
         .exam-header-sub { font-size: 10pt; font-weight: bold; margin-bottom: 5px; }
-        .exam-header-meta { display: flex; justify-content: space-between; align-items: center; font-size: 9pt; border-top: 1px solid #333; padding-top: 5px; font-weight: bold; }
-        .exam-instructions-box { border: 1px solid #000; padding: 6px 10px; margin-bottom: 8px; font-size: 8.5pt; background: #fafafa; }
-        .exam-question-row { display: flex !important; flex-direction: row !important; width: 100% !important; border-bottom: 1px solid #222; padding: 8px 0; page-break-inside: avoid; break-inside: avoid; box-sizing: border-box !important; }
-        .exam-col-en { width: 50% !important; max-width: 50% !important; flex: 0 0 50% !important; padding-right: 12px !important; border-right: 1.5px solid #222 !important; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: break-word !important; }
-        .exam-col-hi { width: 50% !important; max-width: 50% !important; flex: 0 0 50% !important; padding-left: 12px !important; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: break-word !important; }
+        .exam-header-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 9pt; border-top: 1px solid #333; padding-top: 5px; font-weight: bold; }
+        .exam-instructions-box { width: 100%; border: 1px solid #000; padding: 6px 10px; margin-bottom: 8px; font-size: 8.5pt; background: #fafafa; box-sizing: border-box; }
+        .exam-question-row { display: flex !important; flex-direction: row !important; width: 100% !important; max-width: 100% !important; border-bottom: 1px solid #222; padding: 8px 0; page-break-inside: avoid; break-inside: avoid; box-sizing: border-box !important; }
+        .exam-col-en { width: 50% !important; max-width: 50% !important; min-width: 0 !important; flex: 0 0 50% !important; padding: 0 10px 0 2px !important; border-right: 1.5px solid #222 !important; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: anywhere !important; }
+        .exam-col-hi { width: 50% !important; max-width: 50% !important; min-width: 0 !important; flex: 0 0 50% !important; padding: 0 2px 0 10px !important; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: anywhere !important; }
         .exam-col-en img, .exam-col-hi img, .exam-question-single img { max-width: 100% !important; height: auto !important; object-fit: contain; }
         .exam-col-en table, .exam-col-hi table, .exam-question-single table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; box-sizing: border-box !important; margin: 4px 0 !important; }
         .exam-col-en pre, .exam-col-hi pre, .exam-question-single pre { white-space: pre-wrap !important; word-break: break-word !important; font-family: inherit !important; margin: 3px 0 !important; }
-        .exam-question-single { width: 100% !important; border-bottom: 1px solid #222; padding: 8px 4px; page-break-inside: avoid; break-inside: avoid; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: break-word !important; }
+        .exam-question-single { width: 100% !important; max-width: 100% !important; border-bottom: 1px solid #222; padding: 8px 4px; page-break-inside: avoid; break-inside: avoid; box-sizing: border-box !important; word-break: break-word !important; overflow-wrap: anywhere !important; }
         .exam-single-opts-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 3px 16px !important; margin-top: 4px !important; }
-        .exam-footer-rough { margin-top: 15px; border-top: 1px dashed #444; border-bottom: 1px dashed #444; text-align: center; padding: 5px 0; font-size: 8.5pt; font-weight: bold; letter-spacing: 1px; }
-        .exam-footer-barcode-bar { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: bold; margin-top: 6px; }
+        .exam-footer-rough { width: 100%; margin-top: 15px; border-top: 1px dashed #444; border-bottom: 1px dashed #444; text-align: center; padding: 5px 0; font-size: 8.5pt; font-weight: bold; letter-spacing: 1px; box-sizing: border-box; }
+        .exam-footer-barcode-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: bold; margin-top: 6px; box-sizing: border-box; }
     </style>
 </head>
 <body class="theme-dark min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
@@ -883,12 +975,32 @@
                             </div>
                         </div>
 
-                        <!-- Tab 1: Existing File -->
-                        <div id="quizAddExistingPanel" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <select id="quizEditTargetFileSelect" class="flex-1 bg-slate-900 border border-white/10 rounded-lg p-2 text-white text-xs"></select>
-                            <button type="button" onclick="addQuizEditedQuestionToExistingFile()" class="btn bg-indigo-600 hover:bg-indigo-500 text-xs py-2 px-3.5 font-bold justify-center flex-shrink-0">
-                                <i class="fa-solid fa-file-circle-plus mr-1"></i> Add to Selected File
-                            </button>
+                        <!-- Live Presence Indicator: Shows exact count & names of files that ALREADY contain this question -->
+                        <div id="quizEditExistingPresenceBox" class="file-presence-banner hidden"></div>
+
+                        <!-- Tab 1: Existing File (Multi-Select Live Search + Suggestions) -->
+                        <div id="quizAddExistingPanel" class="space-y-2">
+                            <input type="hidden" id="quizEditTargetFileSelect" value="">
+                            <div class="file-search-picker-wrap">
+                                <div class="file-search-input-box">
+                                    <i class="fa-solid fa-magnifying-glass file-search-icon"></i>
+                                    <input type="text" id="quizEditFileSearchInput" oninput="renderQuizEditFileSuggestions()" onfocus="openQuizEditFileSuggestions()" placeholder="Search files to multi-select (tap multiple files)..." autocomplete="off">
+                                    <button type="button" id="quizEditFileSearchClearBtn" onclick="clearQuizEditFileSearch()" class="file-search-clear-btn hidden" title="Clear search" aria-label="Clear search">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="quizEditFileSuggestions" class="file-search-picker-list"></div>
+
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5">
+                                <div id="quizEditSelectedFileSummary" class="file-search-selected-pill flex-1 min-w-0">
+                                    <span class="truncate text-slate-400">Tap one or more files above to select</span>
+                                </div>
+                                <button type="button" id="quizEditAddSelectedBtn" onclick="addQuizEditedQuestionToExistingFile()" class="btn bg-indigo-600 hover:bg-indigo-500 text-xs py-2 px-3.5 font-bold justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-file-circle-plus mr-1"></i> Add to Selected Files
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Tab 2: Create New File -->
@@ -1406,7 +1518,7 @@
             </div>
 
             <!-- Exam Paper Body (Printable A4 Content) -->
-            <div id="printOverlayContent" class="max-w-4xl mx-auto bg-white text-black p-4 sm:p-8 min-h-screen">
+            <div id="printOverlayContent" class="w-full max-w-[210mm] mx-auto bg-white text-black px-4 sm:px-8 py-5 sm:py-8 min-h-screen box-border shadow-md">
                 <!-- Injected bilingual paper -->
             </div>
         </div>
@@ -2092,10 +2204,22 @@
             
             <input type="hidden" id="pendingSingleAddQuestionDbId" value="">
 
-            <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Choose Saved Test Paper:</label>
-                <select id="modalSavedTestTargetSelect" class="w-full bg-slate-900 border border-white/10 rounded p-2 text-white text-xs">
-                </select>
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-300">Search &amp; Choose Saved Test Paper:</label>
+                <input type="hidden" id="modalSavedTestTargetSelect" value="">
+                <div class="file-search-picker-wrap">
+                    <div class="file-search-input-box">
+                        <i class="fa-solid fa-magnifying-glass file-search-icon"></i>
+                        <input type="text" id="modalSavedTestSearchInput" oninput="renderModalSavedTestSuggestions()" placeholder="Type file name or folder to search..." autocomplete="off">
+                        <button type="button" id="modalSavedTestSearchClearBtn" onclick="clearModalSavedTestSearch()" class="file-search-clear-btn hidden" title="Clear search" aria-label="Clear search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="modalSavedTestSuggestions" class="file-search-picker-list"></div>
+                <div id="modalSavedTestSelectedSummary" class="file-search-selected-pill">
+                    <span class="truncate text-slate-400">Select a file from suggestions above</span>
+                </div>
             </div>
 
             <div class="flex space-x-2 pt-2">
@@ -4175,22 +4299,335 @@
             }
         }
 
-        function populateQuizEditFileTargets(preselectFileId = null) {
-            const fileSelect = document.getElementById('quizEditTargetFileSelect');
-            if (fileSelect) {
-                const optionsHtml = [
-                    ...localSavedTests.map(t => {
-                        const folderLabel = t.folderId ? `${getFolderPathString(t.folderId)} / ` : '';
-                        const count = Array.isArray(t.data?.questions) ? t.data.questions.length : 0;
-                        return `<option value="file_${t.id}">${escapeHtml(folderLabel + t.name)} (${count} Qs)</option>`;
-                    }),
-                    `<option value="draft">Current Admin Studio Draft (${adminDraftTest?.questions?.length || 0} Qs)</option>`
-                ];
-                fileSelect.innerHTML = optionsHtml.join('');
-                if (preselectFileId) {
-                    fileSelect.value = `file_${preselectFileId}`;
+        function buildSearchableFileTargets(includeDraft = true, prefixFileId = true) {
+            const list = localSavedTests.map(t => ({
+                value: prefixFileId ? `file_${t.id}` : t.id,
+                id: t.id,
+                name: t.name || 'Untitled Test',
+                folderPath: t.folderId ? getFolderPathString(t.folderId) : 'Internal Storage',
+                hasFolder: Boolean(t.folderId),
+                count: Array.isArray(t.data?.questions) ? t.data.questions.length : 0,
+                isDraft: false
+            }));
+            if (includeDraft) {
+                list.push({
+                    value: 'draft',
+                    id: 'draft',
+                    name: 'Current Admin Studio Draft',
+                    folderPath: 'Test Maker Studio',
+                    hasFolder: false,
+                    count: adminDraftTest?.questions?.length || 0,
+                    isDraft: true
+                });
+            }
+            return list;
+        }
+
+        function filterAndRankFileTargets(items, rawQuery) {
+            const q = (rawQuery || '').trim().toLowerCase();
+            if (!q) return items;
+            const tokens = q.split(/\s+/).filter(Boolean);
+            const scored = [];
+            for (const item of items) {
+                const nameLower = item.name.toLowerCase();
+                const folderLower = item.folderPath.toLowerCase();
+                const combined = `${nameLower} ${folderLower}`;
+                if (!tokens.every(tok => combined.includes(tok))) continue;
+                let score = 0;
+                if (nameLower === q) score += 100;
+                else if (nameLower.startsWith(q)) score += 60;
+                else if (nameLower.includes(q)) score += 35;
+                if (tokens.every(tok => nameLower.includes(tok))) score += 20;
+                if (item.isDraft) score -= 5;
+                scored.push({ item, score });
+            }
+            scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
+            return scored.map(s => s.item);
+        }
+
+        function highlightFileSearchText(text, rawQuery) {
+            const safeText = escapeHtml(text || '');
+            const tokens = (rawQuery || '').trim().split(/\s+/).filter(Boolean);
+            if (tokens.length === 0) return safeText;
+            const escapedTokens = tokens
+                .map(t => escapeHtml(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+                .sort((a, b) => b.length - a.length);
+            try {
+                const regex = new RegExp(`(${escapedTokens.join('|')})`, 'gi');
+                return safeText.replace(regex, '<mark class="file-search-highlight">$1</mark>');
+            } catch (e) {
+                return safeText;
+            }
+        }
+
+        function getFilesContainingQuestionIdentifiers(dbIdList = [], fpList = []) {
+            const validDbIds = new Set(dbIdList.filter(Boolean));
+            const validFps = new Set(fpList.filter(Boolean));
+            const isMatch = (q) => {
+                if (!q) return false;
+                if (q.dbId && validDbIds.has(q.dbId)) return true;
+                if (validFps.size > 0) {
+                    const qfp = getQuestionFingerprint(q);
+                    if (qfp && validFps.has(qfp)) return true;
+                }
+                return false;
+            };
+
+            const fileValueSet = new Set();
+            const presentFiles = [];
+
+            for (const t of localSavedTests) {
+                const qs = Array.isArray(t?.data?.questions) ? t.data.questions : [];
+                if (qs.some(isMatch)) {
+                    const val = `file_${t.id}`;
+                    fileValueSet.add(val);
+                    presentFiles.push({
+                        value: val,
+                        id: t.id,
+                        name: t.name || 'Untitled Test',
+                        folderPath: t.folderId ? getFolderPathString(t.folderId) : 'Internal Storage',
+                        isDraft: false
+                    });
                 }
             }
+
+            if (adminDraftTest && Array.isArray(adminDraftTest.questions) && adminDraftTest.questions.some(isMatch)) {
+                fileValueSet.add('draft');
+                presentFiles.push({
+                    value: 'draft',
+                    id: 'draft',
+                    name: 'Current Admin Studio Draft',
+                    folderPath: 'Test Maker Studio',
+                    isDraft: true
+                });
+            }
+
+            return { fileValueSet, presentFiles };
+        }
+
+        function getFilesContainingEditedQuestion() {
+            const dbIds = [
+                quizEditSession?.originalDbId,
+                document.getElementById('editingQuestionDbId')?.value
+            ];
+            const fps = [quizEditSession?.originalFingerprint];
+            if (currentTest && Array.isArray(currentTest.questions) && quizEditSession?.questionIndex >= 0) {
+                const activeQ = currentTest.questions[quizEditSession.questionIndex];
+                if (activeQ) {
+                    if (activeQ.dbId) dbIds.push(activeQ.dbId);
+                    const afp = getQuestionFingerprint(activeQ);
+                    if (afp) fps.push(afp);
+                }
+            }
+            return getFilesContainingQuestionIdentifiers(dbIds, fps);
+        }
+
+        function renderQuizEditPresenceBanner() {
+            const banner = document.getElementById('quizEditExistingPresenceBox');
+            if (!banner) return;
+            const { presentFiles } = getFilesContainingEditedQuestion();
+            const savedOnly = presentFiles.filter(f => !f.isDraft);
+            const hasDraft = presentFiles.some(f => f.isDraft);
+
+            banner.classList.remove('hidden');
+            if (presentFiles.length === 0) {
+                banner.innerHTML = `<div class="flex items-center gap-1.5 opacity-85"><i class="fa-regular fa-folder-open"></i><span>Ye question abhi kisi bhi saved test file me nahi hai. Neeche se ek ya zyada files select karke add karein.</span></div>`;
+                return;
+            }
+
+            const countLabel = savedOnly.length > 0
+                ? `Already present in <strong>${savedOnly.length}</strong> saved file${savedOnly.length > 1 ? 's' : ''}${hasDraft ? ' + Draft' : ''}:`
+                : `Already present in <strong>Admin Studio Draft</strong>:`;
+
+            const chipsHtml = presentFiles.map(f => {
+                const icon = f.isDraft ? 'fa-pen-ruler' : 'fa-file-circle-check';
+                return `<span class="file-presence-chip" title="${escapeHtml(f.folderPath + ' / ' + f.name)}"><i class="fa-solid ${icon} text-[9px]"></i><span class="truncate">${escapeHtml(f.name)}</span></span>`;
+            }).join('');
+
+            banner.innerHTML = `
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <i class="fa-solid fa-check-double text-emerald-400"></i>
+                        <span>${countLabel}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1">${chipsHtml}</div>
+                </div>
+            `;
+        }
+
+        function updateQuizEditSelectedFileSummary() {
+            const hiddenEl = document.getElementById('quizEditTargetFileSelect');
+            const summaryEl = document.getElementById('quizEditSelectedFileSummary');
+            const addBtn = document.getElementById('quizEditAddSelectedBtn');
+            if (!summaryEl) return;
+
+            if (!quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles = new Set();
+            const targets = buildSearchableFileTargets(true, true);
+            const targetMap = new Map(targets.map(t => [t.value, t]));
+            const { fileValueSet: alreadySet } = getFilesContainingEditedQuestion();
+
+            // Clean up any stale or already-added selections
+            for (const val of Array.from(quizEditSession.selectedTargetFiles)) {
+                if (!targetMap.has(val) || alreadySet.has(val)) {
+                    quizEditSession.selectedTargetFiles.delete(val);
+                }
+            }
+
+            const selectedItems = Array.from(quizEditSession.selectedTargetFiles).map(v => targetMap.get(v)).filter(Boolean);
+            if (hiddenEl) hiddenEl.value = selectedItems.map(i => i.value).join(',');
+
+            if (addBtn) {
+                addBtn.innerHTML = selectedItems.length > 0
+                    ? `<i class="fa-solid fa-file-circle-plus mr-1"></i> Add to ${selectedItems.length} Selected File${selectedItems.length > 1 ? 's' : ''}`
+                    : `<i class="fa-solid fa-file-circle-plus mr-1"></i> Add to Selected Files`;
+            }
+
+            if (selectedItems.length === 0) {
+                summaryEl.innerHTML = `<span class="truncate text-slate-400"><i class="fa-regular fa-square-check mr-1"></i>Tap one or more files above to select</span>`;
+                return;
+            }
+
+            const namesPreview = selectedItems.map(i => i.name).join(', ');
+            summaryEl.innerHTML = `
+                <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                    <i class="fa-solid fa-layer-group text-indigo-400 flex-shrink-0"></i>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold truncate">${selectedItems.length} file${selectedItems.length > 1 ? 's' : ''} selected</div>
+                        <div class="text-[10px] opacity-80 truncate">${escapeHtml(namesPreview)}</div>
+                    </div>
+                </div>
+                <button type="button" onclick="clearQuizEditSelectedFiles()" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 flex-shrink-0">Clear</button>
+            `;
+        }
+
+        function clearQuizEditSelectedFiles() {
+            if (quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles.clear();
+            updateQuizEditSelectedFileSummary();
+            renderQuizEditFileSuggestions();
+        }
+
+        function openQuizEditFileSuggestions() {
+            const listEl = document.getElementById('quizEditFileSuggestions');
+            if (listEl) listEl.classList.remove('hidden');
+            renderQuizEditFileSuggestions();
+        }
+
+        function clearQuizEditFileSearch() {
+            const input = document.getElementById('quizEditFileSearchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            renderQuizEditFileSuggestions();
+        }
+
+        function toggleQuizEditTargetFile(val) {
+            if (!quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles = new Set();
+            const { fileValueSet: alreadySet } = getFilesContainingEditedQuestion();
+            if (alreadySet.has(val)) {
+                const targets = buildSearchableFileTargets(true, true);
+                const item = targets.find(t => t.value === val);
+                showToast(`"${item?.name || 'This file'}" me ye question pehle se hai — duplicate add nahi hoga!`, 'info');
+                return;
+            }
+            if (quizEditSession.selectedTargetFiles.has(val)) {
+                quizEditSession.selectedTargetFiles.delete(val);
+            } else {
+                quizEditSession.selectedTargetFiles.add(val);
+            }
+            updateQuizEditSelectedFileSummary();
+            renderQuizEditFileSuggestions();
+        }
+
+        function startNewFileFromQuizSearch() {
+            const query = (document.getElementById('quizEditFileSearchInput')?.value || '').trim();
+            switchQuizAddFileTab('new');
+            const newNameInput = document.getElementById('quizEditNewFileNameInput');
+            if (newNameInput) {
+                newNameInput.value = query;
+                newNameInput.focus();
+            }
+        }
+
+        function renderQuizEditFileSuggestions() {
+            const listEl = document.getElementById('quizEditFileSuggestions');
+            const inputEl = document.getElementById('quizEditFileSearchInput');
+            const clearBtn = document.getElementById('quizEditFileSearchClearBtn');
+            if (!listEl) return;
+
+            if (!quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles = new Set();
+            const { fileValueSet: alreadySet } = getFilesContainingEditedQuestion();
+
+            const query = inputEl ? inputEl.value : '';
+            if (clearBtn) clearBtn.classList.toggle('hidden', !query.trim());
+
+            const allTargets = buildSearchableFileTargets(true, true);
+            const matches = filterAndRankFileTargets(allTargets, query);
+
+            if (matches.length === 0) {
+                const cleanQuery = query.trim();
+                listEl.innerHTML = `
+                    <div class="p-3 text-center space-y-2">
+                        <div class="text-[11px] text-slate-400">No file found matching "<strong>${escapeHtml(cleanQuery)}</strong>"</div>
+                        ${cleanQuery ? `
+                            <button type="button" onclick="startNewFileFromQuizSearch()" class="btn bg-emerald-600 hover:bg-emerald-500 text-[11px] py-1.5 px-3 font-bold justify-center">
+                                <i class="fa-solid fa-plus mr-1"></i> Create New File "${escapeHtml(cleanQuery)}"
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            const alreadyInMatchesCount = matches.filter(m => alreadySet.has(m.value)).length;
+            const countHeader = `<div class="px-2 py-1 text-[10px] text-slate-400 flex items-center justify-between gap-2 flex-wrap">
+                <span>${query.trim() ? `${matches.length} match(es)` : `${matches.length} file(s)`}${alreadyInMatchesCount > 0 ? ` • <strong class="text-emerald-400">${alreadyInMatchesCount} already has Q</strong>` : ''}</span>
+                <span>Tap multiple to select</span>
+            </div>`;
+
+            const rowsHtml = matches.map(item => {
+                const isAlready = alreadySet.has(item.value);
+                const isSelected = !isAlready && quizEditSession.selectedTargetFiles.has(item.value);
+                const safeVal = item.value.replace(/'/g, "\\'");
+                const iconClass = isAlready
+                    ? 'fa-file-circle-check text-emerald-400'
+                    : (item.isDraft ? 'fa-pen-ruler text-amber-400' : 'fa-file-lines text-indigo-400');
+                const rowClass = isAlready ? 'is-already-present' : (isSelected ? 'is-selected' : '');
+                const checkIcon = isAlready
+                    ? '<i class="fa-solid fa-check-double"></i>'
+                    : (isSelected ? '<i class="fa-solid fa-check"></i>' : '');
+
+                return `
+                    <button type="button" onclick="toggleQuizEditTargetFile('${safeVal}')" class="file-search-suggestion ${rowClass}">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="file-search-checkbox">${checkIcon}</span>
+                            <i class="fa-solid ${iconClass} text-xs flex-shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-semibold truncate">${highlightFileSearchText(item.name, query)}</div>
+                                <div class="text-[10px] text-slate-400 truncate"><i class="fa-regular fa-folder mr-1"></i>${highlightFileSearchText(item.folderPath, query)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            ${isAlready ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Already Added</span>' : ''}
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-mono">${item.count} Qs</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            listEl.innerHTML = countHeader + rowsHtml;
+        }
+
+        function populateQuizEditFileTargets(preselectFileId = null) {
+            const searchInput = document.getElementById('quizEditFileSearchInput');
+            if (!quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles = new Set();
+
+            if (preselectFileId === null && searchInput) {
+                searchInput.value = '';
+            }
+            renderQuizEditPresenceBanner();
+            updateQuizEditSelectedFileSummary();
+            renderQuizEditFileSuggestions();
             populateFolderSelectDropdown('quizEditNewFileFolderSelect', currentFileManagerFolderId || null);
         }
 
@@ -4219,16 +4656,18 @@
                 box.innerHTML = '';
                 return;
             }
-            box.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Added to: <strong>${quizEditSession.addedFiles.map(escapeHtml).join(', ')}</strong>`;
+            box.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Newly added in this edit: <strong>${quizEditSession.addedFiles.map(escapeHtml).join(', ')}</strong>`;
             box.classList.remove('hidden');
         }
 
         function addQuizEditedQuestionToExistingFile() {
-            const targetVal = document.getElementById('quizEditTargetFileSelect')?.value;
-            if (!targetVal) {
-                showToast('Please select a file first.', 'warning');
+            if (!quizEditSession.selectedTargetFiles) quizEditSession.selectedTargetFiles = new Set();
+            const selectedTargets = Array.from(quizEditSession.selectedTargetFiles);
+            if (selectedTargets.length === 0) {
+                showToast('Please select one or more files from the list first.', 'warning');
                 return;
             }
+
             const questionData = buildQuestionDataFromForm();
             const syncRes = propagateQuestionUpdateEverywhere(
                 questionData,
@@ -4240,52 +4679,66 @@
             quizEditSession.originalFingerprint = getQuestionFingerprint(questionData);
             document.getElementById('editingQuestionDbId').value = syncRes.canonicalDbId;
 
-            if (targetVal === 'draft') {
-                const fp = getQuestionFingerprint(questionData);
-                const existsIdx = adminDraftTest.questions.findIndex(dq => dq.dbId === questionData.dbId || (fp && getQuestionFingerprint(dq) === fp));
-                if (existsIdx >= 0) {
-                    adminDraftTest.questions[existsIdx] = JSON.parse(JSON.stringify(questionData));
-                    autoSaveDraftState();
-                    renderAdminDraftList();
-                    showToast('Updated existing question inside Admin Studio Draft!', 'info');
-                } else {
-                    adminDraftTest.questions.push(JSON.parse(JSON.stringify(questionData)));
-                    autoSaveDraftState();
-                    renderAdminDraftList();
-                    if (!quizEditSession.addedFiles.includes('Admin Studio Draft')) quizEditSession.addedFiles.push('Admin Studio Draft');
-                    renderQuizEditAddedStatus();
-                    showToast('Added question to Admin Studio Draft!', 'success');
-                }
-                populateQuizEditFileTargets();
-                return;
-            }
-
-            const fileId = targetVal.replace(/^file_/, '');
-            const file = localSavedTests.find(t => t.id === fileId);
-            if (!file) {
-                showToast('Selected file not found.', 'error');
-                return;
-            }
-            if (!file.data) file.data = { title: file.name, durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
-            if (!Array.isArray(file.data.questions)) file.data.questions = [];
-
             const fp = getQuestionFingerprint(questionData);
-            const existingIdx = file.data.questions.findIndex(fq => fq.dbId === questionData.dbId || (fp && getQuestionFingerprint(fq) === fp));
-            if (existingIdx >= 0) {
-                file.data.questions[existingIdx] = JSON.parse(JSON.stringify(questionData));
-                file.updatedAt = new Date().toISOString();
+            const addedNames = [];
+            const alreadyNames = [];
+            let savedTestsModified = false;
+
+            selectedTargets.forEach(targetVal => {
+                if (targetVal === 'draft') {
+                    const existsIdx = adminDraftTest.questions.findIndex(dq => dq.dbId === questionData.dbId || (fp && getQuestionFingerprint(dq) === fp));
+                    if (existsIdx >= 0) {
+                        adminDraftTest.questions[existsIdx] = JSON.parse(JSON.stringify(questionData));
+                        alreadyNames.push('Admin Studio Draft');
+                    } else {
+                        adminDraftTest.questions.push(JSON.parse(JSON.stringify(questionData)));
+                        if (!quizEditSession.addedFiles.includes('Admin Studio Draft')) quizEditSession.addedFiles.push('Admin Studio Draft');
+                        addedNames.push('Admin Studio Draft');
+                    }
+                    autoSaveDraftState();
+                    renderAdminDraftList();
+                    return;
+                }
+
+                const fileId = targetVal.replace(/^file_/, '');
+                const file = localSavedTests.find(t => t.id === fileId);
+                if (!file) return;
+                if (!file.data) file.data = { title: file.name, durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
+                if (!Array.isArray(file.data.questions)) file.data.questions = [];
+
+                const existingIdx = file.data.questions.findIndex(fq => fq.dbId === questionData.dbId || (fp && getQuestionFingerprint(fq) === fp));
+                if (existingIdx >= 0) {
+                    file.data.questions[existingIdx] = JSON.parse(JSON.stringify(questionData));
+                    file.updatedAt = new Date().toISOString();
+                    savedTestsModified = true;
+                    alreadyNames.push(file.name);
+                } else {
+                    file.data.questions.push(JSON.parse(JSON.stringify(questionData)));
+                    file.updatedAt = new Date().toISOString();
+                    savedTestsModified = true;
+                    if (!quizEditSession.addedFiles.includes(file.name)) quizEditSession.addedFiles.push(file.name);
+                    addedNames.push(file.name);
+                }
+            });
+
+            if (savedTestsModified) {
                 safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
-                showToast(`Question already in "${file.name}" — synced latest edits!`, 'info');
-            } else {
-                file.data.questions.push(JSON.parse(JSON.stringify(questionData)));
-                file.updatedAt = new Date().toISOString();
-                safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
-                if (!quizEditSession.addedFiles.includes(file.name)) quizEditSession.addedFiles.push(file.name);
-                renderQuizEditAddedStatus();
-                showToast(`Question added to "${file.name}"!`, 'success');
             }
+
+            quizEditSession.selectedTargetFiles.clear();
+            renderQuizEditAddedStatus();
             refreshHeaderAndBadges();
-            populateQuizEditFileTargets(file.id);
+            populateQuizEditFileTargets('keep_search');
+
+            if (addedNames.length > 0 && alreadyNames.length > 0) {
+                showToast(`Added to ${addedNames.length} file(s); ${alreadyNames.length} already had this Q!`, 'success');
+            } else if (addedNames.length === 1) {
+                showToast(`Question added to "${addedNames[0]}"!`, 'success');
+            } else if (addedNames.length > 1) {
+                showToast(`Question added to ${addedNames.length} files!`, 'success');
+            } else if (alreadyNames.length > 0) {
+                showToast(`Question already exists in selected file(s) — latest edits synced!`, 'info');
+            }
         }
 
         function createNewFileFromQuizEditedQuestion() {
@@ -4345,7 +4798,7 @@
             if (nameInput) nameInput.value = '';
             if (!quizEditSession.addedFiles.includes(targetFile.name)) quizEditSession.addedFiles.push(targetFile.name);
             renderQuizEditAddedStatus();
-            populateQuizEditFileTargets(targetFile.id);
+            populateQuizEditFileTargets('keep_search');
 
             const folderPath = getFolderPathString(targetFolderId);
             showToast(existingSame ? `Added question to "${targetFile.name}" in ${folderPath}!` : `Created "${targetFile.name}" in ${folderPath} with this question!`, 'success');
@@ -4363,7 +4816,8 @@
                 questionIndex: currentQuestionIndex,
                 originalDbId: q.dbId || '',
                 originalFingerprint: getQuestionFingerprint(q),
-                addedFiles: []
+                addedFiles: [],
+                selectedTargetFiles: new Set()
             };
 
             // Hide normal Admin Studio chrome so user sees a clean, focused Question Editor
@@ -6833,53 +7287,55 @@
             }
 
             const examPaperBodyHtml = `
-                <!-- Exam Paper Header -->
-                <div class="exam-header-box">
-                    <div class="exam-header-top">${escapeHtml(examTitle)}</div>
-                    ${examOrg ? `<div class="exam-header-sub">${escapeHtml(examOrg)}</div>` : ''}
-                    <div class="exam-header-meta">
-                        <span>${escapeHtml(examDuration)}</span>
-                        <span style="font-size: 11pt; border: 1.5px solid #000; padding: 1px 8px;">${escapeHtml(examSet)}</span>
-                        <span>${escapeHtml(examMarks)}</span>
+                <div class="exam-paper-sheet">
+                    <!-- Exam Paper Header -->
+                    <div class="exam-header-box">
+                        <div class="exam-header-top">${escapeHtml(examTitle)}</div>
+                        ${examOrg ? `<div class="exam-header-sub">${escapeHtml(examOrg)}</div>` : ''}
+                        <div class="exam-header-meta">
+                            <span>${escapeHtml(examDuration)}</span>
+                            <span style="font-size: 11pt; border: 1.5px solid #000; padding: 1px 8px;">${escapeHtml(examSet)}</span>
+                            <span>${escapeHtml(examMarks)}</span>
+                        </div>
                     </div>
-                </div>
 
-                ${includeInstructions ? `
-                    <div class="exam-instructions-box">
-                        <div style="font-weight: bold; margin-bottom: 3px;">INSTRUCTIONS TO CANDIDATES / परीक्षार्थियों के लिए निर्देश:</div>
-                        <ol style="margin: 3px 0 0 16px; padding: 0; line-height: 1.45;">
-                            <li><strong>Marking Scheme / अंक योजना:</strong> Each correct answer carries <strong>+${posMarks} Mark(s)</strong> (प्रत्येक सही उत्तर के लिए +${posMarks} अंक). ${negMarks > 0 ? `For each incorrect/wrong answer, <strong>${negMarks} Mark(s)</strong> will be deducted as negative marking (प्रत्येक गलत उत्तर पर -${negMarks} अंक की कटौती होगी).` : `There is <strong>No Negative Marking</strong> (गलत उत्तर के लिए कोई ऋणात्मक अंकन नहीं है).`}</li>
-                            <li>All questions carry equal marks. Each question has four alternative answers (A, B, C, D).</li>
-                            <li>Mark your answer on the OMR Answer Sheet provided separately. Use Blue or Black Ballpoint pen only.</li>
-                            <li>In case of any discrepancy or ambiguity in English and Hindi versions, the English version shall prevail (अंग्रेजी और हिंदी अनुवाद में विसंगति की स्थिति में अंग्रेजी संस्करण मान्य होगा).</li>
-                        </ol>
+                    ${includeInstructions ? `
+                        <div class="exam-instructions-box">
+                            <div style="font-weight: bold; margin-bottom: 3px;">INSTRUCTIONS TO CANDIDATES / परीक्षार्थियों के लिए निर्देश:</div>
+                            <ol style="margin: 3px 0 0 16px; padding: 0; line-height: 1.45;">
+                                <li><strong>Marking Scheme / अंक योजना:</strong> Each correct answer carries <strong>+${posMarks} Mark(s)</strong> (प्रत्येक सही उत्तर के लिए +${posMarks} अंक). ${negMarks > 0 ? `For each incorrect/wrong answer, <strong>${negMarks} Mark(s)</strong> will be deducted as negative marking (प्रत्येक गलत उत्तर पर -${negMarks} अंक की कटौती होगी).` : `There is <strong>No Negative Marking</strong> (गलत उत्तर के लिए कोई ऋणात्मक अंकन नहीं है).`}</li>
+                                <li>All questions carry equal marks. Each question has four alternative answers (A, B, C, D).</li>
+                                <li>Mark your answer on the OMR Answer Sheet provided separately. Use Blue or Black Ballpoint pen only.</li>
+                                <li>In case of any discrepancy or ambiguity in English and Hindi versions, the English version shall prevail (अंग्रेजी और हिंदी अनुवाद में विसंगति की स्थिति में अंग्रेजी संस्करण मान्य होगा).</li>
+                            </ol>
+                        </div>
+                    ` : ''}
+
+                    <!-- Questions Two-Column Bilingual Body -->
+                    <div style="width: 100%; max-width: 100%; box-sizing: border-box;">
+                        ${qRowsHtml}
                     </div>
-                ` : ''}
 
-                <!-- Questions Two-Column Bilingual Body -->
-                <div style="width: 100%;">
-                    ${qRowsHtml}
-                </div>
+                    <!-- Rough Work Footer -->
+                    ${includeRough ? `
+                        <div class="exam-footer-rough">
+                            ❖ ⋯⋯ Space For Rough Work / रफ कार्य के लिये जगह ⋯⋯ ❖
+                        </div>
+                    ` : ''}
 
-                <!-- Rough Work Footer -->
-                ${includeRough ? `
-                    <div class="exam-footer-rough">
-                        ❖ ⋯⋯ Space For Rough Work / रफ कार्य के लिये जगह ⋯⋯ ❖
+                    <div class="exam-footer-barcode-bar">
+                        <span>${escapeHtml(examSet)} • EXAM-DOC-${questions.length}Q</span>
+                        <span>[ Page 1 ]</span>
+                        <span>||||||| | ||||| |||| ||</span>
                     </div>
-                ` : ''}
 
-                <div class="exam-footer-barcode-bar">
-                    <span>${escapeHtml(examSet)} • EXAM-DOC-${questions.length}Q</span>
-                    <span>[ Page 1 ]</span>
-                    <span>||||||| | ||||| |||| ||</span>
+                    <!-- Answer Key Section -->
+                    ${answerKeyHtml}
                 </div>
-
-                <!-- Answer Key Section -->
-                ${answerKeyHtml}
             `;
 
             // Store full standalone HTML document for offline saving
-            latestGeneratedExamHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(examTitle)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:'Times New Roman',Times,serif;color:#000;background:#fff;margin:0;padding:10px;font-size:10pt;line-height:1.35;}.exam-header-box{border:2px solid #000;padding:8px;text-align:center;margin-bottom:8px;}.exam-header-top{font-size:14pt;font-weight:bold;}.exam-header-meta{display:flex;justify-content:space-between;border-top:1px solid #333;padding-top:4px;font-size:9pt;font-weight:bold;}.exam-instructions-box{border:1px solid #000;padding:6px;background:#f9f9f9;font-size:8.5pt;margin-bottom:8px;}.exam-question-row{display:flex;width:100%;border-bottom:1px solid #222;padding:6px 0;page-break-inside:avoid;box-sizing:border-box;}.exam-col-en{width:50%;max-width:50%;flex:0 0 50%;padding-right:10px;border-right:1.5px solid #222;box-sizing:border-box;word-break:break-word;}.exam-col-hi{width:50%;max-width:50%;flex:0 0 50%;padding-left:10px;box-sizing:border-box;word-break:break-word;}.exam-question-single{width:100%;border-bottom:1px solid #222;padding:6px 4px;page-break-inside:avoid;box-sizing:border-box;word-break:break-word;}.exam-single-opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:4px;}.exam-question-single img,.exam-col-en img,.exam-col-hi img{max-width:100%;height:auto;}.exam-footer-rough{margin-top:15px;border-top:1px dashed #444;border-bottom:1px dashed #444;text-align:center;padding:5px 0;font-size:8.5pt;font-weight:bold;}.exam-footer-barcode-bar{display:flex;justify-content:space-between;font-size:8.5pt;font-weight:bold;margin-top:6px;}</style></head><body>${examPaperBodyHtml}</body></html>`;
+            latestGeneratedExamHtml = buildStandalonePrintableExamHtml(examTitle, examPaperBodyHtml, false);
 
             // Display in-place in #view-print-overlay (Zero popup, zero cross-origin issues, NO WHITE SCREEN!)
             const overlay = document.getElementById('view-print-overlay');
@@ -6910,9 +7366,80 @@
 
         let latestGeneratedExamHtml = '';
 
+        function buildStandalonePrintableExamHtml(examTitle, innerBodyHtml, includeRenderedMathJaxStyles = true) {
+            let mjxStyles = '';
+            if (includeRenderedMathJaxStyles) {
+                try {
+                    mjxStyles = Array.from(document.querySelectorAll('style'))
+                        .filter(s => (s.id && s.id.toLowerCase().includes('mjx')) || (s.textContent && s.textContent.includes('mjx-container')))
+                        .map(s => s.outerHTML)
+                        .join('\n');
+                } catch (e) {}
+            }
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(examTitle || 'Exam Paper')}</title>
+${mjxStyles}
+<style>
+@page { size: A4 portrait; margin: 12mm 12mm 12mm 12mm; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Times New Roman', 'Noto Sans Devanagari', Times, serif;
+    font-size: 9.5pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.exam-paper-sheet { width: 100%; max-width: 100%; margin: 0 auto; padding: 0; box-sizing: border-box; }
+.exam-paper-sheet mjx-container { max-width: 100% !important; overflow-x: hidden !important; }
+.exam-header-box { width: 100%; border: 2px solid #000; padding: 8px 12px; text-align: center; margin-bottom: 8px; }
+.exam-header-top { font-size: 13.5pt; font-weight: bold; text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.5px; }
+.exam-header-sub { font-size: 10pt; font-weight: bold; margin-bottom: 5px; }
+.exam-header-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #333; padding-top: 5px; font-size: 9pt; font-weight: bold; }
+.exam-instructions-box { width: 100%; border: 1px solid #000; padding: 6px 10px; background: #fafafa; font-size: 8.5pt; margin-bottom: 8px; }
+.exam-question-row { display: flex; flex-direction: row; width: 100%; max-width: 100%; border-bottom: 1px solid #222; padding: 7px 0; page-break-inside: avoid; break-inside: avoid; }
+.exam-col-en { width: 50%; max-width: 50%; min-width: 0; flex: 0 0 50%; padding: 0 10px 0 2px; border-right: 1.5px solid #222; word-break: break-word; overflow-wrap: anywhere; }
+.exam-col-hi { width: 50%; max-width: 50%; min-width: 0; flex: 0 0 50%; padding: 0 2px 0 10px; word-break: break-word; overflow-wrap: anywhere; }
+.exam-question-single { width: 100%; max-width: 100%; border-bottom: 1px solid #222; padding: 7px 4px; page-break-inside: avoid; break-inside: avoid; word-break: break-word; overflow-wrap: anywhere; }
+.exam-single-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; margin-top: 4px; }
+.exam-col-en img, .exam-col-hi img, .exam-question-single img { max-width: 100%; height: auto; object-fit: contain; }
+.exam-col-en table, .exam-col-hi table, .exam-question-single table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 4px 0; }
+.exam-col-en pre, .exam-col-hi pre, .exam-question-single pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; margin: 3px 0; }
+.exam-footer-rough { width: 100%; margin-top: 14px; border-top: 1px dashed #444; border-bottom: 1px dashed #444; text-align: center; padding: 5px 0; font-size: 8.5pt; font-weight: bold; letter-spacing: 1px; }
+.exam-footer-barcode-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: bold; margin-top: 6px; }
+@media screen {
+    body { padding: 14mm; background: #f1f5f9; }
+    .exam-paper-sheet { max-width: 210mm; background: #ffffff; padding: 12mm; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
+}
+@media print {
+    body { padding: 0; background: #ffffff; }
+    .exam-paper-sheet { max-width: 100%; padding: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>${innerBodyHtml}</body>
+</html>`;
+        }
+
         function triggerPrintExamPaper() {
             const title = (document.getElementById('printOverlayPaperTitle')?.innerText || currentPdfTestObj?.name || "Exam_Paper").replace(/[^\w\d-_ ]/g, '').trim() || "Exam_Paper";
-            if (window.AndroidBridge && typeof window.AndroidBridge.printWebPage === 'function') {
+            const renderedInner = document.getElementById('printOverlayContent')?.innerHTML || '';
+            const fullPrintDoc = renderedInner ? buildStandalonePrintableExamHtml(title, renderedInner, true) : latestGeneratedExamHtml;
+            if (fullPrintDoc) latestGeneratedExamHtml = fullPrintDoc;
+
+            if (window.AndroidBridge && typeof window.AndroidBridge.printHtmlDocument === 'function' && fullPrintDoc) {
+                window.AndroidBridge.printHtmlDocument(title, fullPrintDoc);
+            } else if (window.AndroidBridge && typeof window.AndroidBridge.printWebPage === 'function') {
                 window.AndroidBridge.printWebPage(title);
             } else {
                 window.print();
@@ -7416,6 +7943,153 @@
             renderDatabaseFolders();
         }
 
+        let expandedBankQuestionIds = new Set();
+
+        function toggleBankQuestionExpand(dbId) {
+            const isNowExpanded = !expandedBankQuestionIds.has(dbId);
+            if (isNowExpanded) {
+                expandedBankQuestionIds.add(dbId);
+            } else {
+                expandedBankQuestionIds.delete(dbId);
+            }
+
+            // Fast in-place DOM toggle (zero scroll jump)
+            const cardEl = document.querySelector(`[data-bank-q-id="${CSS.escape(dbId)}"]`);
+            if (cardEl) {
+                const detailEl = cardEl.querySelector('.bank-q-detail-body');
+                const previewEl = cardEl.querySelector('.bank-q-preview-text');
+                const chevronEl = cardEl.querySelector('.bank-q-chevron');
+                const hintEl = cardEl.querySelector('.bank-q-toggle-hint');
+                if (detailEl) {
+                    if (isNowExpanded) {
+                        if (!detailEl.dataset.rendered) {
+                            const q = questionBankDatabase.find(item => item.dbId === dbId);
+                            if (q) {
+                                detailEl.innerHTML = buildBankQuestionExpandedHtml(q);
+                                detailEl.dataset.rendered = '1';
+                            }
+                        }
+                        detailEl.classList.remove('hidden');
+                        triggerMathJax(detailEl);
+                    } else {
+                        detailEl.classList.add('hidden');
+                    }
+                }
+                if (previewEl) previewEl.classList.toggle('line-clamp-2', !isNowExpanded);
+                if (chevronEl) {
+                    chevronEl.classList.toggle('fa-chevron-up', isNowExpanded);
+                    chevronEl.classList.toggle('fa-chevron-down', !isNowExpanded);
+                }
+                if (hintEl) hintEl.textContent = isNowExpanded ? 'Hide' : 'View Full';
+                return;
+            }
+            renderDatabaseFolders();
+        }
+
+        function buildBankQuestionExpandedHtml(q) {
+            const optsEn = q.options?.en || [];
+            const optsHi = q.options?.hi || [];
+            const correctIdx = q.correctAnswer !== undefined ? Number(q.correctAnswer) : 0;
+            const qImgSrc = normalizeImageUrl(q.image);
+            const passageImgSrc = normalizeImageUrl(q.passage?.image);
+            const explImgSrc = normalizeImageUrl(q.explanationImage);
+            const tableObj = q.tableData?.tableObj?.en && !isPlaceholderTable(q.tableData.tableObj.en)
+                ? q.tableData.tableObj.en
+                : (q.tableData?.tableObj?.hi && !isPlaceholderTable(q.tableData.tableObj.hi) ? q.tableData.tableObj.hi : null);
+
+            const { presentFiles } = getFilesContainingQuestionIdentifiers([q.dbId], [getQuestionFingerprint(q)]);
+            const savedFilesOnly = presentFiles.filter(f => !f.isDraft);
+
+            return `
+                <div class="space-y-2.5 text-[11px]">
+                    ${q.passage?.en || q.passage?.hi || isValidImgSrc(passageImgSrc) ? `
+                        <div class="p-2.5 bg-slate-900/90 rounded-lg border border-blue-500/30 space-y-1.5">
+                            <strong class="text-blue-300 block"><i class="fa-solid fa-book-open mr-1"></i> Passage:</strong>
+                            ${q.passage?.en ? `<p class="text-slate-200 whitespace-pre-line">${escapeHtml(q.passage.en)}</p>` : ''}
+                            ${q.passage?.hi && q.passage.hi !== q.passage.en ? `<p class="text-amber-200/90 whitespace-pre-line">${escapeHtml(q.passage.hi)}</p>` : ''}
+                            ${isValidImgSrc(passageImgSrc) ? `<img src="${escapeHtml(passageImgSrc)}" referrerpolicy="no-referrer" class="max-h-40 rounded-lg border border-white/10 object-contain mt-1">` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${q.statementData?.intro?.en || q.statementData?.intro?.hi || q.statementData?.list?.en || q.statementData?.list?.hi ? `
+                        <div class="p-2.5 bg-slate-900/90 rounded-lg border border-purple-500/30 space-y-1">
+                            <strong class="text-purple-300 block">Statements:</strong>
+                            ${q.statementData?.intro?.en ? `<p class="text-slate-300">${escapeHtml(q.statementData.intro.en)}</p>` : ''}
+                            ${q.statementData?.list?.en ? `<p class="text-slate-100 whitespace-pre-line">${escapeHtml(q.statementData.list.en)}</p>` : ''}
+                            ${q.statementData?.list?.hi && q.statementData.list.hi !== q.statementData.list.en ? `<p class="text-amber-200/90 whitespace-pre-line pt-1 border-t border-white/10">${escapeHtml(q.statementData.list.hi)}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${q.assertion?.en || q.assertion?.hi ? `
+                        <div class="p-2.5 bg-slate-900/90 rounded-lg border border-emerald-500/30 space-y-1">
+                            <p><strong class="text-emerald-300">Assertion (A):</strong> ${escapeHtml(q.assertion.en || q.assertion.hi)}</p>
+                            <p><strong class="text-emerald-300">Reason (R):</strong> ${escapeHtml(q.reason?.en || q.reason?.hi || '')}</p>
+                            ${q.assertion?.hi && q.assertion?.en && q.assertion.hi !== q.assertion.en ? `<p class="pt-1 border-t border-white/10 text-amber-200/90"><strong>अभिकथन (A):</strong> ${escapeHtml(q.assertion.hi)}<br><strong>कारण (R):</strong> ${escapeHtml(q.reason?.hi || '')}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${tableObj ? `
+                        <div class="overflow-x-auto bg-slate-900/90 p-2 rounded-lg border border-white/10">
+                            <table class="custom-table">
+                                <thead><tr>${(tableObj.headers || ['List-I', 'List-II']).map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                                <tbody>${(tableObj.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-1">
+                        ${q.question?.en ? `<div><span class="text-blue-400 font-bold">EN:</span> <span class="text-white whitespace-pre-line">${escapeHtml(q.question.en)}</span></div>` : ''}
+                        ${q.question?.hi && q.question.hi !== q.question?.en ? `<div><span class="text-amber-400 font-bold">HI:</span> <span class="text-white whitespace-pre-line">${escapeHtml(q.question.hi)}</span></div>` : ''}
+                    </div>
+
+                    ${isValidImgSrc(qImgSrc) ? `
+                        <div><img src="${escapeHtml(qImgSrc)}" referrerpolicy="no-referrer" class="max-h-44 rounded-lg border border-white/15 object-contain"></div>
+                    ` : ''}
+
+                    <div class="space-y-1.5 pt-1">
+                        <strong class="text-slate-400 block text-[10px] uppercase font-bold">Options:</strong>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            ${[0, 1, 2, 3].map(optI => {
+                                const isCorrect = optI === correctIdx;
+                                const enOpt = (optsEn[optI] || '').trim();
+                                const hiOpt = (optsHi[optI] || '').trim();
+                                const optDisplay = enOpt && hiOpt && enOpt !== hiOpt
+                                    ? `${escapeHtml(enOpt)} <span class="opacity-75">/ ${escapeHtml(hiOpt)}</span>`
+                                    : escapeHtml(enOpt || hiOpt || `Option ${String.fromCharCode(65 + optI)}`);
+                                const optImg = normalizeImageUrl(q.optionImages?.[optI]);
+                                return `
+                                    <div class="p-2 rounded-lg flex flex-col gap-1 ${isCorrect ? 'bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 font-semibold' : 'bg-slate-900 border border-white/10 text-slate-300'}">
+                                        <div class="flex items-start gap-1.5">
+                                            <span class="font-bold flex-shrink-0">${String.fromCharCode(65 + optI)}.</span>
+                                            <span class="flex-1 break-words">${optDisplay}</span>
+                                            ${isCorrect ? `<i class="fa-solid fa-circle-check text-emerald-400 flex-shrink-0 mt-0.5" title="Correct Answer"></i>` : ''}
+                                        </div>
+                                        ${isValidImgSrc(optImg) ? `<img src="${escapeHtml(optImg)}" referrerpolicy="no-referrer" class="max-h-24 rounded border border-white/10 object-contain mt-1">` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    ${q.explanation?.en || q.explanation?.hi || isValidImgSrc(explImgSrc) ? `
+                        <div class="p-2.5 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-1.5">
+                            <strong class="text-blue-400 block"><i class="fa-solid fa-lightbulb mr-1"></i> Explanation:</strong>
+                            ${q.explanation?.en ? `<p class="text-slate-200 whitespace-pre-line">${escapeHtml(q.explanation.en)}</p>` : ''}
+                            ${q.explanation?.hi && q.explanation.hi !== q.explanation?.en ? `<p class="text-amber-200/90 whitespace-pre-line">${escapeHtml(q.explanation.hi)}</p>` : ''}
+                            ${isValidImgSrc(explImgSrc) ? `<img src="${escapeHtml(explImgSrc)}" referrerpolicy="no-referrer" class="max-h-40 rounded-lg border border-blue-500/30 object-contain">` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${savedFilesOnly.length > 0 ? `
+                        <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10 text-[10px]">
+                            <span class="text-emerald-400 font-bold"><i class="fa-solid fa-file-circle-check mr-1"></i>In ${savedFilesOnly.length} File${savedFilesOnly.length > 1 ? 's' : ''}:</span>
+                            ${savedFilesOnly.map(f => `<span class="file-presence-chip">${escapeHtml(f.name)}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
         function renderDatabaseFolders() {
             const container = document.getElementById('subjectFoldersContainer');
             if(!container) return;
@@ -7506,29 +8180,40 @@
                             <div class="pt-2 border-t border-white/10 space-y-2">
                                 ${qList.map((q, qIdx) => {
                                     const previewText = q.question?.en || q.question?.hi || q.passage?.en || q.statementData?.intro?.en || q.tableData?.intro?.en || q.assertion?.en || "Structured Question";
+                                    const isQExpanded = expandedBankQuestionIds.has(q.dbId);
+                                    const safeDbId = (q.dbId || '').replace(/'/g, "\\'");
                                     return `
-                                        <div class="bg-slate-950/80 p-2.5 rounded-lg border border-white/10 flex flex-col sm:flex-row justify-between sm:items-center gap-2 text-xs">
-                                            <div class="space-y-1 flex-grow overflow-hidden">
-                                                <div class="flex items-center gap-1.5 flex-wrap">
-                                                    <span class="text-blue-400 font-bold">#${qIdx+1}</span>
-                                                    <span class="bg-slate-800 text-slate-300 px-1.5 py-0.2 rounded text-[9px] uppercase font-bold">${q.type || 'standard'}</span>
-                                                    ${q.pyqTag ? `<span class="badge-exam-tag text-[9px]">${escapeHtml(q.pyqTag)}</span>` : ''}
+                                        <div data-bank-q-id="${escapeHtml(q.dbId)}" class="bg-slate-950/80 rounded-lg border border-white/10 hover:border-indigo-500/40 transition text-xs overflow-hidden">
+                                            <div class="p-2.5 flex flex-col sm:flex-row justify-between sm:items-center gap-2 cursor-pointer select-none" onclick="toggleBankQuestionExpand('${safeDbId}')">
+                                                <div class="space-y-1 flex-grow overflow-hidden">
+                                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                                        <span class="text-blue-400 font-bold">#${qIdx+1}</span>
+                                                        <span class="bg-slate-800 text-slate-300 px-1.5 py-0.2 rounded text-[9px] uppercase font-bold">${q.type || 'standard'}</span>
+                                                        ${q.pyqTag ? `<span class="badge-exam-tag text-[9px]">${escapeHtml(q.pyqTag)}</span>` : ''}
+                                                        <span class="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-400">
+                                                            <span class="bank-q-toggle-hint">${isQExpanded ? 'Hide' : 'View Full'}</span>
+                                                            <i class="fa-solid ${isQExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} bank-q-chevron text-[9px]"></i>
+                                                        </span>
+                                                    </div>
+                                                    <p class="bank-q-preview-text font-medium text-slate-200 ${isQExpanded ? '' : 'line-clamp-2'}">${escapeHtml(previewText)}</p>
                                                 </div>
-                                                <p class="font-medium text-slate-200 line-clamp-2">${escapeHtml(previewText)}</p>
+                                                <div class="flex items-center space-x-1.5 flex-shrink-0" onclick="event.stopPropagation()">
+                                                    <button onclick="addSingleQuestionToDraft('${safeDbId}')" class="btn text-[10px] py-1 px-2 bg-emerald-600 hover:bg-emerald-500" title="Add to current active test draft">
+                                                        <i class="fa-solid fa-plus mr-1"></i> To Draft
+                                                    </button>
+                                                    <button onclick="openAddToSavedTestModal('${safeDbId}')" class="btn-secondary text-[10px] py-1 px-2 bg-slate-800 hover:bg-slate-700 text-blue-300" title="Add to another saved test file">
+                                                        <i class="fa-solid fa-file-circle-plus"></i> To File
+                                                    </button>
+                                                    <button onclick="editQuestionFromBank('${safeDbId}')" class="btn-secondary text-[10px] py-1 px-2 bg-amber-600 hover:bg-amber-500 text-white" title="Edit question in Admin Studio">
+                                                        <i class="fa-solid fa-pen"></i> Edit
+                                                    </button>
+                                                    <button onclick="deleteQuestionFromBank('${safeDbId}')" class="text-red-400 hover:text-red-300 p-1 text-xs" title="Delete from Question Bank">
+                                                        <i class="fa-solid fa-trash"></i>
+                                                    </button>
+                                                </div>
                                             </div>
-                                            <div class="flex items-center space-x-1.5 flex-shrink-0">
-                                                <button onclick="addSingleQuestionToDraft('${q.dbId}')" class="btn text-[10px] py-1 px-2 bg-emerald-600 hover:bg-emerald-500" title="Add to current active test draft">
-                                                    <i class="fa-solid fa-plus mr-1"></i> To Draft
-                                                </button>
-                                                <button onclick="openAddToSavedTestModal('${q.dbId}')" class="btn-secondary text-[10px] py-1 px-2 bg-slate-800 hover:bg-slate-700 text-blue-300" title="Add to another saved test file">
-                                                    <i class="fa-solid fa-file-circle-plus"></i> To File
-                                                </button>
-                                                <button onclick="editQuestionFromBank('${q.dbId}')" class="btn-secondary text-[10px] py-1 px-2 bg-amber-600 hover:bg-amber-500 text-white" title="Edit question in Admin Studio">
-                                                    <i class="fa-solid fa-pen"></i> Edit
-                                                </button>
-                                                <button onclick="deleteQuestionFromBank('${q.dbId}')" class="text-red-400 hover:text-red-300 p-1 text-xs" title="Delete from Question Bank">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
+                                            <div class="bank-q-detail-body ${isQExpanded ? '' : 'hidden'} px-3 pb-3 pt-2.5 border-t border-white/10 bg-slate-900/50" ${isQExpanded ? 'data-rendered="1"' : ''}>
+                                                ${isQExpanded ? buildBankQuestionExpandedHtml(q) : ''}
                                             </div>
                                         </div>
                                     `;
@@ -7539,7 +8224,7 @@
                 `;
             }).join('');
 
-            triggerMathJax();
+            triggerMathJax(container);
         }
 
         function addSingleQuestionToDraft(dbId) {
@@ -7836,6 +8521,132 @@
         // FEATURE: ADD SINGLE QUESTION TO SAVED TEST MODAL
         // =========================================================
 
+        let modalSelectedSavedTestIds = new Set();
+
+        function getModalQuestionPresentFileIds() {
+            const dbId = document.getElementById('pendingSingleAddQuestionDbId')?.value || '';
+            const q = questionBankDatabase.find(item => item.dbId === dbId);
+            if (!q) return new Set();
+            const { presentFiles } = getFilesContainingQuestionIdentifiers([q.dbId], [getQuestionFingerprint(q)]);
+            return new Set(presentFiles.filter(f => !f.isDraft).map(f => f.id));
+        }
+
+        function updateModalSavedTestSelectedSummary() {
+            const hiddenEl = document.getElementById('modalSavedTestTargetSelect');
+            const summaryEl = document.getElementById('modalSavedTestSelectedSummary');
+            if (!summaryEl) return;
+
+            const alreadySet = getModalQuestionPresentFileIds();
+            const targets = buildSearchableFileTargets(false, false);
+            const targetMap = new Map(targets.map(t => [t.value, t]));
+
+            for (const id of Array.from(modalSelectedSavedTestIds)) {
+                if (!targetMap.has(id) || alreadySet.has(id)) modalSelectedSavedTestIds.delete(id);
+            }
+
+            const selectedItems = Array.from(modalSelectedSavedTestIds).map(id => targetMap.get(id)).filter(Boolean);
+            if (hiddenEl) hiddenEl.value = selectedItems.map(i => i.value).join(',');
+
+            if (selectedItems.length === 0) {
+                summaryEl.innerHTML = `<span class="truncate text-slate-400"><i class="fa-regular fa-square-check mr-1"></i>Tap one or more files above to select</span>`;
+                return;
+            }
+            summaryEl.innerHTML = `
+                <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                    <i class="fa-solid fa-layer-group text-indigo-400 flex-shrink-0"></i>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold truncate">${selectedItems.length} file${selectedItems.length > 1 ? 's' : ''} selected</div>
+                        <div class="text-[10px] opacity-80 truncate">${escapeHtml(selectedItems.map(i => i.name).join(', '))}</div>
+                    </div>
+                </div>
+                <button type="button" onclick="clearModalSavedTestSelection()" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 flex-shrink-0">Clear</button>
+            `;
+        }
+
+        function clearModalSavedTestSelection() {
+            modalSelectedSavedTestIds.clear();
+            updateModalSavedTestSelectedSummary();
+            renderModalSavedTestSuggestions();
+        }
+
+        function clearModalSavedTestSearch() {
+            const input = document.getElementById('modalSavedTestSearchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            renderModalSavedTestSuggestions();
+        }
+
+        function selectModalSavedTestTarget(fileId) {
+            const alreadySet = getModalQuestionPresentFileIds();
+            if (alreadySet.has(fileId)) {
+                const file = localSavedTests.find(t => t.id === fileId);
+                showToast(`"${file?.name || 'This file'}" me ye question pehle se hai!`, 'info');
+                return;
+            }
+            if (modalSelectedSavedTestIds.has(fileId)) {
+                modalSelectedSavedTestIds.delete(fileId);
+            } else {
+                modalSelectedSavedTestIds.add(fileId);
+            }
+            updateModalSavedTestSelectedSummary();
+            renderModalSavedTestSuggestions();
+        }
+
+        function renderModalSavedTestSuggestions() {
+            const listEl = document.getElementById('modalSavedTestSuggestions');
+            const inputEl = document.getElementById('modalSavedTestSearchInput');
+            const clearBtn = document.getElementById('modalSavedTestSearchClearBtn');
+            if (!listEl) return;
+
+            const alreadySet = getModalQuestionPresentFileIds();
+            const query = inputEl ? inputEl.value : '';
+            if (clearBtn) clearBtn.classList.toggle('hidden', !query.trim());
+
+            const allTargets = buildSearchableFileTargets(false, false);
+            const matches = filterAndRankFileTargets(allTargets, query);
+
+            if (matches.length === 0) {
+                listEl.innerHTML = `<div class="p-3 text-center text-[11px] text-slate-400">No saved file found matching "<strong>${escapeHtml(query.trim())}</strong>"</div>`;
+                return;
+            }
+
+            const alreadyCount = matches.filter(m => alreadySet.has(m.value)).length;
+            const countHeader = `<div class="px-2 py-1 text-[10px] text-slate-400 flex items-center justify-between gap-2 flex-wrap">
+                <span>${query.trim() ? `${matches.length} matching file(s)` : `${matches.length} saved file(s)`}${alreadyCount > 0 ? ` • <strong class="text-emerald-400">${alreadyCount} already has Q</strong>` : ''}</span>
+                <span>Tap multiple to select</span>
+            </div>`;
+
+            const rowsHtml = matches.map(item => {
+                const isAlready = alreadySet.has(item.value);
+                const isSelected = !isAlready && modalSelectedSavedTestIds.has(item.value);
+                const safeVal = item.value.replace(/'/g, "\\'");
+                const rowClass = isAlready ? 'is-already-present' : (isSelected ? 'is-selected' : '');
+                const checkIcon = isAlready
+                    ? '<i class="fa-solid fa-check-double"></i>'
+                    : (isSelected ? '<i class="fa-solid fa-check"></i>' : '');
+                return `
+                    <button type="button" onclick="selectModalSavedTestTarget('${safeVal}')" class="file-search-suggestion ${rowClass}">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="file-search-checkbox">${checkIcon}</span>
+                            <i class="fa-solid ${isAlready ? 'fa-file-circle-check text-emerald-400' : 'fa-file-lines text-blue-400'} text-xs flex-shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-semibold truncate">${highlightFileSearchText(item.name, query)}</div>
+                                <div class="text-[10px] text-slate-400 truncate"><i class="fa-regular fa-folder mr-1"></i>${highlightFileSearchText(item.folderPath, query)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            ${isAlready ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Already Added</span>' : ''}
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-mono">${item.count} Qs</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            listEl.innerHTML = countHeader + rowsHtml;
+        }
+
         function openAddToSavedTestModal(dbId) {
             const q = questionBankDatabase.find(item => item.dbId === dbId);
             if(!q) return;
@@ -7848,10 +8659,17 @@
             const preview = q.question?.en || q.question?.hi || q.passage?.en || "Selected Question";
             document.getElementById('addToTestModalQuestionSnippet').innerText = `Question: "${preview.substring(0, 60)}..."`;
 
-            const select = document.getElementById('modalSavedTestTargetSelect');
-            select.innerHTML = localSavedTests.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${t.data.questions?.length || 0} Qs)</option>`).join('');
+            modalSelectedSavedTestIds.clear();
+            const hiddenTarget = document.getElementById('modalSavedTestTargetSelect');
+            if (hiddenTarget) hiddenTarget.value = '';
+            const searchInput = document.getElementById('modalSavedTestSearchInput');
+            if (searchInput) searchInput.value = '';
+
+            updateModalSavedTestSelectedSummary();
+            renderModalSavedTestSuggestions();
 
             document.getElementById('add-to-test-modal').classList.remove('hidden');
+            if (searchInput) setTimeout(() => searchInput.focus(), 60);
         }
 
         function closeAddToTestModal() {
@@ -7860,27 +8678,48 @@
 
         function confirmAddQuestionToSavedTest() {
             const dbId = document.getElementById('pendingSingleAddQuestionDbId').value;
-            const fileId = document.getElementById('modalSavedTestTargetSelect').value;
+            const selectedIds = Array.from(modalSelectedSavedTestIds);
+            if (selectedIds.length === 0) {
+                showToast('Please select one or more files from the suggestions first.', 'warning');
+                return;
+            }
             const q = questionBankDatabase.find(item => item.dbId === dbId);
-            const file = localSavedTests.find(t => t.id === fileId);
+            if (!q) return;
 
-            if(q && file) {
-                if(!file.data.questions) file.data.questions = [];
-                // Check if already in file
-                const fp = getQuestionFingerprint(q);
+            const fp = getQuestionFingerprint(q);
+            const addedNames = [];
+            let modified = false;
+
+            selectedIds.forEach(fileId => {
+                const file = localSavedTests.find(t => t.id === fileId);
+                if (!file) return;
+                if (!file.data.questions) file.data.questions = [];
                 const already = file.data.questions.some(fq => fq.dbId === q.dbId || getQuestionFingerprint(fq) === fp);
-                if(already) {
-                    showToast(`This question is already in "${file.name}"!`, 'warning');
-                } else {
+                if (!already) {
                     file.data.questions.push(JSON.parse(JSON.stringify(q)));
                     file.updatedAt = new Date().toISOString();
-                    safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
-                    refreshHeaderAndBadges();
-                    renderAndroidFileManager();
-                    showToast(`Question added to "${file.name}"!`, 'success');
+                    addedNames.push(file.name);
+                    modified = true;
                 }
-                closeAddToTestModal();
+            });
+
+            if (modified) {
+                safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
+                refreshHeaderAndBadges();
+                renderAndroidFileManager();
+                if (typeof fmActiveTab !== 'undefined' && fmActiveTab === 'database') {
+                    renderDatabaseFolders();
+                }
             }
+
+            if (addedNames.length === 1) {
+                showToast(`Question added to "${addedNames[0]}"!`, 'success');
+            } else if (addedNames.length > 1) {
+                showToast(`Question added to ${addedNames.length} files!`, 'success');
+            } else {
+                showToast('Question is already present in the selected file(s)!', 'info');
+            }
+            closeAddToTestModal();
         }
 
         // =========================================================
@@ -8493,9 +9332,9 @@
         }
 
         // =========================================================
-        // NATIVE ANDROID SYSTEM BACK BUTTON DISPATCHER
+        // NATIVE ANDROID & WEB BROWSER SYSTEM BACK BUTTON DISPATCHER
         // =========================================================
-        window.handleAndroidBackPress = function() {
+        window.handleAndroidBackPress = function(fromBrowserBack = false) {
             try {
                 // 1. If print preview overlay is open, close it
                 const printOverlay = document.getElementById('view-print-overlay');
@@ -8595,19 +9434,88 @@
                     // Already at Root File Manager (home screen): prompt native Exit App confirmation dialog
                 }
 
-                // 9. At root home screen with nothing open, request native Exit App confirmation dialog!
-                if (window.AndroidBridge && typeof window.AndroidBridge.requestAppExit === 'function') {
+                // 9. At root home screen with nothing open: request native Exit App confirmation dialog (Android app only)
+                if (!fromBrowserBack && window.AndroidBridge && typeof window.AndroidBridge.requestAppExit === 'function') {
                     window.AndroidBridge.requestAppExit();
                 }
                 return false;
             } catch (err) {
                 console.error("handleAndroidBackPress error:", err);
-                if (window.AndroidBridge && typeof window.AndroidBridge.requestAppExit === 'function') {
+                if (!fromBrowserBack && window.AndroidBridge && typeof window.AndroidBridge.requestAppExit === 'function') {
                     window.AndroidBridge.requestAppExit();
                 }
                 return false;
             }
         };
+
+        // =========================================================
+        // WEB BROWSER MOBILE/DESKTOP BACK BUTTON GUARD (HISTORY API)
+        // =========================================================
+        let browserBackGuardInitialized = false;
+        let browserBackUserActivated = false;
+        let allowBrowserExitNow = false;
+        let lastBrowserRootBackTap = 0;
+
+        function isNativeAndroidWebView() {
+            return Boolean(window.AndroidBridge && typeof window.AndroidBridge.isAndroidApp === 'function' && window.AndroidBridge.isAndroidApp());
+        }
+
+        function armBrowserBackGuard(forceUserActivated = false) {
+            if (isNativeAndroidWebView() || allowBrowserExitNow) return;
+            try {
+                const st = window.history.state;
+                const alreadyValid = st && st.examVaultGuard && (!forceUserActivated || st.userActivated);
+                if (!alreadyValid) {
+                    window.history.pushState(
+                        { examVaultGuard: true, userActivated: browserBackUserActivated || forceUserActivated, ts: Date.now() },
+                        '',
+                        window.location.href
+                    );
+                }
+            } catch (e) {}
+        }
+
+        function initBrowserBackButtonSupport() {
+            if (browserBackGuardInitialized || isNativeAndroidWebView()) return;
+            browserBackGuardInitialized = true;
+
+            try {
+                window.history.replaceState({ examVaultBase: true }, '', window.location.href);
+            } catch (e) {}
+
+            // Arm on user gestures so mobile Chrome/Brave History Manipulation Intervention never skips our guard state
+            const onUserGesture = () => {
+                if (isNativeAndroidWebView() || allowBrowserExitNow) return;
+                browserBackUserActivated = true;
+                armBrowserBackGuard(true);
+            };
+            window.addEventListener('pointerdown', onUserGesture, { passive: true });
+            window.addEventListener('touchstart', onUserGesture, { passive: true });
+            window.addEventListener('click', onUserGesture, { passive: true });
+            window.addEventListener('keydown', onUserGesture, { passive: true });
+
+            window.addEventListener('popstate', () => {
+                if (isNativeAndroidWebView() || allowBrowserExitNow) return;
+
+                const handled = window.handleAndroidBackPress(true);
+                if (handled) {
+                    lastBrowserRootBackTap = 0;
+                    armBrowserBackGuard(true);
+                    return;
+                }
+
+                // Already on Home screen: require Double-Back within 2.2s to exit browser tab
+                const now = Date.now();
+                if (now - lastBrowserRootBackTap < 2200) {
+                    allowBrowserExitNow = true;
+                    window.history.back();
+                } else {
+                    lastBrowserRootBackTap = now;
+                    armBrowserBackGuard(true);
+                    showToast('Press Back again to exit WebApp', 'info');
+                }
+            });
+        }
 
         function selectOption(optIndex) {
             userResponses[currentQuestionIndex] = optIndex;
@@ -8791,6 +9699,7 @@
             restoreDraftState();
             refreshHeaderAndBadges();
             switchView('filemanager');
+            initBrowserBackButtonSupport();
             setTimeout(ensureThemeStylesLast, 250);
             setTimeout(ensureThemeStylesLast, 1000);
         });
