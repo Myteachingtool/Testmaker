@@ -427,6 +427,138 @@
         body.theme-reading .file-presence-banner { background: #e4ebd8 !important; border-color: #84cc16 !important; color: #1a2e05 !important; }
         body.theme-reading .file-presence-chip { background: #d9e4c7 !important; border-color: #65a30d !important; color: #1a2e05 !important; }
         body.theme-reading .file-search-highlight { background: #fde68a !important; color: #78350f !important; }
+
+        /* ========================================================= */
+        /* RESIZABLE TEXT BOXES IN EDIT / FEED STUDIO (TOUCH+MOUSE)  */
+        /* ========================================================= */
+        .ta-resize-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-width: 0;
+        }
+        .ta-resize-wrap > textarea.admin-resizable-textarea {
+            resize: vertical !important;
+            overflow-y: auto !important;
+            min-height: 44px;
+            max-height: 560px;
+            line-height: 1.45;
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .ta-resize-wrap.ta-compact > textarea.admin-resizable-textarea {
+            min-height: 38px;
+        }
+        .ta-resize-handle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 20px;
+            width: 100%;
+            cursor: ns-resize;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-top: none;
+            border-bottom-left-radius: 0.375rem;
+            border-bottom-right-radius: 0.375rem;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .ta-resize-handle:hover,
+        .ta-resize-handle.is-resizing {
+            background: rgba(59, 130, 246, 0.24);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+        .ta-resize-grip {
+            width: 38px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.55);
+            pointer-events: none;
+            transition: background-color 0.15s ease, width 0.15s ease;
+        }
+        .ta-resize-handle:hover .ta-resize-grip,
+        .ta-resize-handle.is-resizing .ta-resize-grip {
+            background: #60a5fa;
+            width: 52px;
+        }
+        .ta-resize-toggle {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 16px;
+            padding: 0 5px;
+            border: none;
+            border-radius: 4px;
+            background: rgba(148, 163, 184, 0.16);
+            color: #94a3b8;
+            font-size: 9px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+        .ta-resize-toggle:hover {
+            background: rgba(59, 130, 246, 0.32);
+            color: #eff6ff;
+        }
+
+        body.theme-light .ta-resize-handle {
+            background: #f1f5f9 !important;
+            border-color: rgba(148, 163, 184, 0.5) !important;
+        }
+        body.theme-light .ta-resize-handle:hover,
+        body.theme-light .ta-resize-handle.is-resizing {
+            background: #e0e7ff !important;
+            border-color: #6366f1 !important;
+        }
+        body.theme-light .ta-resize-grip {
+            background: #94a3b8 !important;
+        }
+        body.theme-light .ta-resize-handle:hover .ta-resize-grip,
+        body.theme-light .ta-resize-handle.is-resizing .ta-resize-grip {
+            background: #4f46e5 !important;
+        }
+        body.theme-light .ta-resize-toggle {
+            background: rgba(100, 116, 139, 0.14) !important;
+            color: #475569 !important;
+        }
+        body.theme-light .ta-resize-toggle:hover {
+            background: #4f46e5 !important;
+            color: #ffffff !important;
+        }
+
+        body.theme-reading .ta-resize-handle {
+            background: #efe4c8 !important;
+            border-color: #cbb994 !important;
+        }
+        body.theme-reading .ta-resize-handle:hover,
+        body.theme-reading .ta-resize-handle.is-resizing {
+            background: #e5d5af !important;
+            border-color: #92400e !important;
+        }
+        body.theme-reading .ta-resize-grip {
+            background: #a68b67 !important;
+        }
+        body.theme-reading .ta-resize-handle:hover .ta-resize-grip,
+        body.theme-reading .ta-resize-handle.is-resizing .ta-resize-grip {
+            background: #78350f !important;
+        }
+        body.theme-reading .ta-resize-toggle {
+            background: rgba(120, 53, 15, 0.12) !important;
+            color: #5c4328 !important;
+        }
+        body.theme-reading .ta-resize-toggle:hover {
+            background: #92400e !important;
+            color: #fffbeb !important;
+        }
     </style>
     <style>
 
@@ -614,6 +746,9 @@
                         <button onclick="openQuestionBankPicker()" class="btn bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-xs py-1.5 px-3 font-bold shadow-lg" title="Search & Add saved questions from database into this test or another JSON">
                             <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Pick from Question Bank
                         </button>
+                        <button onclick="openMergeFilesToDraftModal()" class="btn bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-xs py-1.5 px-3 font-bold shadow-lg" title="Choose one or more saved files from File Manager and merge their questions into Current Draft">
+                            <i class="fa-solid fa-object-group mr-1"></i> Merge Files
+                        </button>
                         <button onclick="testCurrentDraft()" class="btn bg-violet-600 hover:bg-violet-500 text-xs py-1.5 px-2.5">
                             <i class="fa-solid fa-play mr-1"></i> Test Draft
                         </button>
@@ -759,11 +894,11 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[10px] opacity-75 mb-1 font-bold">Conclusion / Question Text (English)</label>
-                                <input type="text" id="admin-stmt-conc-en" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="e.g. Which statements are correct?">
+                                <textarea id="admin-stmt-conc-en" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="e.g. Which statements are correct?"></textarea>
                             </div>
                             <div>
                                 <label class="block text-[10px] opacity-75 mb-1 font-bold">Conclusion / Question Text (Hindi) [निष्कर्ष]</label>
-                                <input type="text" id="admin-stmt-conc-hi" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="जैसे: कौन से कथन सही हैं?">
+                                <textarea id="admin-stmt-conc-hi" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="जैसे: कौन से कथन सही हैं?"></textarea>
                             </div>
                         </div>
                     </div>
@@ -774,31 +909,31 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Direction Text (English)</label>
-                                <input type="text" id="admin-struct-direction-en" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="e.g. Directions: Given below...">
+                                <textarea id="admin-struct-direction-en" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="e.g. Directions: Given below..."></textarea>
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Direction Text (Hindi) [निर्देश]</label>
-                                <input type="text" id="admin-struct-direction-hi" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="जैसे: निर्देश: नीचे दिए गए...">
+                                <textarea id="admin-struct-direction-hi" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="जैसे: निर्देश: नीचे दिए गए..."></textarea>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Assertion (A) - English</label>
-                                <input type="text" id="admin-struct-assertion-en" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="Assertion statement...">
+                                <textarea id="admin-struct-assertion-en" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="Assertion statement..."></textarea>
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Assertion (A) - Hindi [अभिकथन]</label>
-                                <input type="text" id="admin-struct-assertion-hi" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="अभिकथन...">
+                                <textarea id="admin-struct-assertion-hi" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="अभिकथन..."></textarea>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Reason (R) - English</label>
-                                <input type="text" id="admin-struct-reason-en" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="Reason statement...">
+                                <textarea id="admin-struct-reason-en" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="Reason statement..."></textarea>
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-emerald-300 mb-0.5">Reason (R) - Hindi [कारण]</label>
-                                <input type="text" id="admin-struct-reason-hi" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="कारण...">
+                                <textarea id="admin-struct-reason-hi" rows="2" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white" placeholder="कारण..."></textarea>
                             </div>
                         </div>
                     </div>
@@ -901,19 +1036,19 @@
                             <div class="space-y-2 bg-slate-900 p-2.5 rounded border border-white/10">
                                 <span class="font-bold text-blue-400 text-[11px]">English Options (Text/Math & Optional Image/Drive Link)</span>
                                 <div class="space-y-2">
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-en-0" placeholder="Option A Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="0" onchange="handleOptionImageUpload(event, 0, 'en')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-en-0" oninput="onOptionImageUrlInput(0, 'en')" placeholder="Drive / Image URL for Opt A (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-0" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-en-1" placeholder="Option B Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="1" onchange="handleOptionImageUpload(event, 1, 'en')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-en-1" oninput="onOptionImageUrlInput(1, 'en')" placeholder="Drive / Image URL for Opt B (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-1" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-en-2" placeholder="Option C Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="2" onchange="handleOptionImageUpload(event, 2, 'en')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-en-2" oninput="onOptionImageUrlInput(2, 'en')" placeholder="Drive / Image URL for Opt C (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-2" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-en-3" placeholder="Option D Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="3" onchange="handleOptionImageUpload(event, 3, 'en')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-en-3" oninput="onOptionImageUrlInput(3, 'en')" placeholder="Drive / Image URL for Opt D (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-3" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-en-0" rows="1" data-compact-resize="1" placeholder="Option A Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="0" onchange="handleOptionImageUpload(event, 0, 'en')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-en-0" oninput="onOptionImageUrlInput(0, 'en')" placeholder="Drive / Image URL for Opt A (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-0" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-en-1" rows="1" data-compact-resize="1" placeholder="Option B Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="1" onchange="handleOptionImageUpload(event, 1, 'en')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-en-1" oninput="onOptionImageUrlInput(1, 'en')" placeholder="Drive / Image URL for Opt B (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-1" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-en-2" rows="1" data-compact-resize="1" placeholder="Option C Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="2" onchange="handleOptionImageUpload(event, 2, 'en')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-en-2" oninput="onOptionImageUrlInput(2, 'en')" placeholder="Drive / Image URL for Opt C (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-2" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-en-3" rows="1" data-compact-resize="1" placeholder="Option D Text" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="3" onchange="handleOptionImageUpload(event, 3, 'en')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-en-3" oninput="onOptionImageUrlInput(3, 'en')" placeholder="Drive / Image URL for Opt D (Optional)" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-en-3" class="hidden"></div></div>
                                 </div>
                             </div>
                             <div class="space-y-2 bg-slate-900 p-2.5 rounded border border-white/10">
                                 <span class="font-bold text-blue-400 text-[11px]">Hindi Options [विकल्प] (Text/Math & Optional Image/Drive Link)</span>
                                 <div class="space-y-2">
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-hi-0" placeholder="विकल्प A पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="0" onchange="handleOptionImageUpload(event, 0, 'hi')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-hi-0" oninput="onOptionImageUrlInput(0, 'hi')" placeholder="Drive / Image URL for विकल्प A" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-0" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-hi-1" placeholder="विकल्प B पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="1" onchange="handleOptionImageUpload(event, 1, 'hi')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-hi-1" oninput="onOptionImageUrlInput(1, 'hi')" placeholder="Drive / Image URL for विकल्प B" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-1" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-hi-2" placeholder="विकल्प C पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="2" onchange="handleOptionImageUpload(event, 2, 'hi')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-hi-2" oninput="onOptionImageUrlInput(2, 'hi')" placeholder="Drive / Image URL for विकल्प C" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-2" class="hidden"></div></div>
-                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-center"><input type="text" id="admin-opt-hi-3" placeholder="विकल्प D पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"><input type="file" accept="image/*" data-opt-file="3" onchange="handleOptionImageUpload(event, 3, 'hi')" class="w-24 text-[9px] text-slate-400"></div><input type="url" id="admin-opt-img-url-hi-3" oninput="onOptionImageUrlInput(3, 'hi')" placeholder="Drive / Image URL for विकल्प D" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-3" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-hi-0" rows="1" data-compact-resize="1" placeholder="विकल्प A पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="0" onchange="handleOptionImageUpload(event, 0, 'hi')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-hi-0" oninput="onOptionImageUrlInput(0, 'hi')" placeholder="Drive / Image URL for विकल्प A" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-0" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-hi-1" rows="1" data-compact-resize="1" placeholder="विकल्प B पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="1" onchange="handleOptionImageUpload(event, 1, 'hi')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-hi-1" oninput="onOptionImageUrlInput(1, 'hi')" placeholder="Drive / Image URL for विकल्प B" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-1" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-hi-2" rows="1" data-compact-resize="1" placeholder="विकल्प C पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="2" onchange="handleOptionImageUpload(event, 2, 'hi')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-hi-2" oninput="onOptionImageUrlInput(2, 'hi')" placeholder="Drive / Image URL for विकल्प C" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-2" class="hidden"></div></div>
+                                    <div class="flex flex-col gap-1"><div class="flex gap-1.5 items-start"><div class="flex-1 min-w-0"><textarea id="admin-opt-hi-3" rows="1" data-compact-resize="1" placeholder="विकल्प D पाठ" class="w-full bg-slate-950 border border-white/10 rounded p-1.5 text-white"></textarea></div><input type="file" accept="image/*" data-opt-file="3" onchange="handleOptionImageUpload(event, 3, 'hi')" class="w-24 text-[9px] text-slate-400 mt-1"></div><input type="url" id="admin-opt-img-url-hi-3" oninput="onOptionImageUrlInput(3, 'hi')" placeholder="Drive / Image URL for विकल्प D" class="w-full bg-slate-950/70 border border-sky-500/20 rounded px-2 py-1 text-[10px] text-sky-200"><div id="admin-opt-preview-hi-3" class="hidden"></div></div>
                                 </div>
                             </div>
                         </div>
@@ -1043,7 +1178,10 @@
                             <h3 class="font-bold text-sm">Added Questions in Current Draft (<span id="draft-count" class="text-blue-400">0</span>)</h3>
                             <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-arrows-up-down-left-right text-blue-400 mr-1"></i>Type # number or hold &amp; drag <i class="fa-solid fa-grip-vertical mx-0.5"></i> to change question order</p>
                         </div>
-                        <div class="text-[11px] text-slate-400 flex items-center gap-2">
+                        <div class="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+                            <button type="button" onclick="openMergeFilesToDraftModal()" class="text-xs font-bold text-teal-400 hover:text-teal-300 bg-teal-950/50 border border-teal-500/30 px-2.5 py-1 rounded-lg transition">
+                                <i class="fa-solid fa-object-group mr-1"></i>Merge Files
+                            </button>
                             <button onclick="clearCurrentDraft()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-broom mr-1"></i>Clear Draft</button>
                         </div>
                     </div>
@@ -2233,6 +2371,64 @@
         </div>
     </div>
 
+    <!-- MODAL: MERGE SAVED FILES FROM FILE MANAGER INTO CURRENT DRAFT -->
+    <div id="merge-files-to-draft-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="card max-w-lg w-full radiant-glow p-5 space-y-3.5 max-h-[90vh] flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-base text-teal-300 flex items-center gap-2">
+                        <i class="fa-solid fa-object-group"></i> Merge Files into Current Draft
+                    </h3>
+                    <p class="text-[11px] opacity-80 mt-0.5" id="mergeFilesCurrentDraftInfo">Choose one or more files from File Manager to merge into Current Draft.</p>
+                </div>
+                <button type="button" onclick="closeMergeFilesToDraftModal()" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded-lg" title="Close" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2 flex-1 min-h-0 flex flex-col">
+                <div class="file-search-picker-wrap">
+                    <div class="file-search-input-box">
+                        <i class="fa-solid fa-magnifying-glass file-search-icon"></i>
+                        <input type="text" id="mergeFilesSearchInput" oninput="renderMergeFilesModalList()" placeholder="Search files by name or folder..." autocomplete="off">
+                        <button type="button" id="mergeFilesSearchClearBtn" onclick="clearMergeFilesSearch()" class="file-search-clear-btn hidden" title="Clear search" aria-label="Clear search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span id="mergeFilesCountLabel" class="text-slate-400 font-medium">0 files</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="selectAllVisibleMergeFiles()" class="text-teal-400 hover:text-teal-300 font-bold">Select All</button>
+                        <span class="opacity-40">|</span>
+                        <button type="button" onclick="clearAllMergeFileSelection()" class="text-slate-400 hover:text-rose-300 font-semibold">Clear</button>
+                    </div>
+                </div>
+
+                <div id="mergeFilesPickerList" class="file-search-picker-list" style="max-height: 250px;"></div>
+
+                <label class="flex items-center gap-2 text-[11px] opacity-90 cursor-pointer pt-1 select-none">
+                    <input type="checkbox" id="mergeFilesSkipDuplicates" checked class="w-4 h-4 accent-teal-500 rounded cursor-pointer">
+                    <span>Skip duplicate questions already in Current Draft</span>
+                </label>
+
+                <div id="mergeFilesSelectedSummary" class="file-search-selected-pill">
+                    <span class="truncate text-slate-400">Tap one or more files above to merge</span>
+                </div>
+            </div>
+
+            <div class="flex space-x-2 pt-1">
+                <button type="button" id="confirmMergeFilesBtn" onclick="confirmMergeFilesIntoDraft()" class="btn flex-1 justify-center text-xs py-2.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 font-bold">
+                    <i class="fa-solid fa-object-group mr-1"></i> Merge into Draft
+                </button>
+                <button type="button" onclick="closeMergeFilesToDraftModal()" class="btn-secondary px-4 justify-center text-xs py-2.5">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL: PASTE DATABASE BACKUP JSON -->
     <div id="paste-database-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="card max-w-lg w-full radiant-glow p-5 space-y-4">
@@ -2773,9 +2969,30 @@
 
         cleanupAllStoredData();
 
+        function safeStr(val) {
+            if (val === null || val === undefined) return '';
+            if (typeof val === 'string') return val;
+            if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+            if (Array.isArray(val)) return val.map(v => safeStr(v)).filter(Boolean).join('\n');
+            if (typeof val === 'object') {
+                if (typeof val.en === 'string' && val.en.trim()) return val.en;
+                if (typeof val.hi === 'string' && val.hi.trim()) return val.hi;
+                if (typeof val.text === 'string') return val.text;
+                if (typeof val.value === 'string' || typeof val.value === 'number') return String(val.value);
+                return '';
+            }
+            return '';
+        }
+
+        function safeTrimStr(val) {
+            return safeStr(val).trim();
+        }
+
         function cleanLaTeX(text) {
-            if(!text || typeof text !== 'string') return text;
-            return text.replace(/\\\\/g, '\\');
+            if (text === null || text === undefined) return '';
+            const str = typeof text === 'string' ? text : safeStr(text);
+            if (!str) return '';
+            return str.replace(/\\\\/g, '\\');
         }
 
         // Scoped & frame-scheduled MathJax typeset trigger (avoids full-DOM scan lag)
@@ -2821,36 +3038,44 @@
             return prefix + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
         }
 
-        // Robust Question Fingerprint for Strict Deduplication
+        // Robust Question Fingerprint for Strict Deduplication (type-safe for any JSON shape)
         function getQuestionFingerprint(q) {
-            if(!q) return "";
-            const qEn = (q.question?.en || "").trim().toLowerCase().replace(/\s+/g, " ");
-            const qHi = (q.question?.hi || "").trim().toLowerCase().replace(/\s+/g, " ");
-            const passageEn = (q.passage?.en || "").trim().toLowerCase().replace(/\s+/g, " ");
-            const stmtIntro = (q.statementData?.intro?.en || "").trim().toLowerCase().replace(/\s+/g, " ");
-            const assertionEn = (q.assertion?.en || q.assertion || "").trim().toLowerCase().replace(/\s+/g, " ");
-            const opt0 = (q.options?.en?.[0] || q.options?.hi?.[0] || "").trim().toLowerCase();
-            const opt1 = (q.options?.en?.[1] || q.options?.hi?.[1] || "").trim().toLowerCase();
-            return `${q.type || 'std'}|${qEn}|${qHi}|${passageEn}|${stmtIntro}|${assertionEn}|${opt0}|${opt1}`;
+            if (!q || typeof q !== 'object') return "";
+            const qEn = safeTrimStr(typeof q.question === 'object' && q.question !== null ? q.question.en : q.question).toLowerCase().replace(/\s+/g, " ");
+            const qHi = safeTrimStr(typeof q.question === 'object' && q.question !== null ? q.question.hi : "").toLowerCase().replace(/\s+/g, " ");
+            const passageEn = safeTrimStr(typeof q.passage === 'object' && q.passage !== null ? (q.passage.en || q.passage.hi) : q.passage).toLowerCase().replace(/\s+/g, " ");
+            const stmtIntro = safeTrimStr(q.statementData?.intro?.en || q.statementData?.intro?.hi || q.statementData?.intro).toLowerCase().replace(/\s+/g, " ");
+            const assertionVal = typeof q.assertion === 'object' && q.assertion !== null
+                ? (q.assertion.en || q.assertion.hi || "")
+                : q.assertion;
+            const assertionEn = safeTrimStr(assertionVal).toLowerCase().replace(/\s+/g, " ");
+            const optEnArr = Array.isArray(q.options?.en) ? q.options.en : (Array.isArray(q.options) ? q.options : []);
+            const optHiArr = Array.isArray(q.options?.hi) ? q.options.hi : [];
+            const opt0 = safeTrimStr(optEnArr[0] !== undefined && optEnArr[0] !== '' ? optEnArr[0] : optHiArr[0]).toLowerCase();
+            const opt1 = safeTrimStr(optEnArr[1] !== undefined && optEnArr[1] !== '' ? optEnArr[1] : optHiArr[1]).toLowerCase();
+            return `${safeTrimStr(q.type) || 'std'}|${qEn}|${qHi}|${passageEn}|${stmtIntro}|${assertionEn}|${opt0}|${opt1}`;
         }
 
         // Get all unique subjects from question bank, active draft, and saved tests
         function getAllUniqueSubjects() {
             const set = new Set();
             questionBankDatabase.forEach(q => {
-                const sub = (q.subjectTag || '').trim();
+                if (!q) return;
+                const sub = safeTrimStr(q.subjectTag);
                 if(sub) set.add(sub);
             });
             if (adminDraftTest && Array.isArray(adminDraftTest.questions)) {
                 adminDraftTest.questions.forEach(q => {
-                    const sub = (q.subjectTag || '').trim();
+                    if (!q) return;
+                    const sub = safeTrimStr(q.subjectTag);
                     if(sub) set.add(sub);
                 });
             }
             localSavedTests.forEach(t => {
                 if (t && t.data && Array.isArray(t.data.questions)) {
                     t.data.questions.forEach(q => {
-                        const sub = (q.subjectTag || '').trim();
+                        if (!q) return;
+                        const sub = safeTrimStr(q.subjectTag);
                         if(sub) set.add(sub);
                     });
                 }
@@ -2863,7 +3088,7 @@
             const set = new Set();
             const collect = (q) => {
                 if (!q) return;
-                const tag = (q.pyqTag || '').trim();
+                const tag = safeTrimStr(q.pyqTag);
                 if (tag && tag.toLowerCase() !== 'exam pyq') {
                     set.add(tag);
                 }
@@ -3532,7 +3757,8 @@
         }
 
         async function confirmImportJson() {
-            const pasteText = document.getElementById('modalJsonPasteArea').value.trim();
+            const rawPaste = (document.getElementById('modalJsonPasteArea').value || '').replace(/^\uFEFF/, '');
+            const pasteText = rawPaste.trim();
             const fileInput = document.getElementById('modalJsonFileInput');
             const replaceExisting = document.getElementById('modalJsonReplaceDraft')?.checked === true;
             const importOpts = { append: !replaceExisting };
@@ -3555,7 +3781,8 @@
                 const reader = new FileReader();
                 reader.onload = async function(e) {
                     try {
-                        const parsedData = JSON.parse(e.target.result);
+                        const cleanText = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
+                        const parsedData = JSON.parse(cleanText);
                         const res = await loadDataIntoAdminDraft(parsedData, file.name.replace(/\.json$/i, ''), importOpts);
                         closeJsonImportModal();
                         if (res && res.mode === 'appended') {
@@ -3667,17 +3894,17 @@
             if (!q) return false;
             if (isLanguageSubjectName(q.subjectTag)) return true;
 
-            const qEn = (q.question?.en || '').trim();
-            const qHi = (q.question?.hi || '').trim();
-            const pEn = (q.passage?.en || '').trim();
-            const pHi = (q.passage?.hi || '').trim();
-            const sEn = ((q.statementData?.intro?.en || '') + (q.statementData?.list?.en || '')).trim();
-            const sHi = ((q.statementData?.intro?.hi || '') + (q.statementData?.list?.hi || '')).trim();
-            const aEn = (q.assertion?.en || '').trim();
-            const aHi = (q.assertion?.hi || '').trim();
+            const qEn = safeTrimStr(typeof q.question === 'object' ? q.question?.en : q.question);
+            const qHi = safeTrimStr(typeof q.question === 'object' ? q.question?.hi : '');
+            const pEn = safeTrimStr(typeof q.passage === 'object' ? q.passage?.en : q.passage);
+            const pHi = safeTrimStr(typeof q.passage === 'object' ? q.passage?.hi : '');
+            const sEn = (safeStr(q.statementData?.intro?.en) + ' ' + safeStr(q.statementData?.list?.en)).trim();
+            const sHi = (safeStr(q.statementData?.intro?.hi) + ' ' + safeStr(q.statementData?.list?.hi)).trim();
+            const aEn = safeTrimStr(typeof q.assertion === 'object' ? q.assertion?.en : q.assertion);
+            const aHi = safeTrimStr(typeof q.assertion === 'object' ? q.assertion?.hi : '');
 
-            const enOpts = (Array.isArray(q.options?.en) ? q.options.en : []).filter(o => !isPlaceholderOption(o)).join('|').trim();
-            const hiOpts = (Array.isArray(q.options?.hi) ? q.options.hi : []).filter(o => !isPlaceholderOption(o)).join('|').trim();
+            const enOpts = (Array.isArray(q.options?.en) ? q.options.en : []).map(o => safeStr(o)).filter(o => !isPlaceholderOption(o)).join('|').trim();
+            const hiOpts = (Array.isArray(q.options?.hi) ? q.options.hi : []).map(o => safeStr(o)).filter(o => !isPlaceholderOption(o)).join('|').trim();
 
             const enCombined = [qEn, pEn, sEn, aEn].filter(Boolean).join(' ').trim();
             const hiCombined = [qHi, pHi, sHi, aHi].filter(Boolean).join(' ').trim();
@@ -3706,7 +3933,7 @@
                 // Keep existing draft questions and append newly imported ones at the end
                 adminDraftTest.questions = adminDraftTest.questions.concat(adapted.questions);
                 const titleInput = document.getElementById('admin-test-title');
-                const currentTitle = (titleInput?.value || adminDraftTest.title || '').trim();
+                const currentTitle = safeTrimStr(titleInput?.value || adminDraftTest.title);
                 if ((!currentTitle || currentTitle === 'CG Exam Mock Test') && adapted.title && adapted.title !== 'Custom Test') {
                     adminDraftTest.title = adapted.title;
                     if (titleInput) titleInput.value = adapted.title;
@@ -3719,7 +3946,8 @@
                 document.getElementById('admin-neg-marks').value = adminDraftTest.negativeMarks;
 
                 // Check if matching test already exists in localSavedTests
-                const matchedFile = localSavedTests.find(t => t.name.trim().toLowerCase() === adapted.title.trim().toLowerCase());
+                const adaptedTitleNorm = safeTrimStr(adapted.title).toLowerCase();
+                const matchedFile = localSavedTests.find(t => safeTrimStr(t?.name).toLowerCase() === adaptedTitleNorm);
                 if(matchedFile) {
                     currentlyEditingFileId = matchedFile.id;
                     safeStorageSetItem('examvault_active_file_id', matchedFile.id);
@@ -3746,80 +3974,143 @@
 
         function universalJSONAdapter(rawData, sourceTitle) {
             let questionsArray = [];
-            let testTitle = sourceTitle || rawData.title || "Custom Test";
-            let duration = rawData.durationMinutes || 60;
-            let posMarks = rawData.positiveMarks || 1;
-            let negMarks = rawData.negativeMarks !== undefined ? rawData.negativeMarks : 0.25;
+            const rawObj = (rawData && typeof rawData === 'object' && !Array.isArray(rawData)) ? rawData : {};
+            const nestedDataObj = (rawObj.data && typeof rawObj.data === 'object' && !Array.isArray(rawObj.data)) ? rawObj.data : {};
+
+            let testTitle = safeTrimStr(sourceTitle || rawObj.title || rawObj.name || nestedDataObj.title) || "Custom Test";
+            let duration = Number(rawObj.durationMinutes ?? nestedDataObj.durationMinutes ?? 60) || 60;
+            let posMarks = Number(rawObj.positiveMarks ?? nestedDataObj.positiveMarks ?? 1) || 1;
+            let negRaw = rawObj.negativeMarks !== undefined ? rawObj.negativeMarks : (nestedDataObj.negativeMarks !== undefined ? nestedDataObj.negativeMarks : 0.25);
+            let negMarks = isNaN(Number(negRaw)) ? 0.25 : Number(negRaw);
 
             if (Array.isArray(rawData)) {
                 questionsArray = rawData;
             } else if (typeof rawData === 'object' && rawData !== null) {
                 if (Array.isArray(rawData.questions)) questionsArray = rawData.questions;
                 else if (Array.isArray(rawData.data)) questionsArray = rawData.data;
+                else if (Array.isArray(rawData.data?.questions)) questionsArray = rawData.data.questions;
                 else questionsArray = [rawData];
             }
 
+            questionsArray = questionsArray.filter(q => q && typeof q === 'object');
+
+            const extractLangPair = (val) => {
+                if (val === null || val === undefined) return { en: "", hi: "" };
+                if (typeof val === 'object' && !Array.isArray(val)) {
+                    const enRaw = val.en !== undefined ? cleanLaTeX(safeStr(val.en)) : "";
+                    const hiRaw = val.hi !== undefined ? cleanLaTeX(safeStr(val.hi)) : "";
+                    if (!enRaw && !hiRaw) {
+                        const fallbackVal = Object.values(val).find(v => typeof v === 'string' && v.trim());
+                        if (fallbackVal) {
+                            const cleaned = cleanLaTeX(fallbackVal);
+                            return hasDevanagari(cleaned) ? { en: "", hi: cleaned } : { en: cleaned, hi: "" };
+                        }
+                    }
+                    return { en: enRaw, hi: hiRaw };
+                }
+                const cleaned = cleanLaTeX(safeStr(val));
+                if (!cleaned) return { en: "", hi: "" };
+                return hasDevanagari(cleaned) ? { en: "", hi: cleaned } : { en: cleaned, hi: "" };
+            };
+
             const normalizeOptList = (arr) => {
-                if (!Array.isArray(arr)) return ["", "", "", ""];
+                if (!Array.isArray(arr)) {
+                    if (arr && typeof arr === 'object') {
+                        const keyed = ['A', 'B', 'C', 'D'].map((k, idx) => arr[k] ?? arr[k.toLowerCase()] ?? arr[String(idx)] ?? '');
+                        if (keyed.some(v => safeTrimStr(v))) arr = keyed;
+                        else return ["", "", "", ""];
+                    } else {
+                        return ["", "", "", ""];
+                    }
+                }
                 const out = [];
                 for (let i = 0; i < 4; i++) {
-                    const cleaned = cleanLaTeX(arr[i] !== undefined && arr[i] !== null ? String(arr[i]) : "");
+                    const cleaned = cleanLaTeX(safeStr(arr[i]));
                     out.push(isPlaceholderOption(cleaned) ? "" : cleaned);
                 }
                 return out;
             };
 
-            const normalizedQuestions = questionsArray.map((q) => {
-                let qTextEn = "";
-                let qTextHi = "";
+            const normalizeCorrectAnswer = (val) => {
+                if (typeof val === 'number' && Number.isFinite(val)) {
+                    const idx = Math.trunc(val);
+                    return (idx >= 0 && idx <= 3) ? idx : 0;
+                }
+                const s = safeTrimStr(val).toUpperCase();
+                if (s === 'A' || s === '0') return 0;
+                if (s === 'B' || s === '1') return 1;
+                if (s === 'C' || s === '2') return 2;
+                if (s === 'D' || s === '3') return 3;
+                const parsed = parseInt(s, 10);
+                return (!isNaN(parsed) && parsed >= 0 && parsed <= 3) ? parsed : 0;
+            };
 
-                if (typeof q.question === 'object' && q.question !== null) {
-                    qTextEn = cleanLaTeX(q.question.en || (!q.question.hi ? (Object.values(q.question)[0] || "") : ""));
-                    qTextHi = cleanLaTeX(q.question.hi || "");
-                } else if (typeof q.question === 'string') {
-                    const cleaned = cleanLaTeX(q.question);
-                    if (hasDevanagari(cleaned)) qTextHi = cleaned;
-                    else qTextEn = cleaned;
+            const normalizedQuestions = questionsArray.map((q) => {
+                const qPair = extractLangPair(q.question);
+                let cleanOptsEn = ["", "", "", ""];
+                let cleanOptsHi = ["", "", "", ""];
+
+                if (Array.isArray(q.options)) {
+                    const joined = q.options.map(o => safeStr(o)).join(' ');
+                    if (hasDevanagari(joined)) {
+                        cleanOptsHi = normalizeOptList(q.options);
+                    } else {
+                        cleanOptsEn = normalizeOptList(q.options);
+                    }
+                } else if (q.options && typeof q.options === 'object') {
+                    if (q.options.en !== undefined || q.options.hi !== undefined) {
+                        cleanOptsEn = normalizeOptList(q.options.en);
+                        cleanOptsHi = normalizeOptList(q.options.hi);
+                    } else {
+                        const optsFromKeys = normalizeOptList(q.options);
+                        if (hasDevanagari(optsFromKeys.join(' '))) cleanOptsHi = optsFromKeys;
+                        else cleanOptsEn = optsFromKeys;
+                    }
                 }
 
-                let cleanOptsEn = Array.isArray(q.options) ? (hasDevanagari(q.options.join(' ')) ? ["","","",""] : normalizeOptList(q.options)) : normalizeOptList(q.options?.en);
-                let cleanOptsHi = Array.isArray(q.options) ? (hasDevanagari(q.options.join(' ')) ? normalizeOptList(q.options) : ["","","",""]) : normalizeOptList(q.options?.hi);
+                const explPair = extractLangPair(q.explanation);
+                const qType = safeTrimStr(q.type).toLowerCase() || "standard";
 
                 let qObj = {
-                    dbId: q.dbId || generateUid(),
-                    type: q.type || "standard",
-                    subjectTag: (q.subjectTag || "General").trim(),
-                    pyqTag: q.pyqTag || "Exam PYQ",
-                    question: { en: qTextEn, hi: qTextHi },
-                    explanation: { en: cleanLaTeX(q.explanation?.en || ""), hi: cleanLaTeX(q.explanation?.hi || "") },
+                    dbId: safeTrimStr(q.dbId) || generateUid(),
+                    type: qType,
+                    subjectTag: safeTrimStr(q.subjectTag) || "General",
+                    pyqTag: safeTrimStr(q.pyqTag) || "Exam PYQ",
+                    question: qPair,
+                    explanation: explPair,
                     explanationImage: normalizeImageUrl(q.explanationImage) || (isValidImgSrc(q.explanationImage) ? q.explanationImage : null),
                     image: normalizeImageUrl(q.image) || (isValidImgSrc(q.image) ? q.image : null),
                     options: { en: cleanOptsEn, hi: cleanOptsHi },
                     optionImages: Array.isArray(q.optionImages) ? [0,1,2,3].map(i => normalizeImageUrl(q.optionImages[i]) || (isValidImgSrc(q.optionImages[i]) ? q.optionImages[i] : null)) : [null, null, null, null],
-                    correctAnswer: q.correctAnswer !== undefined ? q.correctAnswer : 0
+                    correctAnswer: normalizeCorrectAnswer(q.correctAnswer)
                 };
 
-                if(q.type === 'passage' && q.passage) {
-                    qObj.passage = { 
-                        en: cleanLaTeX(q.passage.en || ""), 
-                        hi: cleanLaTeX(q.passage.hi || ""), 
-                        image: normalizeImageUrl(q.passage.image) || (isValidImgSrc(q.passage.image) ? q.passage.image : null)
+                if (qType === 'passage' && q.passage) {
+                    const pPair = extractLangPair(q.passage);
+                    const pImg = typeof q.passage === 'object' ? q.passage.image : null;
+                    qObj.passage = {
+                        en: pPair.en,
+                        hi: pPair.hi,
+                        image: normalizeImageUrl(pImg) || (isValidImgSrc(pImg) ? pImg : null)
                     };
                 }
-                if(q.type === 'statement' && q.statementData) {
+                if (qType === 'statement' && q.statementData && typeof q.statementData === 'object') {
                     qObj.statementData = {
-                        intro: { en: cleanLaTeX(q.statementData.intro?.en || ""), hi: cleanLaTeX(q.statementData.intro?.hi || "") },
-                        list: { en: cleanLaTeX(q.statementData.list?.en || ""), hi: cleanLaTeX(q.statementData.list?.hi || "") },
-                        conclusion: { en: cleanLaTeX(q.statementData.conclusion?.en || ""), hi: cleanLaTeX(q.statementData.conclusion?.hi || "") }
+                        intro: extractLangPair(q.statementData.intro),
+                        list: extractLangPair(q.statementData.list),
+                        conclusion: extractLangPair(q.statementData.conclusion)
                     };
                 }
-                if(q.type === 'assertion') {
-                    qObj.direction = { en: cleanLaTeX(q.direction?.en || ""), hi: cleanLaTeX(q.direction?.hi || "") };
-                    qObj.assertion = { en: cleanLaTeX(q.assertion?.en || (typeof q.assertion === 'string' ? q.assertion : "")), hi: cleanLaTeX(q.assertion?.hi || "") };
-                    qObj.reason = { en: cleanLaTeX(q.reason?.en || (typeof q.reason === 'string' ? q.reason : "")), hi: cleanLaTeX(q.reason?.hi || "") };
+                if (qType === 'assertion') {
+                    qObj.direction = extractLangPair(q.direction);
+                    qObj.assertion = extractLangPair(q.assertion);
+                    qObj.reason = extractLangPair(q.reason);
                 }
-                if(q.type === 'table' && q.tableData) {
-                    qObj.tableData = q.tableData;
+                if (qType === 'table' && q.tableData && typeof q.tableData === 'object') {
+                    qObj.tableData = {
+                        ...q.tableData,
+                        intro: extractLangPair(q.tableData.intro)
+                    };
                 }
 
                 return qObj;
@@ -5023,6 +5314,10 @@
             document.querySelectorAll('input[type="file"]').forEach(inp => {
                 try { inp.value = ''; } catch(e) {}
             });
+
+            if (typeof resetAdminTextareaHeights === 'function') {
+                resetAdminTextareaHeights();
+            }
         }
 
         // Edit question in form
@@ -5165,6 +5460,9 @@
             }
             document.getElementById('admin-correct-ans').value = q.correctAnswer !== undefined ? q.correctAnswer : 0;
             switchView('admin');
+            if (typeof autoFitAdminTextareas === 'function') {
+                requestAnimationFrame(() => autoFitAdminTextareas());
+            }
             window.scrollTo({ top: 150, behavior: 'smooth' });
         }
 
@@ -9359,6 +9657,7 @@ html, body {
                     'rename-item-modal',
                     'move-test-modal',
                     'add-to-test-modal',
+                    'merge-files-to-draft-modal',
                     'pdf-download-customizer-modal',
                     'fm-sort-modal',
                     'paste-database-modal',
@@ -9688,6 +9987,347 @@ html, body {
                 .replace(/'/g, "&#039;");
         }
 
+        // =========================================================
+        // MERGE SAVED FILES FROM FILE MANAGER INTO CURRENT DRAFT
+        // =========================================================
+        let selectedMergeFileIds = [];
+
+        function openMergeFilesToDraftModal() {
+            selectedMergeFileIds = [];
+            const searchInp = document.getElementById('mergeFilesSearchInput');
+            if (searchInp) searchInp.value = '';
+            const skipDup = document.getElementById('mergeFilesSkipDuplicates');
+            if (skipDup) skipDup.checked = true;
+            const infoEl = document.getElementById('mergeFilesCurrentDraftInfo');
+            const draftCount = Array.isArray(adminDraftTest?.questions) ? adminDraftTest.questions.length : 0;
+            if (infoEl) {
+                infoEl.innerHTML = `Current Draft has <strong class="text-teal-300">${draftCount} question(s)</strong>. Select one or more saved files below to merge.`;
+            }
+            renderMergeFilesModalList();
+            const modal = document.getElementById('merge-files-to-draft-modal');
+            if (modal) modal.classList.remove('hidden');
+            setTimeout(() => {
+                if (searchInp && window.innerWidth > 640) searchInp.focus();
+            }, 80);
+        }
+
+        function closeMergeFilesToDraftModal() {
+            const modal = document.getElementById('merge-files-to-draft-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function clearMergeFilesSearch() {
+            const searchInp = document.getElementById('mergeFilesSearchInput');
+            if (searchInp) {
+                searchInp.value = '';
+                searchInp.focus();
+            }
+            renderMergeFilesModalList();
+        }
+
+        function toggleMergeFileSelection(fileId) {
+            const idx = selectedMergeFileIds.indexOf(fileId);
+            if (idx >= 0) selectedMergeFileIds.splice(idx, 1);
+            else selectedMergeFileIds.push(fileId);
+            renderMergeFilesModalList();
+        }
+
+        function selectAllVisibleMergeFiles() {
+            const query = document.getElementById('mergeFilesSearchInput')?.value || '';
+            const visible = filterAndRankFileTargets(buildSearchableFileTargets(false, false), query);
+            visible.forEach(item => {
+                if (!selectedMergeFileIds.includes(item.id)) {
+                    selectedMergeFileIds.push(item.id);
+                }
+            });
+            renderMergeFilesModalList();
+        }
+
+        function clearAllMergeFileSelection() {
+            selectedMergeFileIds = [];
+            renderMergeFilesModalList();
+        }
+
+        function renderMergeFilesModalList() {
+            const listEl = document.getElementById('mergeFilesPickerList');
+            const summaryEl = document.getElementById('mergeFilesSelectedSummary');
+            const countEl = document.getElementById('mergeFilesCountLabel');
+            const clearBtn = document.getElementById('mergeFilesSearchClearBtn');
+            const confirmBtn = document.getElementById('confirmMergeFilesBtn');
+            const query = document.getElementById('mergeFilesSearchInput')?.value || '';
+            if (!listEl) return;
+
+            if (clearBtn) clearBtn.classList.toggle('hidden', !query.trim());
+
+            const allFiles = buildSearchableFileTargets(false, false);
+            const matches = filterAndRankFileTargets(allFiles, query);
+
+            if (countEl) {
+                countEl.textContent = query.trim()
+                    ? `${matches.length} of ${allFiles.length} file(s)`
+                    : `${allFiles.length} saved file(s) in File Manager`;
+            }
+
+            if (allFiles.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No saved files in File Manager yet. Save a test paper first.</div>`;
+            } else if (matches.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No file found matching "<strong>${escapeHtml(query.trim())}</strong>"</div>`;
+            } else {
+                listEl.innerHTML = matches.map(item => {
+                    const selIdx = selectedMergeFileIds.indexOf(item.id);
+                    const isSelected = selIdx >= 0;
+                    const isCurrentFile = typeof currentlyEditingFileId !== 'undefined' && currentlyEditingFileId === item.id;
+                    const safeId = escapeHtml(item.id).replace(/'/g, "\\'");
+                    return `
+                        <button type="button" onclick="toggleMergeFileSelection('${safeId}')" class="file-search-suggestion ${isSelected ? 'is-selected' : ''}">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <span class="file-search-checkbox">${isSelected ? '<i class="fa-solid fa-check"></i>' : ''}</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-semibold truncate flex items-center gap-1.5">
+                                        <span class="truncate">${highlightFileSearchText(item.name, query)}</span>
+                                        ${isCurrentFile ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 flex-shrink-0">Current</span>' : ''}
+                                    </div>
+                                    <div class="text-[10px] opacity-70 truncate flex items-center gap-1 mt-0.5">
+                                        <i class="fa-solid fa-folder text-amber-400 text-[9px]"></i>
+                                        <span class="truncate">${highlightFileSearchText(item.folderPath, query)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800/80 border border-white/10 text-teal-300 flex-shrink-0">${item.count} Qs</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // Compute selection summary
+            const selectedFiles = selectedMergeFileIds
+                .map(id => allFiles.find(f => f.id === id))
+                .filter(Boolean);
+            const totalQs = selectedFiles.reduce((acc, f) => acc + (f.count || 0), 0);
+
+            if (summaryEl) {
+                if (selectedFiles.length === 0) {
+                    summaryEl.innerHTML = `<span class="truncate text-slate-400">Tap one or more files above to merge</span>`;
+                } else {
+                    const previewNames = selectedFiles.slice(0, 2).map(f => escapeHtml(f.name)).join(', ');
+                    const moreStr = selectedFiles.length > 2 ? ` +${selectedFiles.length - 2} more` : '';
+                    summaryEl.innerHTML = `
+                        <span class="truncate font-semibold"><i class="fa-solid fa-layer-group text-teal-400 mr-1.5"></i>${selectedFiles.length} file(s) • ${totalQs} Qs (${previewNames}${moreStr})</span>
+                    `;
+                }
+            }
+            if (confirmBtn) {
+                confirmBtn.disabled = selectedFiles.length === 0;
+                confirmBtn.style.opacity = selectedFiles.length === 0 ? '0.55' : '1';
+                confirmBtn.innerHTML = selectedFiles.length > 0
+                    ? `<i class="fa-solid fa-object-group mr-1"></i> Merge ${selectedFiles.length} File(s) (${totalQs} Qs)`
+                    : `<i class="fa-solid fa-object-group mr-1"></i> Merge into Draft`;
+            }
+        }
+
+        function confirmMergeFilesIntoDraft() {
+            if (!selectedMergeFileIds || selectedMergeFileIds.length === 0) {
+                showToast('Please select at least one file to merge.', 'warning');
+                return;
+            }
+            if (!adminDraftTest || !Array.isArray(adminDraftTest.questions)) {
+                adminDraftTest = { title: 'CG Exam Mock Test', durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
+            }
+
+            const skipDuplicates = document.getElementById('mergeFilesSkipDuplicates')?.checked !== false;
+            const existingDbIds = new Set();
+            const existingFps = new Set();
+            if (skipDuplicates) {
+                adminDraftTest.questions.forEach(q => {
+                    if (!q) return;
+                    if (q.dbId) existingDbIds.add(q.dbId);
+                    const fp = getQuestionFingerprint(q);
+                    if (fp) existingFps.add(fp);
+                });
+            }
+
+            const questionsToAppend = [];
+            let skippedCount = 0;
+            let mergedFileCount = 0;
+
+            selectedMergeFileIds.forEach(fileId => {
+                const fileObj = localSavedTests.find(t => t && t.id === fileId);
+                if (!fileObj || !fileObj.data || !Array.isArray(fileObj.data.questions)) return;
+                mergedFileCount++;
+                fileObj.data.questions.forEach(rawQ => {
+                    if (!rawQ || typeof rawQ !== 'object') return;
+                    const fp = getQuestionFingerprint(rawQ);
+                    if (skipDuplicates) {
+                        const dupById = rawQ.dbId && existingDbIds.has(rawQ.dbId);
+                        const dupByFp = fp && existingFps.has(fp);
+                        if (dupById || dupByFp) {
+                            skippedCount++;
+                            return;
+                        }
+                    }
+                    const clonedQ = JSON.parse(JSON.stringify(rawQ));
+                    if (!clonedQ.dbId) clonedQ.dbId = generateUid();
+                    questionsToAppend.push(clonedQ);
+                    if (skipDuplicates) {
+                        existingDbIds.add(clonedQ.dbId);
+                        if (fp) existingFps.add(fp);
+                    }
+                });
+            });
+
+            if (questionsToAppend.length === 0) {
+                if (skippedCount > 0) {
+                    showToast(`All ${skippedCount} question(s) from selected file(s) are already in Current Draft.`, 'warning');
+                } else {
+                    showToast('Selected file(s) have no questions to merge.', 'warning');
+                }
+                return;
+            }
+
+            adminDraftTest.questions = adminDraftTest.questions.concat(questionsToAppend);
+            syncTestQuestionsToDatabase(questionsToAppend);
+            autoSaveDraftState();
+            renderAdminDraftList();
+            refreshHeaderAndBadges();
+            closeMergeFilesToDraftModal();
+
+            const skipNote = skippedCount > 0 ? ` (${skippedCount} duplicate skipped)` : '';
+            showToast(`Merged ${questionsToAppend.length} question(s) from ${mergedFileCount} file(s) into Draft!${skipNote}`, 'success');
+        }
+
+        // =========================================================
+        // RESIZABLE TEXT BOXES FOR EDIT / FEED STUDIO (TOUCH+MOUSE)
+        // =========================================================
+        function initAdminResizableTextareas() {
+            const adminRoot = document.getElementById('view-admin');
+            if (!adminRoot) return;
+            const textareas = adminRoot.querySelectorAll('textarea');
+            textareas.forEach(ta => {
+                if (ta.dataset.resizeInitialized === '1') return;
+                ta.dataset.resizeInitialized = '1';
+                ta.classList.add('admin-resizable-textarea');
+
+                const isCompact = ta.dataset.compactResize === '1';
+                const minH = isCompact ? 38 : 54;
+                const maxH = 560;
+
+                const wrap = document.createElement('div');
+                wrap.className = 'ta-resize-wrap' + (isCompact ? ' ta-compact' : '');
+                ta.parentNode.insertBefore(wrap, ta);
+                wrap.appendChild(ta);
+
+                const handle = document.createElement('div');
+                handle.className = 'ta-resize-handle';
+                handle.title = 'Drag up or down to resize text box';
+                handle.innerHTML = `<span class="ta-resize-grip"></span><button type="button" class="ta-resize-toggle" title="Auto-fit / Compact size" aria-label="Toggle text box size"><i class="fa-solid fa-up-down"></i></button>`;
+                wrap.appendChild(handle);
+
+                const toggleBtn = handle.querySelector('.ta-resize-toggle');
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+                    toggleBtn.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+                    toggleBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        const currentH = ta.getBoundingClientRect().height;
+                        const contentH = Math.min(maxH, Math.max(minH + 28, ta.scrollHeight + 12));
+                        if (ta.dataset.expanded === '1' || (currentH >= contentH - 6 && currentH > minH + 40)) {
+                            ta.style.height = '';
+                            ta.dataset.expanded = '0';
+                        } else {
+                            ta.style.height = Math.max(contentH, isCompact ? 84 : 150) + 'px';
+                            ta.dataset.expanded = '1';
+                        }
+                    });
+                }
+
+                // Unified Pointer + Touch drag resize
+                let dragging = false;
+                let startY = 0;
+                let startH = 0;
+
+                const startResize = (clientY) => {
+                    dragging = true;
+                    startY = clientY;
+                    startH = ta.getBoundingClientRect().height || minH;
+                    handle.classList.add('is-resizing');
+                };
+
+                const moveResize = (clientY) => {
+                    if (!dragging) return;
+                    const deltaY = clientY - startY;
+                    const nextH = Math.max(minH, Math.min(maxH, Math.round(startH + deltaY)));
+                    ta.style.height = nextH + 'px';
+                    ta.dataset.expanded = nextH > (minH + 35) ? '1' : '0';
+                };
+
+                const endResize = () => {
+                    if (!dragging) return;
+                    dragging = false;
+                    handle.classList.remove('is-resizing');
+                };
+
+                if (window.PointerEvent) {
+                    handle.addEventListener('pointerdown', (e) => {
+                        if (e.target.closest('.ta-resize-toggle')) return;
+                        e.preventDefault();
+                        startResize(e.clientY);
+                        try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+                    });
+                    handle.addEventListener('pointermove', (e) => {
+                        if (!dragging) return;
+                        e.preventDefault();
+                        moveResize(e.clientY);
+                    });
+                    handle.addEventListener('pointerup', (e) => {
+                        endResize();
+                        try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+                    });
+                    handle.addEventListener('pointercancel', endResize);
+                } else {
+                    handle.addEventListener('touchstart', (e) => {
+                        if (e.target.closest('.ta-resize-toggle') || !e.touches[0]) return;
+                        e.preventDefault();
+                        startResize(e.touches[0].clientY);
+                    }, { passive: false });
+                    window.addEventListener('touchmove', (e) => {
+                        if (!dragging || !e.touches[0]) return;
+                        e.preventDefault();
+                        moveResize(e.touches[0].clientY);
+                    }, { passive: false });
+                    window.addEventListener('touchend', endResize);
+                    window.addEventListener('touchcancel', endResize);
+                }
+            });
+        }
+
+        function autoFitAdminTextareas() {
+            const adminRoot = document.getElementById('view-admin');
+            if (!adminRoot) return;
+            adminRoot.querySelectorAll('textarea.admin-resizable-textarea').forEach(ta => {
+                if (!ta.value || !ta.value.trim()) {
+                    ta.style.height = '';
+                    ta.dataset.expanded = '0';
+                    return;
+                }
+                const isCompact = ta.dataset.compactResize === '1';
+                const minH = isCompact ? 38 : 64;
+                ta.style.height = 'auto';
+                const targetH = Math.min(280, Math.max(minH, ta.scrollHeight + 8));
+                ta.style.height = targetH + 'px';
+                ta.dataset.expanded = targetH > (minH + 24) ? '1' : '0';
+            });
+        }
+
+        function resetAdminTextareaHeights() {
+            const adminRoot = document.getElementById('view-admin');
+            if (!adminRoot) return;
+            adminRoot.querySelectorAll('textarea.admin-resizable-textarea').forEach(ta => {
+                ta.style.height = '';
+                ta.dataset.expanded = '0';
+            });
+        }
+
         // Initialize application (File Manager opens first as home screen)
         window.addEventListener('DOMContentLoaded', () => {
             let savedTheme = 'dark';
@@ -9700,6 +10340,7 @@ html, body {
             refreshHeaderAndBadges();
             switchView('filemanager');
             initBrowserBackButtonSupport();
+            initAdminResizableTextareas();
             setTimeout(ensureThemeStylesLast, 250);
             setTimeout(ensureThemeStylesLast, 1000);
         });
