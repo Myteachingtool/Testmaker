@@ -559,6 +559,70 @@
             background: #92400e !important;
             color: #fffbeb !important;
         }
+
+        /* ========================================================= */
+        /* DUPLICATE REVIEW SECTIONS (DRAFT & DATABASE)              */
+        /* ========================================================= */
+        .dup-review-shell {
+            border-radius: 14px;
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.24), rgba(15, 23, 42, 0.92));
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+        }
+        .dup-compare-card {
+            border-radius: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            background: rgba(15, 23, 42, 0.88);
+            padding: 12px;
+        }
+        .dup-pane-incoming {
+            border-radius: 10px;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            background: rgba(69, 26, 3, 0.24);
+            padding: 10px;
+        }
+        .dup-pane-matched {
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.42);
+            background: rgba(30, 27, 75, 0.28);
+            padding: 10px;
+        }
+
+        body.theme-light .dup-review-shell {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.14) !important;
+        }
+        body.theme-light .dup-compare-card {
+            background: #ffffff !important;
+            border-color: #fcd34d !important;
+        }
+        body.theme-light .dup-pane-incoming {
+            background: #fffbeb !important;
+            border-color: #f59e0b !important;
+        }
+        body.theme-light .dup-pane-matched {
+            background: #eef2ff !important;
+            border-color: #818cf8 !important;
+        }
+
+        body.theme-reading .dup-review-shell {
+            background: linear-gradient(135deg, #f8edd3, #f3e4bf) !important;
+            border-color: #b45309 !important;
+        }
+        body.theme-reading .dup-compare-card {
+            background: #fffdf7 !important;
+            border-color: #d97706 !important;
+        }
+        body.theme-reading .dup-pane-incoming {
+            background: #fef6e4 !important;
+            border-color: #d97706 !important;
+        }
+        body.theme-reading .dup-pane-matched {
+            background: #f2ece0 !important;
+            border-color: #92400e !important;
+        }
     </style>
     <style>
 
@@ -1179,12 +1243,47 @@
                             <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-solid fa-arrows-up-down-left-right text-blue-400 mr-1"></i>Type # number or hold &amp; drag <i class="fa-solid fa-grip-vertical mx-0.5"></i> to change question order</p>
                         </div>
                         <div class="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+                            <button type="button" id="draftDupHeaderBadgeBtn" onclick="toggleDraftDuplicateReviewPanel(true)" class="hidden text-xs font-bold text-amber-300 hover:text-amber-200 bg-amber-950/60 border border-amber-500/45 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span id="draftDupHeaderBadgeText">Duplicates (0)</span>
+                            </button>
                             <button type="button" onclick="openMergeFilesToDraftModal()" class="text-xs font-bold text-teal-400 hover:text-teal-300 bg-teal-950/50 border border-teal-500/30 px-2.5 py-1 rounded-lg transition">
                                 <i class="fa-solid fa-object-group mr-1"></i>Merge Files
                             </button>
                             <button onclick="clearCurrentDraft()" class="text-xs text-rose-400 hover:text-rose-300"><i class="fa-solid fa-broom mr-1"></i>Clear Draft</button>
                         </div>
                     </div>
+
+                    <!-- DRAFT DUPLICATE REVIEW SECTION (Held Duplicates from File Merge) -->
+                    <div id="draftDuplicateReviewSection" class="hidden dup-review-shell mb-3 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="toggleDraftDuplicateReviewPanel()" class="flex items-center gap-2 text-left min-w-0 flex-1">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center flex-shrink-0 text-xs">
+                                    <i class="fa-solid fa-clone"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-xs sm:text-sm text-amber-300 flex items-center gap-1.5 flex-wrap">
+                                        <span>Duplicate Questions Held for Review</span>
+                                        <span id="draftDupCountPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400/50 text-amber-200">0</span>
+                                    </h4>
+                                    <p class="text-[10px] opacity-80">Compare held file question with the matched Draft question, then choose Add to File or Remove.</p>
+                                </div>
+                            </button>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="approveAllDraftDuplicates()" class="btn text-[10px] py-1 px-2.5 bg-emerald-600 hover:bg-emerald-500 font-bold">
+                                    <i class="fa-solid fa-plus-circle mr-1"></i> Add All to Draft
+                                </button>
+                                <button type="button" onclick="dismissAllDraftDuplicates()" class="btn-danger text-[10px] py-1 px-2.5 font-bold">
+                                    <i class="fa-solid fa-trash mr-1"></i> Remove All
+                                </button>
+                                <button type="button" onclick="toggleDraftDuplicateReviewPanel()" class="btn-secondary text-[10px] py-1 px-2" title="Collapse / Expand">
+                                    <i id="draftDupChevronIcon" class="fa-solid fa-chevron-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="draftDuplicateReviewList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+                    </div>
+
                     <div id="admin-draft-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
                         <p class="text-slate-500 text-xs text-center py-4 bg-slate-950 rounded-xl">No questions in draft yet. Use the form above or pick from Question Bank.</p>
                     </div>
@@ -1342,6 +1441,9 @@
                             <button onclick="switchFileManagerTab('files')" class="btn text-[10px] py-1.5 px-2.5 bg-gradient-to-r from-slate-600 to-slate-700">
                                 <i class="fa-solid fa-arrow-left mr-1"></i> Back to Files
                             </button>
+                            <button type="button" id="dbDupHeaderBadgeBtn" onclick="toggleDbDuplicateReviewPanel(true)" class="btn text-[10px] py-1.5 px-2.5 bg-amber-600/90 hover:bg-amber-500 text-white font-bold shadow-md">
+                                <i class="fa-solid fa-clone mr-1"></i> <span id="dbDupHeaderBadgeText">Duplicates (0)</span>
+                            </button>
                             <button onclick="toggleAllSubjectFolders(true)" class="btn-secondary text-[10px] py-1 px-2">Expand All</button>
                             <button onclick="toggleAllSubjectFolders(false)" class="btn-secondary text-[10px] py-1 px-2">Collapse All</button>
                             <button onclick="exportQuestionBankDatabase()" class="btn text-[11px] px-2.5 py-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-md">
@@ -1351,6 +1453,36 @@
                                 <i class="fa-solid fa-plus mr-1"></i> Add New Question
                             </button>
                         </div>
+                    </div>
+
+                    <!-- DATABASE DUPLICATE REVIEW SECTION -->
+                    <div id="dbDuplicateReviewSection" class="hidden dup-review-shell space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="toggleDbDuplicateReviewPanel()" class="flex items-center gap-2 text-left min-w-0 flex-1">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center flex-shrink-0 text-xs">
+                                    <i class="fa-solid fa-database"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-xs sm:text-sm text-amber-300 flex items-center gap-1.5 flex-wrap">
+                                        <span>Database Duplicate Review Queue</span>
+                                        <span id="dbDupCountPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 border border-amber-400/50 text-amber-200">0</span>
+                                    </h4>
+                                    <p class="text-[10px] opacity-80">Questions detected as duplicates while syncing/importing to Database. Compare both full questions &amp; choose Add to Database or Remove.</p>
+                                </div>
+                            </button>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="approveAllDatabaseDuplicates()" class="btn text-[10px] py-1 px-2.5 bg-emerald-600 hover:bg-emerald-500 font-bold">
+                                    <i class="fa-solid fa-plus-circle mr-1"></i> Add All to Database
+                                </button>
+                                <button type="button" onclick="dismissAllDatabaseDuplicates()" class="btn-danger text-[10px] py-1 px-2.5 font-bold">
+                                    <i class="fa-solid fa-trash mr-1"></i> Remove All
+                                </button>
+                                <button type="button" onclick="toggleDbDuplicateReviewPanel()" class="btn-secondary text-[10px] py-1 px-2" title="Collapse / Expand">
+                                    <i id="dbDupChevronIcon" class="fa-solid fa-chevron-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="dbDuplicateReviewList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
                     </div>
 
                     <!-- Search and Filter in Database -->
@@ -2410,7 +2542,7 @@
 
                 <label class="flex items-center gap-2 text-[11px] opacity-90 cursor-pointer pt-1 select-none">
                     <input type="checkbox" id="mergeFilesSkipDuplicates" checked class="w-4 h-4 accent-teal-500 rounded cursor-pointer">
-                    <span>Skip duplicate questions already in Current Draft</span>
+                    <span>Hold duplicate questions in Draft Review (compare &amp; choose Add or Remove)</span>
                 </label>
 
                 <div id="mergeFilesSelectedSummary" class="file-search-selected-pill">
@@ -3252,6 +3384,7 @@
 
             // Only stringify full backup payload asynchronously when Settings tab is open
             refreshBackupSizesAsync();
+            if (typeof updateDuplicateReviewBadges === 'function') updateDuplicateReviewBadges();
 
             updateSubjectDatalist();
             updateActiveEditingFileBanner();
@@ -3283,33 +3416,44 @@
             showToast('Unlinked from file. Next save will save as new or prompt.', 'info');
         }
 
-        // Save Question to Database with STRICT Deduplication
+        // Save Question to Database with Duplicate Review Protection
         function saveQuestionToDatabase(questionObj) {
             if(!questionObj) return null;
             
             const incomingFp = getQuestionFingerprint(questionObj);
-            let existingIdx = -1;
+            let existingIdxById = -1;
+            let existingIdxByFp = -1;
 
             if(questionObj.dbId) {
-                existingIdx = questionBankDatabase.findIndex(q => q.dbId === questionObj.dbId);
+                existingIdxById = questionBankDatabase.findIndex(q => q.dbId === questionObj.dbId);
             }
             
-            if(existingIdx === -1 && incomingFp) {
-                existingIdx = questionBankDatabase.findIndex(q => getQuestionFingerprint(q) === incomingFp);
+            if(existingIdxById === -1 && incomingFp) {
+                existingIdxByFp = questionBankDatabase.findIndex(q => getQuestionFingerprint(q) === incomingFp);
             }
 
             const now = new Date().toISOString();
-            if(existingIdx >= 0) {
-                // Update existing without duplicating
-                const existing = questionBankDatabase[existingIdx];
+            if(existingIdxById >= 0) {
+                // Deliberate edit of existing database question: update in-place
+                const existing = questionBankDatabase[existingIdxById];
                 const updated = {
                     ...existing,
                     ...questionObj,
                     dbId: existing.dbId || generateUid(),
                     updatedAt: now
                 };
-                questionBankDatabase[existingIdx] = updated;
+                questionBankDatabase[existingIdxById] = updated;
                 questionObj.dbId = updated.dbId;
+            } else if (existingIdxByFp >= 0) {
+                // New question matches an existing DB question by fingerprint: hold in Database Duplicate Review instead of silently discarding/overwriting
+                const matchedExisting = questionBankDatabase[existingIdxByFp];
+                if (!questionObj.dbId) questionObj.dbId = generateUid();
+                if (typeof enqueueDatabaseDuplicate === 'function') {
+                    enqueueDatabaseDuplicate(questionObj, matchedExisting, 'Question Form', 0, 'Same Question Content', true);
+                }
+                showToast('Possible duplicate detected in Database — review in Database Duplicate Queue!', 'warning');
+                refreshHeaderAndBadges();
+                return questionObj.dbId;
             } else {
                 // Insert new
                 const newDbQuestion = {
@@ -3331,25 +3475,41 @@
         function buildQuestionBankIndex() {
             const idSet = new Set();
             const fpSet = new Set();
+            const idMap = new Map();
+            const fpMap = new Map();
             for (let i = 0; i < questionBankDatabase.length; i++) {
                 const q = questionBankDatabase[i];
-                if (q.dbId) idSet.add(q.dbId);
+                if (!q) continue;
+                if (q.dbId) {
+                    idSet.add(q.dbId);
+                    idMap.set(q.dbId, q);
+                }
                 const fp = getQuestionFingerprint(q);
-                if (fp) fpSet.add(fp);
+                if (fp) {
+                    fpSet.add(fp);
+                    if (!fpMap.has(fp)) fpMap.set(fp, q);
+                }
             }
-            return { idSet, fpSet };
+            return { idSet, fpSet, idMap, fpMap };
         }
 
         // Sync questions from any test paper into Main Question Bank Database in O(N)
-        function syncTestQuestionsToDatabase(questions, existingIndex = null, skipPersist = false) {
+        // Holds suspected duplicates in Database Duplicate Review Queue instead of silently dropping them
+        function syncTestQuestionsToDatabase(questions, existingIndex = null, skipPersist = false, sourceLabel = 'Test Paper Sync', captureAllDuplicates = false) {
             if (!Array.isArray(questions) || questions.length === 0) return 0;
             const index = existingIndex || buildQuestionBankIndex();
             const now = new Date().toISOString();
             let addedCount = 0;
+            let flaggedDupCount = 0;
+
             for (let i = 0; i < questions.length; i++) {
                 const q = questions[i];
+                if (!q || typeof q !== 'object') continue;
                 const fp = getQuestionFingerprint(q);
-                const exists = (q.dbId && index.idSet.has(q.dbId)) || (fp && index.fpSet.has(fp));
+                const matchedById = q.dbId && index.idSet.has(q.dbId);
+                const matchedByFp = fp && index.fpSet.has(fp);
+                const exists = matchedById || matchedByFp;
+
                 if (!exists) {
                     const newDbId = q.dbId || generateUid();
                     const newDbQuestion = {
@@ -3360,12 +3520,32 @@
                     };
                     questionBankDatabase.push(newDbQuestion);
                     index.idSet.add(newDbId);
-                    if (fp) index.fpSet.add(fp);
+                    if (index.idMap) index.idMap.set(newDbId, newDbQuestion);
+                    if (fp) {
+                        index.fpSet.add(fp);
+                        if (index.fpMap && !index.fpMap.has(fp)) index.fpMap.set(fp, newDbQuestion);
+                    }
                     addedCount++;
+                } else {
+                    const matchedDbQ = (matchedById && index.idMap?.get(q.dbId)) || (matchedByFp && index.fpMap?.get(fp)) || null;
+                    // Capture fingerprint duplicates (different dbId) automatically, and capture all duplicates during explicit imports
+                    const shouldHold = captureAllDuplicates || (!matchedById && matchedByFp);
+                    if (shouldHold && matchedDbQ && typeof enqueueDatabaseDuplicate === 'function') {
+                        const reason = matchedById ? 'Same Question ID' : 'Same Question Content';
+                        if (enqueueDatabaseDuplicate(q, matchedDbQ, sourceLabel, i + 1, reason, false)) {
+                            flaggedDupCount++;
+                        }
+                    }
                 }
+            }
+            if (flaggedDupCount > 0 && typeof persistDatabaseDuplicateQueue === 'function') {
+                persistDatabaseDuplicateQueue();
+                if (typeof renderDatabaseDuplicateReviewSection === 'function') renderDatabaseDuplicateReviewSection();
             }
             if (addedCount > 0 && !skipPersist) {
                 safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
+                refreshHeaderAndBadges();
+            } else if (flaggedDupCount > 0 && !skipPersist) {
                 refreshHeaderAndBadges();
             }
             return addedCount;
@@ -3407,6 +3587,11 @@
         function clearCurrentDraft() {
             if(!confirm('Clear all questions in current draft? (Questions remain safe in the Question Bank!)')) return;
             adminDraftTest.questions = [];
+            if (typeof pendingDraftDuplicates !== 'undefined') {
+                pendingDraftDuplicates = [];
+                if (typeof persistDraftDuplicateQueue === 'function') persistDraftDuplicateQueue();
+                if (typeof renderDraftDuplicateReviewSection === 'function') renderDraftDuplicateReviewSection();
+            }
             clearActiveEditingFile();
             autoSaveDraftState();
             renderAdminDraftList();
@@ -3958,7 +4143,7 @@
             }
 
             // Fast O(N) sync into Question Bank with single persistence write
-            syncTestQuestionsToDatabase(adapted.questions);
+            syncTestQuestionsToDatabase(adapted.questions, null, false, `JSON Import: ${adapted.title}`, true);
 
             autoSaveDraftState();
             renderAdminDraftList();
@@ -6044,6 +6229,7 @@
                 if (btnDb) btnDb.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white flex items-center gap-1.5 shadow-md';
                 if (btnFiles) btnFiles.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5';
                 renderDatabaseFolders();
+                if (typeof renderDatabaseDuplicateReviewSection === 'function') renderDatabaseDuplicateReviewSection();
             }
         }
 
@@ -6972,6 +7158,11 @@
             document.getElementById('admin-pos-marks').value = 1;
             document.getElementById('admin-neg-marks').value = 0.25;
             resetQuestionForm();
+            if (typeof pendingDraftDuplicates !== 'undefined') {
+                pendingDraftDuplicates = [];
+                if (typeof persistDraftDuplicateQueue === 'function') persistDraftDuplicateQueue();
+                if (typeof renderDraftDuplicateReviewSection === 'function') renderDraftDuplicateReviewSection();
+            }
             renderAdminDraftList();
             autoSaveDraftState();
             showToast("Test Studio cleared! Ready for new test paper.", "success");
@@ -8213,8 +8404,8 @@ html, body {
 
                     safeStorageSetItem('examvault_saved_tests', JSON.stringify(localSavedTests));
                     
-                    // Deduplicate questions in O(N)
-                    syncTestQuestionsToDatabase(formatted.questions);
+                    // Deduplicate questions in O(N) & hold any duplicates for Database review
+                    syncTestQuestionsToDatabase(formatted.questions, null, false, `File Upload: ${titleTrimmed}`, true);
 
                     refreshHeaderAndBadges();
                     renderAndroidFileManager();
@@ -9228,13 +9419,25 @@ html, body {
                 const adapted = universalJSONAdapter([rawQ], "Imported").questions[0];
                 if (adapted) {
                     const fp = getQuestionFingerprint(adapted);
-                    const exists = (adapted.dbId && bankIdx.idSet.has(adapted.dbId)) || (fp && bankIdx.fpSet.has(fp));
+                    const matchedById = adapted.dbId && bankIdx.idSet.has(adapted.dbId);
+                    const matchedByFp = fp && bankIdx.fpSet.has(fp);
+                    const exists = matchedById || matchedByFp;
                     if (exists) {
                         skippedCount++;
+                        const matchedDbQ = (matchedById && bankIdx.idMap?.get(adapted.dbId)) || (matchedByFp && bankIdx.fpMap?.get(fp)) || null;
+                        if (matchedDbQ && typeof enqueueDatabaseDuplicate === 'function') {
+                            enqueueDatabaseDuplicate(adapted, matchedDbQ, 'Database Import', i + 1, matchedById ? 'Same Question ID' : 'Same Question Content', false);
+                        }
                     } else {
                         questionBankDatabase.push(adapted);
-                        if (adapted.dbId) bankIdx.idSet.add(adapted.dbId);
-                        if (fp) bankIdx.fpSet.add(fp);
+                        if (adapted.dbId) {
+                            bankIdx.idSet.add(adapted.dbId);
+                            if (bankIdx.idMap) bankIdx.idMap.set(adapted.dbId, adapted);
+                        }
+                        if (fp) {
+                            bankIdx.fpSet.add(fp);
+                            if (bankIdx.fpMap && !bankIdx.fpMap.has(fp)) bankIdx.fpMap.set(fp, adapted);
+                        }
                         addedCount++;
                     }
                 }
@@ -9243,10 +9446,22 @@ html, body {
                 }
             }
 
+            if (skippedCount > 0 && typeof persistDatabaseDuplicateQueue === 'function') {
+                persistDatabaseDuplicateQueue();
+            }
             safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
             refreshHeaderAndBadges();
             renderDatabaseFolders();
-            showToast(`Import finished: ${addedCount} new questions added, ${skippedCount} duplicates skipped!`, 'success');
+            if (typeof renderDatabaseDuplicateReviewSection === 'function') {
+                if (skippedCount > 0) dbDupReviewExpanded = true;
+                renderDatabaseDuplicateReviewSection();
+            }
+            showToast(
+                skippedCount > 0
+                    ? `Import finished: ${addedCount} added, ${skippedCount} duplicate(s) held for Database Review!`
+                    : `Import finished: ${addedCount} new questions added!`,
+                'success'
+            );
         }
 
         function confirmClearQuestionDatabase() {
@@ -9256,6 +9471,11 @@ html, body {
             if(!doubleCheck) return;
 
             questionBankDatabase = [];
+            if (typeof pendingDatabaseDuplicates !== 'undefined') {
+                pendingDatabaseDuplicates = [];
+                if (typeof persistDatabaseDuplicateQueue === 'function') persistDatabaseDuplicateQueue();
+                if (typeof renderDatabaseDuplicateReviewSection === 'function') renderDatabaseDuplicateReviewSection();
+            }
             safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
             refreshHeaderAndBadges();
             renderDatabaseFolders();
@@ -10134,65 +10354,657 @@ html, body {
                 adminDraftTest = { title: 'CG Exam Mock Test', durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
             }
 
-            const skipDuplicates = document.getElementById('mergeFilesSkipDuplicates')?.checked !== false;
-            const existingDbIds = new Set();
-            const existingFps = new Set();
-            if (skipDuplicates) {
-                adminDraftTest.questions.forEach(q => {
+            const holdDuplicates = document.getElementById('mergeFilesSkipDuplicates')?.checked !== false;
+            const existingById = new Map();
+            const existingByFp = new Map();
+            if (holdDuplicates) {
+                adminDraftTest.questions.forEach((q, idx) => {
                     if (!q) return;
-                    if (q.dbId) existingDbIds.add(q.dbId);
+                    const entry = { q, pos: idx + 1 };
+                    if (q.dbId && !existingById.has(q.dbId)) existingById.set(q.dbId, entry);
                     const fp = getQuestionFingerprint(q);
-                    if (fp) existingFps.add(fp);
+                    if (fp && !existingByFp.has(fp)) existingByFp.set(fp, entry);
                 });
             }
 
+            const baseDraftLen = adminDraftTest.questions.length;
             const questionsToAppend = [];
-            let skippedCount = 0;
+            const newlyHeldDuplicates = [];
             let mergedFileCount = 0;
+
+            let lastKeptDbId = baseDraftLen > 0 ? (adminDraftTest.questions[baseDraftLen - 1]?.dbId || null) : null;
 
             selectedMergeFileIds.forEach(fileId => {
                 const fileObj = localSavedTests.find(t => t && t.id === fileId);
                 if (!fileObj || !fileObj.data || !Array.isArray(fileObj.data.questions)) return;
                 mergedFileCount++;
-                fileObj.data.questions.forEach(rawQ => {
+                let prevInFileDbId = null;
+
+                fileObj.data.questions.forEach((rawQ, qIdx) => {
                     if (!rawQ || typeof rawQ !== 'object') return;
                     const fp = getQuestionFingerprint(rawQ);
-                    if (skipDuplicates) {
-                        const dupById = rawQ.dbId && existingDbIds.has(rawQ.dbId);
-                        const dupByFp = fp && existingFps.has(fp);
-                        if (dupById || dupByFp) {
-                            skippedCount++;
+                    if (holdDuplicates) {
+                        const matchIdEntry = rawQ.dbId ? existingById.get(rawQ.dbId) : null;
+                        const matchFpEntry = fp ? existingByFp.get(fp) : null;
+                        const matchedEntry = matchIdEntry || matchFpEntry;
+                        if (matchedEntry) {
+                            const clonedIncoming = JSON.parse(JSON.stringify(rawQ));
+                            const restoredTokenId = generateUid('rest_');
+                            clonedIncoming._restoreSeqToken = restoredTokenId;
+                            newlyHeldDuplicates.push({
+                                id: generateUid('ddup_'),
+                                sourceFileName: fileObj.name || 'Saved File',
+                                sourceFileId: fileObj.id,
+                                sourceFileQNum: qIdx + 1,
+                                insertAfterDbIds: [prevInFileDbId, lastKeptDbId].filter(Boolean),
+                                restoreSeqToken: restoredTokenId,
+                                matchReason: matchIdEntry ? 'Same Question ID' : 'Same Question Content',
+                                incomingQuestion: clonedIncoming,
+                                matchedQuestion: JSON.parse(JSON.stringify(matchedEntry.q)),
+                                matchedDbId: matchedEntry.q?.dbId || null,
+                                matchedDraftNumSnapshot: matchedEntry.pos,
+                                flaggedAt: new Date().toISOString()
+                            });
+                            prevInFileDbId = restoredTokenId;
                             return;
                         }
                     }
                     const clonedQ = JSON.parse(JSON.stringify(rawQ));
                     if (!clonedQ.dbId) clonedQ.dbId = generateUid();
+                    const newPos = baseDraftLen + questionsToAppend.length + 1;
                     questionsToAppend.push(clonedQ);
-                    if (skipDuplicates) {
-                        existingDbIds.add(clonedQ.dbId);
-                        if (fp) existingFps.add(fp);
+                    lastKeptDbId = clonedQ.dbId;
+                    prevInFileDbId = clonedQ.dbId;
+
+                    if (holdDuplicates) {
+                        const entry = { q: clonedQ, pos: newPos };
+                        if (!existingById.has(clonedQ.dbId)) existingById.set(clonedQ.dbId, entry);
+                        if (fp && !existingByFp.has(fp)) existingByFp.set(fp, entry);
                     }
                 });
             });
 
-            if (questionsToAppend.length === 0) {
-                if (skippedCount > 0) {
-                    showToast(`All ${skippedCount} question(s) from selected file(s) are already in Current Draft.`, 'warning');
+            if (newlyHeldDuplicates.length > 0) {
+                pendingDraftDuplicates = pendingDraftDuplicates.concat(newlyHeldDuplicates);
+                if (pendingDraftDuplicates.length > 200) {
+                    pendingDraftDuplicates = pendingDraftDuplicates.slice(-200);
+                }
+                draftDupReviewExpanded = true;
+                persistDraftDuplicateQueue();
+            }
+
+            if (questionsToAppend.length === 0 && newlyHeldDuplicates.length === 0) {
+                showToast('Selected file(s) have no questions to merge.', 'warning');
+                return;
+            }
+
+            if (questionsToAppend.length > 0) {
+                adminDraftTest.questions = adminDraftTest.questions.concat(questionsToAppend);
+                syncTestQuestionsToDatabase(questionsToAppend, null, false, 'File Merge into Draft', false);
+                autoSaveDraftState();
+            }
+
+            renderAdminDraftList();
+            renderDraftDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            closeMergeFilesToDraftModal();
+
+            if (newlyHeldDuplicates.length > 0) {
+                const sec = document.getElementById('draftDuplicateReviewSection');
+                if (sec) {
+                    setTimeout(() => {
+                        try { sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+                    }, 100);
+                }
+            }
+
+            if (questionsToAppend.length === 0 && newlyHeldDuplicates.length > 0) {
+                showToast(`${newlyHeldDuplicates.length} duplicate question(s) held in Draft Review below!`, 'warning');
+            } else if (newlyHeldDuplicates.length > 0) {
+                showToast(`Merged ${questionsToAppend.length} Qs from ${mergedFileCount} file(s)! ${newlyHeldDuplicates.length} duplicate(s) held for review below.`, 'success');
+            } else {
+                showToast(`Merged ${questionsToAppend.length} question(s) from ${mergedFileCount} file(s) into Draft!`, 'success');
+            }
+        }
+
+        // =========================================================
+        // DUPLICATE REVIEW QUEUES (DRAFT MERGE & DATABASE SYNC)
+        // =========================================================
+        const DRAFT_DUP_STORAGE_KEY = 'examvault_pending_draft_dups';
+        const DB_DUP_STORAGE_KEY = 'examvault_pending_db_dups';
+        let pendingDraftDuplicates = [];
+        let pendingDatabaseDuplicates = [];
+        let draftDupReviewExpanded = true;
+        let dbDupReviewExpanded = true;
+
+        function persistDraftDuplicateQueue() {
+            try {
+                if (pendingDraftDuplicates.length === 0) {
+                    localStorage.removeItem(DRAFT_DUP_STORAGE_KEY);
                 } else {
-                    showToast('Selected file(s) have no questions to merge.', 'warning');
+                    safeStorageSetItem(DRAFT_DUP_STORAGE_KEY, JSON.stringify(pendingDraftDuplicates.slice(-150)));
+                }
+            } catch (e) {
+                console.warn('persistDraftDuplicateQueue error:', e);
+            }
+        }
+
+        function persistDatabaseDuplicateQueue() {
+            try {
+                if (pendingDatabaseDuplicates.length === 0) {
+                    localStorage.removeItem(DB_DUP_STORAGE_KEY);
+                } else {
+                    safeStorageSetItem(DB_DUP_STORAGE_KEY, JSON.stringify(pendingDatabaseDuplicates.slice(-150)));
+                }
+            } catch (e) {
+                console.warn('persistDatabaseDuplicateQueue error:', e);
+            }
+        }
+
+        function restoreDuplicateReviewQueues() {
+            try {
+                const rawDraft = localStorage.getItem(DRAFT_DUP_STORAGE_KEY);
+                if (rawDraft) {
+                    const parsed = JSON.parse(rawDraft);
+                    if (Array.isArray(parsed)) pendingDraftDuplicates = parsed;
+                }
+            } catch (e) {
+                pendingDraftDuplicates = [];
+            }
+            try {
+                const rawDb = localStorage.getItem(DB_DUP_STORAGE_KEY);
+                if (rawDb) {
+                    const parsed = JSON.parse(rawDb);
+                    if (Array.isArray(parsed)) pendingDatabaseDuplicates = parsed;
+                }
+            } catch (e) {
+                pendingDatabaseDuplicates = [];
+            }
+            renderDraftDuplicateReviewSection();
+            renderDatabaseDuplicateReviewSection();
+            updateDuplicateReviewBadges();
+        }
+
+        function enqueueDatabaseDuplicate(incomingQ, matchedDbQ, sourceLabel = 'Database Sync', sourceQNum = 0, matchReason = 'Same Question Content', shouldPersistNow = true) {
+            if (!incomingQ || !matchedDbQ) return false;
+            const inFp = getQuestionFingerprint(incomingQ);
+            const matchedId = matchedDbQ.dbId || '';
+            const alreadyQueued = pendingDatabaseDuplicates.some(item => {
+                const sameFp = inFp && getQuestionFingerprint(item.incomingQuestion) === inFp;
+                const sameMatch = matchedId && item.matchedDbId === matchedId;
+                return sameFp && sameMatch;
+            });
+            if (alreadyQueued) return false;
+
+            pendingDatabaseDuplicates.push({
+                id: generateUid('dbdup_'),
+                sourceLabel: safeTrimStr(sourceLabel) || 'Database Sync',
+                sourceQNum: sourceQNum || 0,
+                matchReason: matchReason || 'Same Question Content',
+                incomingQuestion: JSON.parse(JSON.stringify(incomingQ)),
+                matchedQuestion: JSON.parse(JSON.stringify(matchedDbQ)),
+                matchedDbId: matchedId,
+                flaggedAt: new Date().toISOString()
+            });
+            if (pendingDatabaseDuplicates.length > 200) {
+                pendingDatabaseDuplicates = pendingDatabaseDuplicates.slice(-200);
+            }
+            if (shouldPersistNow) {
+                persistDatabaseDuplicateQueue();
+                renderDatabaseDuplicateReviewSection();
+                updateDuplicateReviewBadges();
+            }
+            return true;
+        }
+
+        function updateDuplicateReviewBadges() {
+            const draftCount = pendingDraftDuplicates.length;
+            const draftBtn = document.getElementById('draftDupHeaderBadgeBtn');
+            const draftTxt = document.getElementById('draftDupHeaderBadgeText');
+            const draftPill = document.getElementById('draftDupCountPill');
+            if (draftBtn) draftBtn.classList.toggle('hidden', draftCount === 0);
+            if (draftTxt) draftTxt.textContent = `Duplicates (${draftCount})`;
+            if (draftPill) draftPill.textContent = String(draftCount);
+
+            const dbCount = pendingDatabaseDuplicates.length;
+            const dbBtn = document.getElementById('dbDupHeaderBadgeBtn');
+            const dbTxt = document.getElementById('dbDupHeaderBadgeText');
+            const dbPill = document.getElementById('dbDupCountPill');
+            if (dbBtn) {
+                dbBtn.classList.toggle('opacity-70', dbCount === 0);
+                dbBtn.classList.toggle('animate-pulse', dbCount > 0);
+            }
+            if (dbTxt) dbTxt.textContent = `Duplicates (${dbCount})`;
+            if (dbPill) dbPill.textContent = String(dbCount);
+        }
+
+        function buildFullDuplicateQuestionPaneHtml(q, headerBadgeHtml, subInfoHtml, isIncoming) {
+            if (!q || typeof q !== 'object') {
+                return `<div class="${isIncoming ? 'dup-pane-incoming' : 'dup-pane-matched'} text-[11px] opacity-75">Question details unavailable.</div>`;
+            }
+            const optsEn = Array.isArray(q.options?.en) ? q.options.en : [];
+            const optsHi = Array.isArray(q.options?.hi) ? q.options.hi : [];
+            const correctIdx = q.correctAnswer !== undefined ? Number(q.correctAnswer) : 0;
+            const qImgSrc = normalizeImageUrl(q.image);
+            const passageImgSrc = normalizeImageUrl(q.passage?.image);
+            const explImgSrc = normalizeImageUrl(q.explanationImage);
+            const tableObj = q.tableData?.tableObj?.en && !isPlaceholderTable(q.tableData.tableObj.en)
+                ? q.tableData.tableObj.en
+                : (q.tableData?.tableObj?.hi && !isPlaceholderTable(q.tableData.tableObj.hi) ? q.tableData.tableObj.hi : null);
+
+            return `
+                <div class="${isIncoming ? 'dup-pane-incoming' : 'dup-pane-matched'} space-y-2 text-[11px] min-w-0">
+                    <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-white/10">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="font-bold text-xs flex items-center gap-1.5 flex-wrap">${headerBadgeHtml}</div>
+                            ${subInfoHtml ? `<div class="text-[10px] opacity-80">${subInfoHtml}</div>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 flex-wrap justify-end flex-shrink-0">
+                            <span class="badge-subject-tag text-[9px]">${escapeHtml(q.subjectTag || 'General')}</span>
+                            <span class="bg-slate-800/90 text-slate-200 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold">${escapeHtml(q.type || 'standard')}</span>
+                        </div>
+                    </div>
+
+                    ${q.pyqTag && String(q.pyqTag).toLowerCase() !== 'exam pyq' ? `
+                        <div class="text-[10px]"><span class="badge-exam-tag text-[9px]">${escapeHtml(q.pyqTag)}</span></div>
+                    ` : ''}
+
+                    ${q.passage?.en || q.passage?.hi || isValidImgSrc(passageImgSrc) ? `
+                        <div class="p-2 bg-slate-900/70 rounded-lg border border-blue-500/30 space-y-1">
+                            <strong class="text-blue-400 block text-[10px]"><i class="fa-solid fa-book-open mr-1"></i>Passage:</strong>
+                            ${q.passage?.en ? `<p class="whitespace-pre-line">${escapeHtml(q.passage.en)}</p>` : ''}
+                            ${q.passage?.hi && q.passage.hi !== q.passage.en ? `<p class="whitespace-pre-line opacity-90">${escapeHtml(q.passage.hi)}</p>` : ''}
+                            ${isValidImgSrc(passageImgSrc) ? `<img src="${escapeHtml(passageImgSrc)}" referrerpolicy="no-referrer" class="max-h-32 rounded border border-white/10 object-contain mt-1">` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${q.statementData?.intro?.en || q.statementData?.intro?.hi || q.statementData?.list?.en || q.statementData?.list?.hi || q.statementData?.conclusion?.en || q.statementData?.conclusion?.hi ? `
+                        <div class="p-2 bg-slate-900/70 rounded-lg border border-purple-500/30 space-y-1">
+                            <strong class="text-purple-400 block text-[10px]">Statements:</strong>
+                            ${q.statementData?.intro?.en ? `<p>${escapeHtml(q.statementData.intro.en)}</p>` : ''}
+                            ${q.statementData?.intro?.hi && q.statementData.intro.hi !== q.statementData.intro.en ? `<p class="opacity-90">${escapeHtml(q.statementData.intro.hi)}</p>` : ''}
+                            ${q.statementData?.list?.en ? `<p class="whitespace-pre-line">${escapeHtml(q.statementData.list.en)}</p>` : ''}
+                            ${q.statementData?.list?.hi && q.statementData.list.hi !== q.statementData.list.en ? `<p class="whitespace-pre-line opacity-90 pt-1 border-t border-white/10">${escapeHtml(q.statementData.list.hi)}</p>` : ''}
+                            ${q.statementData?.conclusion?.en || q.statementData?.conclusion?.hi ? `<p class="font-semibold pt-1">${escapeHtml(q.statementData.conclusion.en || q.statementData.conclusion.hi)}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${q.assertion?.en || q.assertion?.hi || q.reason?.en || q.reason?.hi ? `
+                        <div class="p-2 bg-slate-900/70 rounded-lg border border-emerald-500/30 space-y-1">
+                            ${q.direction?.en || q.direction?.hi ? `<p class="text-[10px] opacity-80">${escapeHtml(q.direction.en || q.direction.hi)}</p>` : ''}
+                            ${q.assertion?.en ? `<p><strong class="text-emerald-400">Assertion (A):</strong> ${escapeHtml(q.assertion.en)}</p>` : ''}
+                            ${q.reason?.en ? `<p><strong class="text-emerald-400">Reason (R):</strong> ${escapeHtml(q.reason.en)}</p>` : ''}
+                            ${q.assertion?.hi && q.assertion.hi !== q.assertion.en ? `<p class="${q.assertion?.en ? 'pt-1 border-t border-white/10' : ''}"><strong class="text-emerald-400">अभिकथन (A):</strong> ${escapeHtml(q.assertion.hi)}</p>` : ''}
+                            ${q.reason?.hi && q.reason.hi !== q.reason.en ? `<p><strong class="text-emerald-400">कारण (R):</strong> ${escapeHtml(q.reason.hi)}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    ${tableObj ? `
+                        <div class="overflow-x-auto bg-slate-900/70 p-1.5 rounded-lg border border-white/10">
+                            <table class="custom-table">
+                                <thead><tr>${(tableObj.headers || ['List-I', 'List-II']).map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                                <tbody>${(tableObj.rows || []).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-1">
+                        ${q.question?.en ? `<div><span class="text-blue-400 font-bold">EN:</span> <span class="whitespace-pre-line font-medium">${escapeHtml(q.question.en)}</span></div>` : ''}
+                        ${q.question?.hi && q.question.hi !== q.question?.en ? `<div><span class="text-amber-400 font-bold">HI:</span> <span class="whitespace-pre-line font-medium">${escapeHtml(q.question.hi)}</span></div>` : ''}
+                    </div>
+
+                    ${isValidImgSrc(qImgSrc) ? `
+                        <div><img src="${escapeHtml(qImgSrc)}" referrerpolicy="no-referrer" class="max-h-36 rounded-lg border border-white/15 object-contain"></div>
+                    ` : ''}
+
+                    <div class="space-y-1 pt-0.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            ${[0, 1, 2, 3].map(optI => {
+                                const isCorrect = optI === correctIdx;
+                                const enOpt = safeTrimStr(optsEn[optI]);
+                                const hiOpt = safeTrimStr(optsHi[optI]);
+                                const optDisplay = enOpt && hiOpt && enOpt !== hiOpt
+                                    ? `${escapeHtml(enOpt)} <span class="opacity-75">/ ${escapeHtml(hiOpt)}</span>`
+                                    : escapeHtml(enOpt || hiOpt || `Option ${String.fromCharCode(65 + optI)}`);
+                                const optImg = normalizeImageUrl(q.optionImages?.[optI]);
+                                return `
+                                    <div class="p-1.5 rounded-lg flex flex-col gap-1 ${isCorrect ? 'bg-emerald-950/75 border border-emerald-500/60 text-emerald-300 font-semibold' : 'bg-slate-900/70 border border-white/10'}">
+                                        <div class="flex items-start gap-1">
+                                            <span class="font-bold flex-shrink-0">${String.fromCharCode(65 + optI)}.</span>
+                                            <span class="flex-1 break-words">${optDisplay}</span>
+                                            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-400 flex-shrink-0 mt-0.5"></i>' : ''}
+                                        </div>
+                                        ${isValidImgSrc(optImg) ? `<img src="${escapeHtml(optImg)}" referrerpolicy="no-referrer" class="max-h-20 rounded border border-white/10 object-contain">` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    ${q.explanation?.en || q.explanation?.hi || isValidImgSrc(explImgSrc) ? `
+                        <div class="p-2 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-1">
+                            <strong class="text-blue-400 block text-[10px]"><i class="fa-solid fa-lightbulb mr-1"></i>Explanation:</strong>
+                            ${q.explanation?.en ? `<p class="whitespace-pre-line">${escapeHtml(q.explanation.en)}</p>` : ''}
+                            ${q.explanation?.hi && q.explanation.hi !== q.explanation?.en ? `<p class="whitespace-pre-line opacity-90">${escapeHtml(q.explanation.hi)}</p>` : ''}
+                            ${isValidImgSrc(explImgSrc) ? `<img src="${escapeHtml(explImgSrc)}" referrerpolicy="no-referrer" class="max-h-32 rounded border border-blue-500/30 object-contain">` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function toggleDraftDuplicateReviewPanel(forceOpen = false) {
+            const section = document.getElementById('draftDuplicateReviewSection');
+            const listEl = document.getElementById('draftDuplicateReviewList');
+            const icon = document.getElementById('draftDupChevronIcon');
+            if (!section || !listEl) return;
+
+            if (forceOpen) {
+                draftDupReviewExpanded = true;
+                section.classList.remove('hidden');
+                listEl.classList.remove('hidden');
+                if (icon) icon.className = 'fa-solid fa-chevron-up';
+                try { section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+                return;
+            }
+            draftDupReviewExpanded = !draftDupReviewExpanded;
+            listEl.classList.toggle('hidden', !draftDupReviewExpanded);
+            if (icon) icon.className = draftDupReviewExpanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+        }
+
+        function renderDraftDuplicateReviewSection() {
+            const section = document.getElementById('draftDuplicateReviewSection');
+            const listEl = document.getElementById('draftDuplicateReviewList');
+            const icon = document.getElementById('draftDupChevronIcon');
+            updateDuplicateReviewBadges();
+            if (!section || !listEl) return;
+
+            if (!Array.isArray(pendingDraftDuplicates) || pendingDraftDuplicates.length === 0) {
+                section.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            listEl.classList.toggle('hidden', !draftDupReviewExpanded);
+            if (icon) icon.className = draftDupReviewExpanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+
+            listEl.innerHTML = pendingDraftDuplicates.map((item, idx) => {
+                // Find live position of the matched question in Current Draft
+                let liveDraftIdx = -1;
+                let liveMatchedQ = item.matchedQuestion;
+                if (Array.isArray(adminDraftTest?.questions)) {
+                    if (item.matchedDbId) {
+                        liveDraftIdx = adminDraftTest.questions.findIndex(q => q && q.dbId === item.matchedDbId);
+                    }
+                    if (liveDraftIdx < 0 && item.matchedQuestion) {
+                        const mFp = getQuestionFingerprint(item.matchedQuestion);
+                        if (mFp) liveDraftIdx = adminDraftTest.questions.findIndex(q => q && getQuestionFingerprint(q) === mFp);
+                    }
+                    if (liveDraftIdx >= 0) liveMatchedQ = adminDraftTest.questions[liveDraftIdx];
+                }
+
+                const matchedLabel = liveDraftIdx >= 0
+                    ? `<i class="fa-solid fa-file-lines text-indigo-400"></i> Duplicate of: Draft Q#${liveDraftIdx + 1}`
+                    : `<i class="fa-solid fa-file-lines text-indigo-400"></i> Matched Draft Question (was Q#${item.matchedDraftNumSnapshot || '?'})`;
+                const incomingLabel = `<i class="fa-solid fa-circle-exclamation text-amber-400"></i> Held Question #${idx + 1} (File Q#${item.sourceFileQNum || '?'})`;
+                const incomingSub = `From File: <strong>${escapeHtml(item.sourceFileName || 'Saved File')}</strong> • Match: ${escapeHtml(item.matchReason || 'Duplicate')}`;
+                const matchedSub = liveDraftIdx >= 0
+                    ? `Currently in Current Draft at Position <strong>#${liveDraftIdx + 1}</strong>`
+                    : `Existing question from Current Draft`;
+
+                const safeDupId = escapeHtml(item.id).replace(/'/g, "\\'");
+
+                return `
+                    <div class="dup-compare-card space-y-2.5">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                            ${buildFullDuplicateQuestionPaneHtml(item.incomingQuestion, incomingLabel, incomingSub, true)}
+                            ${buildFullDuplicateQuestionPaneHtml(liveMatchedQ, matchedLabel, matchedSub, false)}
+                        </div>
+                        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-white/10">
+                            <button type="button" onclick="dismissDraftDuplicate('${safeDupId}')" class="btn-danger text-xs py-1.5 px-3 font-bold">
+                                <i class="fa-solid fa-trash mr-1"></i> Remove
+                            </button>
+                            <button type="button" onclick="approveDraftDuplicate('${safeDupId}')" class="btn text-xs py-1.5 px-3.5 bg-emerald-600 hover:bg-emerald-500 font-bold">
+                                <i class="fa-solid fa-file-circle-plus mr-1"></i> Add to File / Draft
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            triggerMathJax(listEl);
+        }
+
+        function insertDraftDuplicatePreservingSequence(item) {
+            if (!adminDraftTest || !Array.isArray(adminDraftTest.questions)) {
+                adminDraftTest = { title: 'CG Exam Mock Test', durationMinutes: 60, positiveMarks: 1, negativeMarks: 0.25, questions: [] };
+            }
+            const cloned = JSON.parse(JSON.stringify(item.incomingQuestion));
+            const existingIds = new Set(adminDraftTest.questions.map(q => q?.dbId).filter(Boolean));
+            if (!cloned.dbId || existingIds.has(cloned.dbId)) {
+                cloned.dbId = generateUid();
+            }
+            if (item.restoreSeqToken) {
+                cloned._restoreSeqToken = item.restoreSeqToken;
+            }
+
+            let insertAt = adminDraftTest.questions.length;
+            const anchors = Array.isArray(item.insertAfterDbIds) ? item.insertAfterDbIds : [];
+            for (let i = 0; i < anchors.length; i++) {
+                const anchor = anchors[i];
+                const foundIdx = adminDraftTest.questions.findIndex(q => q && (q.dbId === anchor || q._restoreSeqToken === anchor));
+                if (foundIdx >= 0) {
+                    insertAt = foundIdx + 1;
+                    break;
+                }
+            }
+            adminDraftTest.questions.splice(insertAt, 0, cloned);
+            return insertAt;
+        }
+
+        function approveDraftDuplicate(dupId) {
+            const idx = pendingDraftDuplicates.findIndex(item => item.id === dupId);
+            if (idx < 0) return;
+            const item = pendingDraftDuplicates[idx];
+            const insertedAt = insertDraftDuplicatePreservingSequence(item);
+            pendingDraftDuplicates.splice(idx, 1);
+            persistDraftDuplicateQueue();
+            autoSaveDraftState();
+            renderAdminDraftList(insertedAt);
+            renderDraftDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast(`Added question to Current Draft at Position #${insertedAt + 1}!`, 'success');
+        }
+
+        function dismissDraftDuplicate(dupId) {
+            const idx = pendingDraftDuplicates.findIndex(item => item.id === dupId);
+            if (idx < 0) return;
+            pendingDraftDuplicates.splice(idx, 1);
+            persistDraftDuplicateQueue();
+            renderDraftDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast('Duplicate question removed from review queue.', 'info');
+        }
+
+        function approveAllDraftDuplicates() {
+            if (!pendingDraftDuplicates.length) return;
+            const count = pendingDraftDuplicates.length;
+            let lastInsertedIdx = -1;
+            pendingDraftDuplicates.forEach(item => {
+                lastInsertedIdx = insertDraftDuplicatePreservingSequence(item);
+            });
+            pendingDraftDuplicates = [];
+            persistDraftDuplicateQueue();
+            autoSaveDraftState();
+            renderAdminDraftList(lastInsertedIdx);
+            renderDraftDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast(`Added all ${count} held question(s) into Current Draft!`, 'success');
+        }
+
+        function dismissAllDraftDuplicates() {
+            if (!pendingDraftDuplicates.length) return;
+            const count = pendingDraftDuplicates.length;
+            pendingDraftDuplicates = [];
+            persistDraftDuplicateQueue();
+            renderDraftDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast(`Removed all ${count} duplicate question(s) from review.`, 'info');
+        }
+
+        function toggleDbDuplicateReviewPanel(forceOpen = false) {
+            const section = document.getElementById('dbDuplicateReviewSection');
+            const listEl = document.getElementById('dbDuplicateReviewList');
+            const icon = document.getElementById('dbDupChevronIcon');
+            if (!section || !listEl) return;
+
+            if (forceOpen) {
+                if (pendingDatabaseDuplicates.length === 0) {
+                    section.classList.remove('hidden');
+                    dbDupReviewExpanded = true;
+                    renderDatabaseDuplicateReviewSection(true);
+                    try { section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+                    return;
+                }
+                dbDupReviewExpanded = true;
+                section.classList.remove('hidden');
+                listEl.classList.remove('hidden');
+                if (icon) icon.className = 'fa-solid fa-chevron-up';
+                try { section.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+                return;
+            }
+            dbDupReviewExpanded = !dbDupReviewExpanded;
+            listEl.classList.toggle('hidden', !dbDupReviewExpanded);
+            if (icon) icon.className = dbDupReviewExpanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+        }
+
+        function renderDatabaseDuplicateReviewSection(forceShowEmpty = false) {
+            const section = document.getElementById('dbDuplicateReviewSection');
+            const listEl = document.getElementById('dbDuplicateReviewList');
+            const icon = document.getElementById('dbDupChevronIcon');
+            updateDuplicateReviewBadges();
+            if (!section || !listEl) return;
+
+            if (!Array.isArray(pendingDatabaseDuplicates) || pendingDatabaseDuplicates.length === 0) {
+                if (forceShowEmpty) {
+                    section.classList.remove('hidden');
+                    listEl.classList.remove('hidden');
+                    listEl.innerHTML = `<div class="p-4 text-center text-xs opacity-75">No pending duplicate questions in Database review queue right now.</div>`;
+                } else {
+                    section.classList.add('hidden');
+                    listEl.innerHTML = '';
                 }
                 return;
             }
 
-            adminDraftTest.questions = adminDraftTest.questions.concat(questionsToAppend);
-            syncTestQuestionsToDatabase(questionsToAppend);
-            autoSaveDraftState();
-            renderAdminDraftList();
-            refreshHeaderAndBadges();
-            closeMergeFilesToDraftModal();
+            section.classList.remove('hidden');
+            listEl.classList.toggle('hidden', !dbDupReviewExpanded);
+            if (icon) icon.className = dbDupReviewExpanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
 
-            const skipNote = skippedCount > 0 ? ` (${skippedCount} duplicate skipped)` : '';
-            showToast(`Merged ${questionsToAppend.length} question(s) from ${mergedFileCount} file(s) into Draft!${skipNote}`, 'success');
+            listEl.innerHTML = pendingDatabaseDuplicates.map((item, idx) => {
+                let liveMatchedQ = item.matchedQuestion;
+                if (item.matchedDbId) {
+                    const found = questionBankDatabase.find(q => q && q.dbId === item.matchedDbId);
+                    if (found) liveMatchedQ = found;
+                }
+
+                const incomingLabel = `<i class="fa-solid fa-circle-exclamation text-amber-400"></i> Held Duplicate #${idx + 1}${item.sourceQNum ? ` (Source Q#${item.sourceQNum})` : ''}`;
+                const incomingSub = `Source: <strong>${escapeHtml(item.sourceLabel || 'Database Sync')}</strong> • Reason: ${escapeHtml(item.matchReason || 'Duplicate')}`;
+                const matchedLabel = `<i class="fa-solid fa-database text-indigo-400"></i> Existing Question in Database`;
+                const matchedSub = `Already stored under Subject: <strong>${escapeHtml(liveMatchedQ?.subjectTag || 'General')}</strong>`;
+
+                const safeDupId = escapeHtml(item.id).replace(/'/g, "\\'");
+
+                return `
+                    <div class="dup-compare-card space-y-2.5">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                            ${buildFullDuplicateQuestionPaneHtml(item.incomingQuestion, incomingLabel, incomingSub, true)}
+                            ${buildFullDuplicateQuestionPaneHtml(liveMatchedQ, matchedLabel, matchedSub, false)}
+                        </div>
+                        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-white/10">
+                            <button type="button" onclick="dismissDatabaseDuplicate('${safeDupId}')" class="btn-danger text-xs py-1.5 px-3 font-bold">
+                                <i class="fa-solid fa-trash mr-1"></i> Remove this Question
+                            </button>
+                            <button type="button" onclick="approveDatabaseDuplicate('${safeDupId}')" class="btn text-xs py-1.5 px-3.5 bg-emerald-600 hover:bg-emerald-500 font-bold">
+                                <i class="fa-solid fa-database mr-1"></i> Add this Question to Database
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            triggerMathJax(listEl);
+        }
+
+        function approveDatabaseDuplicate(dupId) {
+            const idx = pendingDatabaseDuplicates.findIndex(item => item.id === dupId);
+            if (idx < 0) return;
+            const item = pendingDatabaseDuplicates[idx];
+            const now = new Date().toISOString();
+            const cloned = JSON.parse(JSON.stringify(item.incomingQuestion));
+            const existingIds = new Set(questionBankDatabase.map(q => q?.dbId).filter(Boolean));
+            if (!cloned.dbId || existingIds.has(cloned.dbId)) {
+                cloned.dbId = generateUid();
+            }
+            cloned.createdAt = cloned.createdAt || now;
+            cloned.updatedAt = now;
+
+            questionBankDatabase.push(cloned);
+            pendingDatabaseDuplicates.splice(idx, 1);
+
+            safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
+            persistDatabaseDuplicateQueue();
+            renderDatabaseDuplicateReviewSection();
+            renderDatabaseFolders();
+            refreshHeaderAndBadges();
+            showToast('Question added to Database!', 'success');
+        }
+
+        function dismissDatabaseDuplicate(dupId) {
+            const idx = pendingDatabaseDuplicates.findIndex(item => item.id === dupId);
+            if (idx < 0) return;
+            pendingDatabaseDuplicates.splice(idx, 1);
+            persistDatabaseDuplicateQueue();
+            renderDatabaseDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast('Duplicate question removed from Database review.', 'info');
+        }
+
+        function approveAllDatabaseDuplicates() {
+            if (!pendingDatabaseDuplicates.length) return;
+            const now = new Date().toISOString();
+            const existingIds = new Set(questionBankDatabase.map(q => q?.dbId).filter(Boolean));
+            const count = pendingDatabaseDuplicates.length;
+
+            pendingDatabaseDuplicates.forEach(item => {
+                const cloned = JSON.parse(JSON.stringify(item.incomingQuestion));
+                if (!cloned.dbId || existingIds.has(cloned.dbId)) {
+                    cloned.dbId = generateUid();
+                }
+                existingIds.add(cloned.dbId);
+                cloned.createdAt = cloned.createdAt || now;
+                cloned.updatedAt = now;
+                questionBankDatabase.push(cloned);
+            });
+
+            pendingDatabaseDuplicates = [];
+            safeStorageSetItem('examvault_questions_db', JSON.stringify(questionBankDatabase));
+            persistDatabaseDuplicateQueue();
+            renderDatabaseDuplicateReviewSection();
+            renderDatabaseFolders();
+            refreshHeaderAndBadges();
+            showToast(`Added all ${count} held question(s) to Database!`, 'success');
+        }
+
+        function dismissAllDatabaseDuplicates() {
+            if (!pendingDatabaseDuplicates.length) return;
+            const count = pendingDatabaseDuplicates.length;
+            pendingDatabaseDuplicates = [];
+            persistDatabaseDuplicateQueue();
+            renderDatabaseDuplicateReviewSection();
+            refreshHeaderAndBadges();
+            showToast(`Removed all ${count} duplicate question(s) from Database review.`, 'info');
         }
 
         // =========================================================
@@ -10337,6 +11149,7 @@ html, body {
             setAppTheme(savedTheme, false);
             cleanupAllStoredData();
             restoreDraftState();
+            restoreDuplicateReviewQueues();
             refreshHeaderAndBadges();
             switchView('filemanager');
             initBrowserBackButtonSupport();
